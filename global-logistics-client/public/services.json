@@ -1,0 +1,272 @@
+[
+    {
+        "id": 0,
+        "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png",
+        "banner":"https://iili.io/JztjZ2p.png",
+        "serviceName": "IOR/EORSOLUTIONS (DSP)",
+        "path": "ior-eorsolutions",
+        "serviceInfo": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+        "services": [
+            {
+                "name": "Buyers and shippers consolidation/ LCL group age",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png"
+            },
+            {
+                "name": "Household Removals",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/b1PFs57/Airplane.png"
+            },
+            {
+                "name": "Capable Handling Perishable Goods",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/NnKxM6q/Boat.png"
+            },
+            {
+                "name": "Over-sized Cargo Projects/Special Equipment",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png"
+            },
+            {
+                "name": "Multimodal Transportation by Sea/Air/Road",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/KFz5rD2/Truck.png"
+            },
+            {
+                "name": "Pick & Pack services based on client requirements",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/wdRtcZz/Anchor.png"
+            }
+        ],
+        "details": [
+            "General Air Freight ProductC",
+            "Charter ServiceC",
+            "Intermodal SolutionsA"
+        ]
+    },
+    {
+        "id": 1,
+        "icon": "https://i.ibb.co/b1PFs57/Airplane.png",
+        "banner": "https://iili.io/JztjDvI.png",
+        "serviceName": "AIR FREIGHT",
+        "path": "air-freight",
+        "serviceInfo": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+        "services": [
+            {
+                "name": "Buyers and shippers consolidation/ LCL group age",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png"
+            },
+            {
+                "name": "Household Removals",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/b1PFs57/Airplane.png"
+            },
+            {
+                "name": "Capable Handling Perishable Goods",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/NnKxM6q/Boat.png"
+            },
+            {
+                "name": "Over-sized Cargo Projects/Special Equipment",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png"
+            },
+            {
+                "name": "Multimodal Transportation by Sea/Air/Road",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/KFz5rD2/Truck.png"
+            },
+            {
+                "name": "Pick & Pack services based on client requirements",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/wdRtcZz/Anchor.png"
+            }
+        ],
+        "details": [
+            "General Air Freight ProductC",
+            "Charter ServiceC",
+            "Intermodal SolutionsA"
+        ]
+    },
+    {
+        "id": 2,
+        "icon": "https://i.ibb.co/NnKxM6q/Boat.png",
+        "banner":"https://iili.io/Jztw9Qs.png",
+        "serviceName": "OCEAN FREIGHT",
+        "path": "ocean-freight",
+        "serviceInfo": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+        "services": [
+            {
+                "name": "Buyers and shippers consolidation/ LCL group age",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png"
+            },
+            {
+                "name": "Household Removals",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/b1PFs57/Airplane.png"
+            },
+            {
+                "name": "Capable Handling Perishable Goods",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/NnKxM6q/Boat.png"
+            },
+            {
+                "name": "Over-sized Cargo Projects/Special Equipment",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png"
+            },
+            {
+                "name": "Multimodal Transportation by Sea/Air/Road",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/KFz5rD2/Truck.png"
+            },
+            {
+                "name": "Pick & Pack services based on client requirements",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/wdRtcZz/Anchor.png"
+            }
+        ],
+        "details": [
+            "General Air Freight ProductC",
+            "Charter ServiceC",
+            "Intermodal SolutionsA"
+        ]
+    },
+    {
+        "id": 3,
+        "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png",
+        "banner":"https://iili.io/JztjpTX.png",
+        "serviceName": "WAREHOUSING & DISTRIBUTION",
+        "path": "warehousing-distribution",
+        "serviceInfo": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+        "services": [
+            {
+                "name": "Buyers and shippers consolidation/ LCL group age",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png"
+            },
+            {
+                "name": "Household Removals",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/b1PFs57/Airplane.png"
+            },
+            {
+                "name": "Capable Handling Perishable Goods",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/NnKxM6q/Boat.png"
+            },
+            {
+                "name": "Over-sized Cargo Projects/Special Equipment",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png"
+            },
+            {
+                "name": "Multimodal Transportation by Sea/Air/Road",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/KFz5rD2/Truck.png"
+            },
+            {
+                "name": "Pick & Pack services based on client requirements",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/wdRtcZz/Anchor.png"
+            }
+        ],
+        "details": [
+            "General Air Freight ProductC",
+            "Charter ServiceC",
+            "Intermodal SolutionsA"
+        ]
+    },
+    {
+        "id": 4,
+        "icon": "https://i.ibb.co/KFz5rD2/Truck.png",
+        "banner":"https://iili.io/Jztjyjn.png",
+        "serviceName": "ROAD FREIGHT",
+        "path": "road-freight",
+        "serviceInfo": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+        "services": [
+            {
+                "name": "Buyers and shippers consolidation/ LCL group age",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png"
+            },
+            {
+                "name": "Household Removals",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/b1PFs57/Airplane.png"
+            },
+            {
+                "name": "Capable Handling Perishable Goods",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/NnKxM6q/Boat.png"
+            },
+            {
+                "name": "Over-sized Cargo Projects/Special Equipment",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png"
+            },
+            {
+                "name": "Multimodal Transportation by Sea/Air/Road",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/KFz5rD2/Truck.png"
+            },
+            {
+                "name": "Pick & Pack services based on client requirements",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/wdRtcZz/Anchor.png"
+            }
+        ],
+        "details": [
+            "General Air Freight ProductC",
+            "Charter ServiceC",
+            "Intermodal SolutionsA"
+        ]
+    },
+    {
+        "id": 5,
+        "icon": "https://i.ibb.co/wdRtcZz/Anchor.png",
+        "banner":"https://iili.io/JztwJCG.png",
+        "serviceName": "CUSTOMS BROKARAGE",
+        "path": "customs-brokarage",
+        "serviceInfo": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+        "services": [
+            {
+                "name": "Buyers and shippers consolidation/ LCL group age",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/WcYzmy7/Globe-Hemisphere.png"
+            },
+            {
+                "name": "Household Removals",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/b1PFs57/Airplane.png"
+            },
+            {
+                "name": "Capable Handling Perishable Goods",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/NnKxM6q/Boat.png"
+            },
+            {
+                "name": "Over-sized Cargo Projects/Special Equipment",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/sK0Bpbm/House-Line.png"
+            },
+            {
+                "name": "Multimodal Transportation by Sea/Air/Road",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/KFz5rD2/Truck.png"
+            },
+            {
+                "name": "Pick & Pack services based on client requirements",
+                "details": "We help transport your load anyplace on the planet, making your business run easily regardless of where products",
+                "icon": "https://i.ibb.co/wdRtcZz/Anchor.png"
+            }
+        ],
+        "details": [
+            "General Air Freight ProductC",
+            "Charter ServiceC",
+            "Intermodal SolutionsA"
+        ]
+    }
+]

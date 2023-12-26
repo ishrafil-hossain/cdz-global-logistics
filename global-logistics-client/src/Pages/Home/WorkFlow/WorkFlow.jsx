@@ -1,0 +1,97 @@
+import warehouse from '../../../assets/images/work-flow/warehouse.png'
+import destinationPort from '../../../assets/images/work-flow/destination_port.png'
+import customClearance from '../../../assets/images/work-flow/custom_clearance.png'
+import cdzWarehouse from '../../../assets/images/work-flow/cdz_warehouse.png'
+import customerDoor from '../../../assets/images/work-flow/customer_door.png'
+import arrow from '../../../assets/images/work-flow/arrow.png'
+import './WorkFlow.css'
+import curve from '../../../assets/images/curve-line.png'
+
+const WorkFlow = () => {
+    return (
+        <div className="mb-5 px-5 md:px-20  md:py-20 text-xs md:text-lg relative">
+
+            {/*Start Work Flow Title section */}
+            <div className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">
+                <div className="flex justify-center">
+                    <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>How We Work</span>
+                </div>
+                <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">CDZ Logistics Work Flow Process</h1>
+            </div>
+            {/*End Work Flow Title section */}
+
+            {/* Start Work Flow Section  */}
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 justify-center items-center'>
+
+                {/* 1. Global Supplier  */}
+                <div className='mx-auto relative h-48'>
+                    <img className='h-[140px]' src={warehouse} alt="" />
+                    <div className='loader absolute top-20 md:left-36 lg:-right-20 hidden md:block'></div>
+                    <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>1</span>
+                    <div className='flex justify-between items-center relative'>
+                        <p className='text-sm mt-3'>Global Supplier</p>
+                        <img className='mt-3 absolute -right-10' src={arrow} alt="" />
+                    </div>
+                    <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded"></hr>
+                </div>
+
+                {/* 2. Destination Port */}
+                <div className='mx-auto relative h-48'>
+                    <img className='h-[140px]' src={destinationPort} alt="" />
+                    <div className='loader absolute top-20 md:left-[134px] lg:-right-20 hidden md:block'></div>
+                    <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>2</span>
+                    <div className='flex justify-between items-center relative'>
+                        <p className='text-sm mt-3 ml-7'>Destination Port</p>
+                        <img className='mt-3 absolute -right-12' src={arrow} alt="" />
+                    </div>
+                    <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                </div>
+
+                {/* 3. Custom Clearance */}
+                <div className='mx-auto relative h-48'>
+                    <img className='h-[140px]' src={customClearance} alt="" />
+                    <div className='loader absolute top-20 md:left-[152px] lg:-right-20 hidden md:block'></div>
+                    <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold ml-4 md:ml-0'>3</span>
+                    <div className='flex justify-between items-center relative'>
+                        <p className='text-sm mt-3 ml-7'>Custom Clearance</p>
+                        <img className='mt-3 absolute -right-10' src={arrow} alt="" />
+                    </div>
+                    <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                </div>
+
+                {/* 4. CDZ Warehouse */}
+                <div className='mx-auto relative h-48'>
+                    <img className='h-[140px]' src={cdzWarehouse} alt="" />
+                    <div className='loader absolute top-20 md:left-[152px] lg:-right-20 hidden md:block'></div>
+                    <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>4</span>
+                    <div className='flex justify-between items-center relative'>
+                        <p className='text-sm mt-3 ml-7'>CDZ Warehouse</p>
+                        <img className='mt-3 absolute -right-10' src={arrow} alt="" />
+                    </div>
+                    <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                </div>
+
+                {/* 5. Customer Door */}
+                <div className='mx-auto relative h-48'>
+                    <img className='h-[140px]' src={customerDoor} alt="" />
+                    <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>5</span>
+                    <div>
+                        <p className='text-sm mt-3 text-center'>Customer Door</p>
+                    </div>
+                    <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+
+                </div>
+            </div>
+            {/* End Work Flow Section  */}
+
+            {/* Start Animation Section  */}
+            <div className='curve absolute top-80 left-48 -z-10 hidden lg:block'>
+                <img className='' src={curve} alt="" />
+                <div className='curve-box'></div>
+            </div>
+            {/* End Animation Section  */}
+        </div>
+    );
+};
+
+export default WorkFlow;

@@ -1,0 +1,530 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AboutUsbanner;
+use App\Models\Activities;
+use App\Models\Authority;
+use App\Models\Goal;
+use App\Models\Mission;
+use App\Models\Vision;
+use Illuminate\Http\Request;
+
+class AboutUsController extends Controller
+{
+    //mission 
+
+    public function missionIndex()
+    {
+        $missionData = Mission::latest()->get();
+        return view("aboutus.mission.index", [
+            'missionData' => $missionData,
+        ]);
+    }
+    //mission store
+    public function missionStore(Request $request)
+    {
+        $request->validate([
+
+            'title' => 'required',
+            'short_des' => 'required',
+            'info_one' => 'required',
+            'info_two' => 'required',
+
+
+        ]);
+
+
+        Mission::create([
+
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+    public function missionedit($id)
+    {
+        $EditMissionValues = Mission::findOrFail(decrypt($id));
+        return view('aboutus.mission.edit', compact('EditMissionValues'));
+    }
+
+    public function missionupdate(Request $request)
+    {
+        $missionpdate = Mission::find($request->mission_update_id);
+
+        $updateData = [
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+
+        ];
+
+
+
+        $missionpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    public function missiondestroy(Request $request)
+    {
+        Mission::destroy($request->mission_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+
+    //mission 
+
+    public function visionIndex()
+    {
+        $visionData = Vision::latest()->get();
+        return view("aboutus.vision.index", [
+            'visionData' => $visionData,
+        ]);
+    }
+
+    public function visionStore(Request $request)
+    {
+        $request->validate([
+
+            'title' => 'required',
+            'short_des' => 'required',
+            'info_one' => 'required',
+            'info_two' => 'required',
+
+        ]);
+
+
+        Vision::create([
+
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function visionedit($id)
+    {
+        $EditVisionValues = Vision::findOrFail(decrypt($id));
+        return view('aboutus.vision.edit', compact('EditVisionValues'));
+    }
+
+    public function visionupdate(Request $request)
+    {
+        $visionpdate = Vision::find($request->vision_update_id);
+
+        $updateData = [
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+
+        ];
+
+
+
+        $visionpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    public function visiondestroy(Request $request)
+    {
+        Vision::destroy($request->vision_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+    //Our Goal 
+
+    public function goalIndex()
+    {
+        $goalData = Goal::latest()->get();
+        return view("aboutus.goal.index", [
+            'goalData' => $goalData,
+        ]);
+    }
+
+    public function goalStore(Request $request)
+    {
+        $request->validate([
+
+            'title' => 'required',
+            'short_des' => 'required',
+            'info_one' => 'required',
+            'info_two' => 'required',
+
+        ]);
+
+
+        Goal::create([
+
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function goaledit($id)
+    {
+        $EditGoalValues = Goal::findOrFail(decrypt($id));
+        return view('aboutus.goal.edit', compact('EditGoalValues'));
+    }
+
+    public function goalupdate(Request $request)
+    {
+        $goalUpdate = Goal::find($request->goal_update_id);
+
+        $updateData = [
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+
+        ];
+
+
+
+        $goalUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    public function goaldestroy(Request $request)
+    {
+        Goal::destroy($request->goal_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+    //aboutUs banner 
+
+    public function aboutUsbannerIndex()
+    {
+        $aboutUsBannerlData = AboutUsbanner::latest()->get();
+        $seoData = [
+            'title' => 'Your Service Page Title',
+            'description' => 'Description of your service page.',
+            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
+            'author' => 'Your Name',
+        ];
+        return view("aboutus.banner.index", [
+            'aboutUsBannerlData' => $aboutUsBannerlData,
+            'seoData' => $seoData,
+        ]);
+    }
+
+    public function aboutUsbannerStore(Request $request)
+    {
+        $request->validate([
+
+            'title' => 'required',
+            'sub_title' => 'required',
+            'banner' => 'required',
+
+
+        ]);
+        // Check if an image is provided for 'banner'
+        if ($request->hasFile('banner')) {
+            $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images', $fileNamebanner);
+        } else {
+            $fileNamebanner = null;
+        }
+
+
+
+        AboutUsbanner::create([
+
+            'title' => $request->title,
+            'sub_title' => $request->sub_title,
+            'banner' => $fileNamebanner,
+              //for seo
+              'pageTitle' => $request->pageTitle,
+              'metaDescription' => $request->metaDescription,
+              'metaKeywords' => $request->metaKeywords,
+              'metaAuthor' => $request->metaAuthor,
+  
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function aboutUsbanneredit($id)
+    {
+        $EditAboutUsbanner = AboutUsbanner::findOrFail(decrypt($id));
+        return view('aboutus.banner.edit', compact('EditAboutUsbanner'));
+    }
+
+    public function aboutUsbannerupdate(Request $request)
+    {
+        $aboutUSUpdate = AboutUsbanner::find($request->aboutUS_update_id);
+
+        $updateData = [
+            'title' => $request->title,
+            'sub_title' => $request->sub_title,
+              //for seo
+              'pageTitle' => $request->pageTitle,
+              'metaDescription' => $request->metaDescription,
+              'metaKeywords' => $request->metaKeywords,
+              'metaAuthor' => $request->metaAuthor,
+  
+       
+        ];
+
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images', $updateData['banner']);
+        }
+
+        $aboutUSUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    public function aboutUsbannerdestroy(Request $request)
+    {
+        AboutUsbanner::destroy($request->aboutUsbanner_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+      //Company Activities 
+
+      public function activitiesIndex()
+      {
+          $ActivitieslData = Activities::latest()->get();
+          
+        $seoData = [
+            'title' => 'Your Service Page Title',
+            'description' => 'Description of your service page.',
+            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
+            'author' => 'Your Name',
+        ];
+          return view("aboutus.activities.index", [
+              'ActivitieslData' => $ActivitieslData,
+              'seoData' => $seoData,
+          ]);
+      }
+      public function activitiesStore(Request $request)
+      {
+          $request->validate([
+  
+              'title' => 'required',
+              'short_des' => 'required',
+              'info_one' => 'required',
+              'info_two' => 'required',
+              'info_three' => 'required',
+              'info_four' => 'required',
+              'info_five' => 'required',
+              'info_six' => 'required',
+  
+          ]);
+  
+  
+          Activities::create([
+  
+              'title' => $request->title,
+              'short_des' => $request->short_des,
+              'info_one' => $request->info_one,
+              'info_two' => $request->info_two,
+              'info_three' => $request->info_three,
+              'info_four' => $request->info_four,
+              'info_five' => $request->info_five,
+              'info_six' => $request->info_six,
+              
+           //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
+
+  
+  
+          ]);
+  
+          return back()->with('success', 'Data created successfully');
+      }
+      public function activitiesedit($id)
+      {
+          $EditActivities = Activities::findOrFail(decrypt($id));
+          return view('aboutus.activities.edit', compact('EditActivities'));
+      }
+  
+      public function activitiesupdate(Request $request)
+      {
+          $ActivitiesUpdate = Activities::find($request->activities_update_id);
+  
+          $updateData = [
+             
+            'title' => $request->title,
+            'short_des' => $request->short_des,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+            'info_three' => $request->info_three,
+            'info_four' => $request->info_four,
+            'info_five' => $request->info_five,
+            'info_six' => $request->info_six,
+            
+           //for seo
+           'pageTitle' => $request->pageTitle,
+           'metaDescription' => $request->metaDescription,
+           'metaKeywords' => $request->metaKeywords,
+           'metaAuthor' => $request->metaAuthor,
+
+          ];
+  
+       
+          $ActivitiesUpdate->update($updateData);
+  
+          return back()->with('success', 'Update successfully');
+      }
+
+      public function activitiesdestroy(Request $request)
+      {
+        Activities::destroy($request->activities_delete_id);
+  
+          return back()->with('success', 'Deleted successfully');
+      }
+
+          //Company Activities 
+
+          public function authorityIndex()
+          {
+              $AuthorityData = Authority::latest()->get();
+              
+         
+              return view("aboutus.authority.index", [
+                  'AuthorityData' => $AuthorityData,
+              
+              ]);
+          }
+
+          public function authorityStore(Request $request)
+          {
+              $request->validate([
+      
+                  'director_name' => 'required',
+                  'director_designation' => 'required',
+                  'director_image' => 'required',
+                  'director_message' => 'required',
+                  'chairmain_name' => 'required',
+                  'chairman_designation' => 'required',
+                  'chairman_image' => 'required',
+                  'chairman_message' => 'required',
+      
+      
+              ]);
+              // Check if an image is provided for 'banner'
+              if ($request->hasFile('director_image')) {
+                  $fileNamedirector_image = time() . '.' . $request->director_image->getClientOriginalExtension();
+                  $request->director_image->storeAs('public/images', $fileNamedirector_image);
+              } else {
+                  $fileNamedirector_image = null;
+              }
+      
+              // Check if an image is provided for 'banner'
+              if ($request->hasFile('chairman_image')) {
+                  $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
+                  $request->chairman_image->storeAs('public/images', $fileNamechairman_image);
+              } else {
+                  $fileNamechairman_image = null;
+              }
+      
+      
+      
+              Authority::create([
+      
+                  'director_name' => $request->director_name,
+                  'director_designation' => $request->director_designation,
+                  'director_message' => $request->director_message,
+                  'chairmain_name' => $request->chairmain_name,
+                  'chairman_designation' => $request->chairman_designation,
+                  'chairman_message' => $request->chairman_message,
+            
+                  'director_image' => $fileNamedirector_image,
+                  'chairman_image' => $fileNamechairman_image,
+                  
+      
+      
+              ]);
+      
+              return back()->with('success', 'Data created successfully');
+          }
+
+          public function authorityedit($id)
+          {
+              $EditAuthority = Authority::findOrFail(decrypt($id));
+              return view('aboutus.authority.edit', compact('EditAuthority'));
+          }
+
+          public function authorityupdate(Request $request)
+          {
+              $AuthorityUpdate = Authority::find($request->authority_update_id);
+      
+              $updateData = [
+              
+                'director_name' => $request->director_name,
+                'director_designation' => $request->director_designation,
+                'director_message' => $request->director_message,
+                'chairmain_name' => $request->chairmain_name,
+                'chairman_designation' => $request->chairman_designation,
+                'chairman_message' => $request->chairman_message,
+          
+                 
+             
+              ];
+      
+               // Check if an image is provided for 'banner'
+               if ($request->hasFile('director_image')) {
+                $fileNamedirector_image = time() . '.' . $request->director_image->getClientOriginalExtension();
+                $request->director_image->storeAs('public/images', $fileNamedirector_image);
+            } else {
+                $fileNamedirector_image = null;
+            }
+    
+            // Check if an image is provided for 'banner'
+            if ($request->hasFile('chairman_image')) {
+                $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
+                $request->chairman_image->storeAs('public/images', $fileNamechairman_image);
+            } else {
+                $fileNamechairman_image = null;
+            }
+    
+              $AuthorityUpdate->update($updateData);
+      
+              return back()->with('success', 'Update successfully');
+          }
+
+          public function authoritydestroy(Request $request)
+          {
+            Authority::destroy($request->authority_delete_id);
+      
+              return back()->with('success', 'Deleted successfully');
+          }
+    
+}
+
+

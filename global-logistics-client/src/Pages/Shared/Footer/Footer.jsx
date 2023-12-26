@@ -1,0 +1,68 @@
+import { FaSquareFacebook, FaLinkedin, FaSquareWhatsapp } from "react-icons/fa6";
+import logo from '../../../assets/images/logo.png'
+import PartnersLogo from '../../../assets/images/Partners-Logo.png'
+import { LiaGreaterThanSolid } from "react-icons/lia";
+import { Link } from "react-router-dom";
+import CommonButton from "../CommonButton/CommonButton";
+
+const Footer = () => {
+    return (
+        <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20">
+
+                {/* logo section  */}
+                <div className="mb-7 md:mb-0">
+                    <img className="mb-2 md:mb-10" src={logo} alt="" />
+                    <h2 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h2>
+                    <p className="mt-3">Ensure Consistece, Compliance Trade Activities.</p>
+                    <div className="flex items-center mt-5 md:mt-10">
+                        <CommonButton name={'Get Quote'}></CommonButton>
+                    </div>
+                    <div className="flex text-3xl mt-4 md:mt-10">
+                        <FaSquareFacebook className="mr-5" />
+                        <FaLinkedin className="mr-5" />
+                        <FaSquareWhatsapp />
+                    </div>
+                </div>
+
+                {/* corporate office section  */}
+                <div className="md:mt-[104px] mb-7 md:mb-0">
+                    <h4 className="text-xl font-semibold mb-1">Corporate Office</h4>
+                    <hr className="w-[35%] mb-2 md:mb-4" />
+                    <p>Location: Loma Centre, 204-B (5th Floor), Tejgaon Gulshan Link Road Dhaka- 1208</p>
+                    <p className="my-1">Phone: +880 2 48810837</p>
+                    <p>Mobile: +880 1730-345181</p>
+                    <p className="my-1">Mobile: +880 1324-243474</p>
+                    <p>Email: info@cdzlogistics.com</p>
+                </div>
+
+                {/* Chattagram office section  */}
+                <div>
+                    <div className="text-white mb-5 md:mb-14">
+                        <p className="text-xs">Do you want to connect with us? Please mail</p>
+                        <p>info@cdzglobal.com</p>
+                        <hr className="w-[50%] mt-1" />
+                    </div>
+                    <h4 className="text-xl font-semibold mb-1">Chattagram Office</h4>
+                    <hr className="w-[35%] mb-2 md:mb-4" />
+                    <p>Location: Loma Centre, 204-B (5th Floor), Tejgaon Gulshan Link Road Dhaka- 1208</p>
+                    <p className="my-1">Phone: +880 2 48810837</p>
+                    <p>Mobile: +880 1730-345181</p>
+                    <p className="my-1">Mobile: +880 1324-243474</p>
+                    <p>Email: info@cdzlogistics.com</p>
+                    <div className="mt-3 md:mt-10">
+                        <img src={PartnersLogo} alt="" />
+                    </div>
+                </div>
+            </div>
+
+            {/* copy write and develop section  */}
+            <div className="md:flex justify-between mt-5 md:mt-10">
+                <p className="md:mr-28 text-xs"> &copy; 2022 CDZ Global Logistics Ltd. All rights reserved.</p>
+                <Link to="https://flytesolutions.com" className="hover:text-[#DA2128] text-xs">Developed By - Flyte Solutions Ltd.</Link>
+            </div>
+        </div>
+    );
+};
+
+export default Footer;
