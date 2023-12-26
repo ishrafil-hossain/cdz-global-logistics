@@ -8,6 +8,7 @@ import RequestQuote from "../Pages/RequestQuote/RequestQuote/RequestQuote";
 import FAQ from "../Pages/FAQ/FAQ/FAQ";
 import ServiceDetails from "../Pages/Services/ServiceDetails/ServiceDetails";
 import Services from "../Pages/Services/Services/Services";
+import Resources from "../Pages/Resources/Resources/Resources";
 
 
 export const router = createBrowserRouter([
@@ -33,6 +34,10 @@ export const router = createBrowserRouter([
       {
         path: '/faq',
         element: <FAQ></FAQ>
+      },
+      {
+        path: '/resources',
+        element: <Resources></Resources>
       },
 
       // dynamic service route 

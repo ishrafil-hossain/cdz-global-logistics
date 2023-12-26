@@ -52,6 +52,7 @@ const Navbar = () => {
                                     <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/about-us" >About Us</Link>
                                     <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/request-quote" >Request Quote</Link>
                                     <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/faq" >F.A.Q.</Link>
+                                    <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/resources" >Resources</Link>
                                 </div>
                             </button>
                         </span>
