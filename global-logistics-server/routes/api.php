@@ -22,10 +22,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('service', [ServiceController::class, 'show']);
 
 
-
 Route::get('search', [ServiceController::class, 'search']);
-
-
 
 
 Route::get('service/{service_name}', [ServiceController::class, 'showServiceName']);
@@ -51,6 +48,8 @@ Route::get('contactUsBanner', [ServiceController::class, 'bannerIndex']);
 Route::get('corporateAddress', [ServiceController::class, 'corporateIndex']);
 
 Route::get('chattogramAddress', [ServiceController::class, 'chattogramIndex']);
+
+Route::post('/mail', [ServiceController::class,'send']);
 
 
 
