@@ -17,20 +17,20 @@ const Inquire = () => {
             name, email, phone, dropdown, pdf_file, message
         }
         setInfo(obj)
+
+
+        // send to the server 
+        fetch('http://127.0.0.1:8000/api/mail', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(info)
+        })
+            .then(res => res.json())
+            .then(data => console.log(data))
+
     }
-
-     // send to the server 
-     fetch('http://127.0.0.1:8000/api/mail', {
-        method: 'POST',
-        headers: {
-            'content-type': 'application/json'
-        },
-        body: JSON.stringify(info)
-    })
-        .then(res => res.json())
-        .then(data => console.log(data))
-
-
 
     // console.log(info)
     return (

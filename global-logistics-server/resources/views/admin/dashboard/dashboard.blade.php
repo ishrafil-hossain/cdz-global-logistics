@@ -11,7 +11,7 @@
                 <div class="card bg-danger text-white mb-4 ">
                     <div class="card-body">Total Services</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <p class="small text-white"><b>{{ $totalService }}+</b></p>
+                        <p class="small text-white"><b>{{ $totalService ?? '0' }}+</b></p>
 
                       
                     </div>
@@ -21,7 +21,7 @@
                 <div class="card bg-warning text-white mb-4">
                     <div class="card-body">Successful Shipment</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <p class="small text-white"><b>{{ $allStatisticsData->successful_shipment }}+</b></p>
+                        <p class="small text-white"><b>{{ $allStatisticsData->successful_shipment ?? '0' }}+</b></p>
                        
                     </div>
                 </div>
@@ -30,7 +30,7 @@
                 <div class="card bg-success text-white mb-4">
                     <div class="card-body">Total Provider</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <p class="small text-white"><b>{{ $allStatisticsData->total_provider }}+</b></p>
+                        <p class="small text-white"><b>{{ $allStatisticsData->total_provider ?? '0' }}+</b></p>
                     </div>
                 </div>
             </div>
@@ -38,7 +38,7 @@
                 <div class="card bg-danger text-white mb-4">
                     <div class="card-body">Company Experience</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
-                        <p class="small text-white"><b>{{ $allStatisticsData->company_experience }}+</b></p>
+                        <p class="small text-white"><b>{{ $allStatisticsData->company_experience ?? '0' }}+</b></p>
                     </div>
                 </div>
             </div>
