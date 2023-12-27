@@ -94,6 +94,13 @@ Route::middleware([
     Route::post('goal/update', [AboutUsController::class, 'goalupdate'])->name('goal.update');
     Route::delete('goal/delete', [AboutUsController::class, 'goaldestroy'])->name('goal.delete');
 
+    // resources and sharing
+    Route::get('resource/index', [AboutUsController::class, 'resourceIndex'])->name('resource.index');
+    Route::post('resource/store', [AboutUsController::class, 'resourceStore'])->name('resource.store');
+    Route::get('resource/edit/{id}', [AboutUsController::class, 'resourceedit'])->name('resource.edit');
+    Route::post('resource/update', [AboutUsController::class, 'resourceupdate'])->name('resource.update');
+    Route::delete('resource/delete', [AboutUsController::class, 'resourcedestroy'])->name('resource.delete');
+
 
     //servce
     Route::get('service/index', [ServiceController::class, 'index'])->name('service.index');
@@ -135,6 +142,8 @@ Route::middleware([
 
 
 
+
+
     //profile seeting
     Route::get('profile/index', [UserProfileController::class, 'show'])->name('profile.index');
 
@@ -143,8 +152,4 @@ Route::middleware([
     //testing
 
     Route::get('service/{service_name}', [AdminController::class, 'serviceByName'])->name('service.idby');
-
-
-
-
 });

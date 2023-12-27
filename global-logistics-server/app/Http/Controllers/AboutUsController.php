@@ -524,6 +524,16 @@ class AboutUsController extends Controller
       
               return back()->with('success', 'Deleted successfully');
           }
+
+        
+
+    public function resourceIndex()
+    {
+        // $goalData = Goal::latest()->get();
+        return view("aboutus.resource.index", [
+            // 'goalData' => $goalData,
+        ]);
+    }
     
 }
 
