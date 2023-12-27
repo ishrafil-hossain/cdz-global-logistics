@@ -63,7 +63,7 @@ class ServiceController extends Controller
             'service' => $service,
         ]);
     }
-
+//home banner
     public function homeIndex()
     {
         $allData = HomeSection::latest()->first();
