@@ -9,6 +9,8 @@ import FAQ from "../Pages/FAQ/FAQ/FAQ";
 import ServiceDetails from "../Pages/Services/ServiceDetails/ServiceDetails";
 import Services from "../Pages/Services/Services/Services";
 import Resources from "../Pages/Resources/Resources/Resources";
+import CompanyProfile from "../Pages/Resources/CompanyProfile/CompanyProfile";
+import CompanyBrochure from "../Pages/Resources/CompanyBrochure/CompanyBrochure.JSX";
 
 
 export const router = createBrowserRouter([
@@ -36,9 +38,20 @@ export const router = createBrowserRouter([
         element: <FAQ></FAQ>
       },
       {
-        path: '/resources',
-        element: <Resources></Resources>
+        path: '/resources/',
+        element: <Resources></Resources>,
+        children: [
+          {
+            path: '/resources/',
+            element: <CompanyProfile></CompanyProfile>
+          },
+          {
+            path: '/resources/brochure',
+            element: <CompanyBrochure></CompanyBrochure>
+          }
+        ]
       },
+     
 
       // dynamic service route 
       {
