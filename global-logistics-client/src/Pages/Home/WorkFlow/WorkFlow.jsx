@@ -30,7 +30,7 @@ const WorkFlow = () => {
                     <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>1</span>
                     <div className='flex justify-between items-center relative'>
                         <p className='text-sm mt-3'>Global Supplier</p>
-                        <img className='mt-3 absolute -right-10' src={arrow} alt="" />
+                        <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                     </div>
                     <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded"></hr>
                 </div>
@@ -42,7 +42,7 @@ const WorkFlow = () => {
                     <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>2</span>
                     <div className='flex justify-between items-center relative'>
                         <p className='text-sm mt-3 ml-7'>Destination Port</p>
-                        <img className='mt-3 absolute -right-12' src={arrow} alt="" />
+                        <img className='mt-3 absolute -right-12 hidden lg:block' src={arrow} alt="" />
                     </div>
                     <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                 </div>
@@ -54,7 +54,7 @@ const WorkFlow = () => {
                     <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold ml-4 md:ml-0'>3</span>
                     <div className='flex justify-between items-center relative'>
                         <p className='text-sm mt-3 ml-7'>Custom Clearance</p>
-                        <img className='mt-3 absolute -right-10' src={arrow} alt="" />
+                        <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                     </div>
                     <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                 </div>
@@ -66,7 +66,7 @@ const WorkFlow = () => {
                     <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>4</span>
                     <div className='flex justify-between items-center relative'>
                         <p className='text-sm mt-3 ml-7'>CDZ Warehouse</p>
-                        <img className='mt-3 absolute -right-10' src={arrow} alt="" />
+                        <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                     </div>
                     <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                 </div>

@@ -1,21 +1,22 @@
 import React from 'react';
 import CommonBanner from '../../Shared/CommonBanner/CommonBanner';
 import faqBanner from '../../../assets/images/faq/faq-banner.png'
-import { Link, Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
+import './Resources.css'
 
 const resources = { serviceName: "Resources", banner: faqBanner }
 const Resources = () => {
     return (
         <div>
             <CommonBanner name={resources}></CommonBanner>
-            <div className='grid grid-cols-3 px-24 py-20'>
-                <div className='col-span-1 w-[50%]'>
+            <div className='grid grid-cols-1 md:grid-cols-3 gap-5 px-5 md:px-24 py-20'>
+                <div className='col-span-1 w-[70%] lg:w-[50%]'>
                     <p className='font-bold mb-2'>Resources</p>
                     <div className='border-2 border-black border-r-0 p-2'>
-                        <Link to="/resources" >Company Profile</Link>
+                        <NavLink to="/resources" >Company Profile</NavLink>
                     </div>
                     <div className='border-2 border-black border-r-0 border-t-0 p-2'>
-                        <Link to="/resources/brochure" >Company Brochure</Link>
+                        <NavLink to="/resources/brochure" >Company Brochure</NavLink>
                     </div>
                 </div>
 
