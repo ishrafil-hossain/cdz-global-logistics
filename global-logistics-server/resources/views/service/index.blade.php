@@ -62,7 +62,7 @@
                                             <div class="col-6">
                                                 <label class="form-label">Service Name <span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" class="form-control" name="service_name"
+                                                <input type="text" class="form-control" name="title"
                                                     placeholder="AIR FREIGHT" required>
                                             </div>
 
@@ -185,7 +185,7 @@
                         @forelse ($serviceData as $key => $data)
                             <tr>
                                 <td>{{ $key + 1 }}</td>
-                                <td>{{ $data->service_name }}</td>
+                                <td>{{ $data->title }}</td>
                                 <td>{{ $data->sub_title }}</td>
                                 <td>{{ $data->short_description }}</td>
                                 <td>{{ $data->hover_description }}</td>

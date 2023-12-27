@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string("service_name");
+            $table->string("title");
             $table->string("sub_title");
             $table->text("short_description");
             $table->text("hover_description");

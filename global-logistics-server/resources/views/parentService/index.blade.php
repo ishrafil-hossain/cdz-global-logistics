@@ -53,7 +53,7 @@
                                                 <option value="">Select a Service Name</option>
                                                 @foreach ($parentService as $parentServiceData)
                                                 <option value="{{ $parentServiceData->id }}">
-                                                    {{ $parentServiceData->service_name }}
+                                                    {{ $parentServiceData->title }}
                                                 </option>
                                                 @endforeach
                                             </select>
@@ -92,7 +92,7 @@
                     @forelse ($allParentServices as $key => $allParentData)
                     <tr>
                         <td>{{ $key + 1 }}</td>
-                        <td>{{ $allParentData->service->service_name ?? 'N/A' }}</td>
+                        <td>{{ $allParentData->service->title ?? 'N/A' }}</td>
                         <td>{{ $allParentData->service_includes }}</td>
 
                         <td class="d-flex">

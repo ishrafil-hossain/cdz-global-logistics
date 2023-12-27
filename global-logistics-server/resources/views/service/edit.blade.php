@@ -39,7 +39,7 @@
                     <div class="row">
                         <div class="col-6">
                             <label class="form-label">Service Name <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="service_name" placeholder="AIR FREIGHT" value="{{ $EditServiceValues->service_name }}" required>
+                            <input type="text" class="form-control" name="title" placeholder="AIR FREIGHT" value="{{ $EditServiceValues->title }}" required>
                         </div>
     
                         <div class="col-6">
@@ -80,7 +80,7 @@
 
                         <div class="col-6">
                             <label class="form-label">Icon <span class="text-danger">*</span></label>
-                            <input type="file" name="icon" class="form-control" value="{{ $EditServiceValues->service_name }}" value="{{ $EditServiceValues->icon }}">
+                            <input type="file" name="icon" class="form-control" value="{{ $EditServiceValues->icon }}" value="{{ $EditServiceValues->icon }}">
                             <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditServiceValues->icon }}" alt="icon">
 
                         </div>

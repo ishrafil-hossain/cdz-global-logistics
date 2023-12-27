@@ -39,7 +39,7 @@ class ServiceController extends Controller
         $search = $request->input('search');
     
         $serchData = Service::when($search, function ($query, $search) {
-            return $query->where('service_name', 'like', '%' . $search . '%')
+            return $query->where('title', 'like', '%' . $search . '%')
                          ->orWhere('sub_title', 'like', '%' . $search . '%')
                          ->orWhere('short_description', 'like', '%' . $search . '%')
                          ->orWhere('hover_description', 'like', '%' . $search . '%')
@@ -53,14 +53,14 @@ class ServiceController extends Controller
         ]);
     }
     
-    public function showServiceName($service_name)
+    public function showServiceName($title)
     {
 
-        $service = Service::with('parentServicemodel')->where('service_name', $service_name)->firstOrFail();
+        $service = Service::with('parentServicemodel')->where('title', $title)->firstOrFail();
         return response()->json([
             'success' => true,
         
-            'service' => $service,
+            'servicetitle' => $service,
         ]);
     }
 //home banner

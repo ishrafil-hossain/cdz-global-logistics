@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('sub_title');
-            $table->string('contact_banner');
+            $table->string('banner');
             $table->string('pageTitle')->nullable();
             $table->string('metaDescription')->nullable();
             $table->string('metaKeywords')->nullable();

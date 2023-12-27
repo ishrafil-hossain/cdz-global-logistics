@@ -29,8 +29,9 @@ class ServiceController extends Controller
     //create service srore
     public function store(Request $request)
     {
+      
         $request->validate([
-            'service_name' => 'required',
+            'title' => 'required',
             'sub_title' => 'required',
             'short_description' => 'required',
             'hover_description' => 'required',
@@ -69,7 +70,7 @@ class ServiceController extends Controller
 
 
         Service::create([
-            'service_name' => $request->service_name,
+            'title' => $request->title,
             'sub_title' => $request->sub_title,
             'short_description' => $request->short_description,
             'hover_description' => $request->hover_description,
@@ -103,7 +104,7 @@ class ServiceController extends Controller
         $valueUpdate = Service::find($request->service_id);
     
         $updateData = [
-            'service_name' => $request->service_name,
+            'title' => $request->title,
             'sub_title' => $request->sub_title,
             'short_description' => $request->short_description,
             'hover_description' => $request->hover_description,

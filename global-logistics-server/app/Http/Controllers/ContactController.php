@@ -12,7 +12,7 @@ class ContactController extends Controller
     public function bannerIndex()
     {
         $allData = Banner::latest()->get();
-        
+
         $seoData = [
             'title' => 'Your Service Page Title',
             'description' => 'Description of your service page.',
@@ -31,20 +31,17 @@ class ContactController extends Controller
 
             'title' => 'required',
             'sub_title' => 'required',
-            'contact_banner' => 'required',
-            
-          
-
+            'banner' => 'required',
         ]);
 
 
 
-        // Check if an image is provided for 'child_icon'
-        if ($request->hasFile('contact_banner')) {
-            $fileNameicon = time() . '.' . $request->contact_banner->getClientOriginalExtension();
-            $request->contact_banner->storeAs('public/images', $fileNameicon);
+        // Check if an image is provided for 'banner'
+        if ($request->hasFile('banner')) {
+            $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images', $fileNamebanner);
         } else {
-            $fileNameicon = null;
+            $fileNamebanner = null;
         }
 
 
@@ -52,13 +49,13 @@ class ContactController extends Controller
 
             'title' => $request->title,
             'sub_title' => $request->sub_title,
-            'contact_banner' => $fileNameicon,
-              //for seo
-              'pageTitle' => $request->pageTitle,
-              'metaDescription' => $request->metaDescription,
-              'metaKeywords' => $request->metaKeywords,
-              'metaAuthor' => $request->metaAuthor,
-  
+            'banner' => $fileNamebanner,
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
+
 
         ]);
 
@@ -78,20 +75,20 @@ class ContactController extends Controller
         $updateData = [
             'title' => $request->title,
             'sub_title' => $request->sub_title,
-              //for seo
-              'pageTitle' => $request->pageTitle,
-              'metaDescription' => $request->metaDescription,
-              'metaKeywords' => $request->metaKeywords,
-              'metaAuthor' => $request->metaAuthor,
-  
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
+
 
         ];
 
 
 
-        if ($request->hasFile('contact_banner')) {
-            $updateData['contact_banner'] = time() . '.' . $request->contact_banner->getClientOriginalExtension();
-            $request->contact_banner->storeAs('public/images', $updateData['contact_banner']);
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images', $updateData['banner']);
         }
 
         $bannerUpdate->update($updateData);
@@ -145,12 +142,12 @@ class ContactController extends Controller
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
-            
-           //for seo
-           'pageTitle' => $request->pageTitle,
-           'metaDescription' => $request->metaDescription,
-           'metaKeywords' => $request->metaKeywords,
-           'metaAuthor' => $request->metaAuthor,
+
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
 
 
         ]);
@@ -230,12 +227,12 @@ class ContactController extends Controller
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
-            
-           //for seo
-           'pageTitle' => $request->pageTitle,
-           'metaDescription' => $request->metaDescription,
-           'metaKeywords' => $request->metaKeywords,
-           'metaAuthor' => $request->metaAuthor,
+
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
 
 
         ]);
@@ -258,12 +255,12 @@ class ContactController extends Controller
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
-            
-           //for seo
-           'pageTitle' => $request->pageTitle,
-           'metaDescription' => $request->metaDescription,
-           'metaKeywords' => $request->metaKeywords,
-           'metaAuthor' => $request->metaAuthor,
+
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
 
 
         ];

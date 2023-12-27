@@ -75,7 +75,7 @@
 
                                         <div class="col-12">
                                             <label class="form-label">Banner<span class="text-danger">*</span></label>
-                                            <input type="file" name="contact_banner" class="form-control" required>
+                                            <input type="file" name="banner" class="form-control" required>
                                         </div>
 
                                     </div>
@@ -151,7 +151,7 @@
                         <td>{{ $data->sub_title }}</td>
 
                         <td>
-                            <img src="{{ asset('storage/images/' . $data->contact_banner) }}" alt="Icon" style="width: 90px; height: 50px;">
+                            <img src="{{ asset('storage/images/' . $data->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
                         </td>
                         <td>{{ $data->pageTitle }}</td>
                         <td>{{ $data->metaDescription }}</td>
