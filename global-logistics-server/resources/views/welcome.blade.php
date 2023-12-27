@@ -1,64 +1,54 @@
-<!doctype html>
-<html lang="en">
+<x-guest-layout>
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-</head>
+    <x-jet-authentication-card>
+    
 
-<body>
-    <h1>fornt page</h1>
+ 
+        <x-slot name="logo">
+            <x-jet-authentication-card-logo />
+           <!-- <h1 class="text-center"> CDZ Global Logistics Ltd</h1> -->
+        </x-slot>
 
-    <div class="container">
-        <div class="card" style="width: 18rem;">
-            @if ($allData)
-            <img class="card-img-top" src="..." alt="Card image cap">
-            <div class="card-body">
-                <h5 class="card-title">{{$allData->title}}</h5>
-                <p class="card-text">{{ $allData->sub_title }}</p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
+        <x-jet-validation-errors/>
+
+        @if (session('status'))
+            <div class="mb-4 text-sm font-medium text-green-600">
+                {{ session('status') }}
             </div>
-            @endif
-        </div>
-
-
-
-
-    </div>
-
-
-    <h1 class="text-center">service</h1>
-    <div class="container">
-        @forelse ($serviceData as $index => $data)
-        @if ($index % 3 === 0)
-        <div class="row">
-            @endif
-
-            <div class="col-md-4">
-                <div class="card" style="width: 18rem;">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ $data['service_name'] }}</h5>
-                        <p class="card-text">{{ $data['sub_title'] }}</p>
-                        <p class="card-text">{{ $data['short_description'] }}</p>
-                        <p class="card-text">{{ $data['hover_description'] }}</p>
-                        <p class="card-text">{{ $data['main_title'] }}</p>
-
-                        <a href="{{ route('service.idby', $data->service_name) }}" class="btn btn-primary stretched-link">Details</a>
-                    </div>
-                </div>
-
-
-            </div>
-
-            @if (($index + 1) % 3 === 0 || $loop->last)
-        </div>
         @endif
-        @empty
-        <div class="card-body">
-            <p class="card-text">No data available</p>
-        </div>
-        @endforelse
-    </div>
+     
 
+        <form method="POST" action="{{ route('login') }}" >
+            @csrf
+
+            <div>
+                <x-jet-label for="email" value="{{ __('Email') }}" />
+                <x-jet-input id="email" class="block w-full mt-1" type="email" name="email" :value="old('email')" required autofocus />
+            </div>
+
+            <div class="mt-4">
+                <x-jet-label for="password" value="{{ __('Password') }}" />
+                <x-jet-input id="password" class="block w-full mt-1" type="password" name="password" required autocomplete="current-password" />
+            </div>
+
+            <div class="block mt-4">
+                <label for="remember_me" class="flex items-center">
+                    <x-jet-checkbox id="remember_me" name="remember" />
+                    <span class="ml-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+                </label>
+            </div>
+
+            <div class="flex items-center justify-end mt-4">
+                <!-- @if (Route::has('password.request'))
+                    <a class="text-sm text-gray-600 underline hover:text-gray-900" href="{{ route('password.request') }}">
+                        {{ __('Forgot your password?') }}
+                    </a>
+                @endif -->
+
+                <x-jet-button class="ml-4">
+                    {{ __('Log in') }}
+                </x-jet-button>
+            </div>
+        </form>
+    </x-jet-authentication-card>
+</x-guest-layout>

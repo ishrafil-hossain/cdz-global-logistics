@@ -28,9 +28,29 @@ class ServiceController extends Controller
             'service' => $serviceData,
         ]);
     }
-   
 
- 
+
+   // http://127.0.0.1:8000/api/search?search=dolorum
+
+    public function search(Request $request)
+    {
+        $search = $request->input('search');
+    
+        $serchData = Service::when($search, function ($query, $search) {
+            return $query->where('service_name', 'like', '%' . $search . '%')
+                         ->orWhere('sub_title', 'like', '%' . $search . '%')
+                         ->orWhere('short_description', 'like', '%' . $search . '%')
+                         ->orWhere('hover_description', 'like', '%' . $search . '%')
+                         ->orWhere('main_title', 'like', '%' . $search . '%');
+                        
+        })->get();
+    
+        return response()->json([
+            'success' => true,
+            'serchData' => $serchData,
+        ]);
+    }
+    
     public function showServiceName($service_name)
     {
 
