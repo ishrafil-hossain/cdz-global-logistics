@@ -1,34 +1,37 @@
 import React, { useState } from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 
-const Inquire = () => {
-    const [info, setInfo] = useState('')
+const handleSubmit = async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const phone = form.phone.value;
+    const dropdown = form.dropdown.value;
+    const pdf_file = form.pdf_file.files[0];  // Use files[0] to get the selected file
+    const message = form.message.value;
 
-    const handleSubmit = (event) => {
-        event.preventDefault();
-        const form = event.target;
-        const name = form.name.value;
-        const email = form.email.value;
-        const phone = form.phone.value;
-        const dropdown = form.dropdown.value;
-        const pdf_file = form.pdf_file.value;
-        const message = form.message.value;
-        const obj = {
-            name, email, phone, dropdown, pdf_file, message
-        }
-        setInfo(obj)
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('phone', phone);
+    formData.append('dropdown', dropdown);
+    formData.append('pdf_file', pdf_file);
+    formData.append('message', message);
+
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/mail', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error('Error:', error);
     }
 
-     // send to the server 
-     fetch('http://127.0.0.1:8000/api/mail', {
-        method: 'POST',
-        headers: {
-            'content-type': 'application/json'
-        },
-        body: JSON.stringify(info)
-    })
-        .then(res => res.json())
-        .then(data => console.log(data))
+
 
 
 
