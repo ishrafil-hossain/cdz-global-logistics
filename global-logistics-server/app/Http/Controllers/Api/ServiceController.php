@@ -181,6 +181,8 @@ class ServiceController extends Controller
     //api for mail
     public function send(Request $request)
     {
+
+
         $formData = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
@@ -190,6 +192,7 @@ class ServiceController extends Controller
             'message'  => 'required|max:255',
         ]);
 
+        
         if ($request->hasFile('pdf_file') && $request->file('pdf_file')->isValid()) {
             $pdfFile = $request->file('pdf_file');
 
