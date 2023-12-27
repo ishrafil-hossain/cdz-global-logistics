@@ -11,6 +11,7 @@ const handleSubmit = async (event) => {
     const pdf_file = form.pdf_file.files[0];  // Use files[0] to get the selected file
     const message = form.message.value;
 
+<<<<<<< HEAD
     const formData = new FormData();
     formData.append('name', name);
     formData.append('email', email);
@@ -35,6 +36,36 @@ const handleSubmit = async (event) => {
 
 
 
+=======
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        const form = event.target;
+        const name = form.name.value;
+        const email = form.email.value;
+        const phone = form.phone.value;
+        const dropdown = form.dropdown.value;
+        const pdf_file = form.pdf_file.value;
+        const message = form.message.value;
+        const obj = {
+            name, email, phone, dropdown, pdf_file, message
+        }
+        setInfo(obj)
+
+
+        // send to the server 
+        fetch('http://127.0.0.1:8000/api/mail', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(info)
+        })
+            .then(res => res.json())
+            .then(data => console.log(data))
+
+    }
+
+>>>>>>> 92a72edbf751f9a345fbf40751d7533f54671131
     // console.log(info)
     return (
         <div className='md:px-24 mt-5 md:mt-20'>

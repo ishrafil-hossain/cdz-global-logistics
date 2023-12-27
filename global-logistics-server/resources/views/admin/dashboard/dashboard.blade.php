@@ -22,7 +22,6 @@
                     <div class="card-body">Successful Shipment</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
                         <p class="small text-white"><b>{{ $allStatisticsData->successful_shipment ?? '0' }}+</b></p>
-
                        
                     </div>
                 </div>
