@@ -60,13 +60,13 @@
 
                                         <div class="col-6">
                                             <label class="form-label">Title<span class="text-danger">*</span></label>
-                                            <input type="text" name="title" class="form-control" placeholder="Our Mission" required>
+                                            <input type="text" name="title" class="form-control"  required>
 
                                         </div>
 
                                         <div class="col-6">
                                             <label class="form-label">Short Description<span class="text-danger">*</span></label>
-                                            <textarea class="form-control" name="short_des" cols="30" rows="4" placeholder=" Our Misson is to provide..." required></textarea>
+                                            <textarea class="form-control" name="short_des" cols="30" rows="4"  required></textarea>
 
                                         </div>
                                     </div>
@@ -74,39 +74,39 @@
 
                                         <div class="col-6">
                                             <label class="form-label">Information One<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_one" class="form-control" placeholder="Prvide internation Standred services" required>
+                                            <input type="text" name="info_one" class="form-control"  required>
 
                                         </div>
 
                                         <div class="col-6">
                                             <label class="form-label">Information Two<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_two" class="form-control" placeholder="Prvide internation Standred services" required>
+                                            <input type="text" name="info_two" class="form-control"  required>
                                         </div>
                                     </div>
                                     <div class="row">
 
                                         <div class="col-6">
                                             <label class="form-label">Information Three<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_three" class="form-control" placeholder="Prvide internation Standred services" required>
+                                            <input type="text" name="info_three" class="form-control"  required>
 
                                         </div>
 
                                         <div class="col-6">
                                             <label class="form-label">Information Four<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_four" class="form-control" placeholder="Prvide internation Standred services" required>
+                                            <input type="text" name="info_four" class="form-control"  required>
                                         </div>
                                     </div>
                                     <div class="row">
 
                                         <div class="col-6">
                                             <label class="form-label">Information Five<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_five" class="form-control" placeholder="Prvide internation Standred services" required>
+                                            <input type="text" name="info_five" class="form-control"  required>
 
                                         </div>
 
                                         <div class="col-6">
                                             <label class="form-label">Information Six<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_six" class="form-control" placeholder="Prvide internation Standred services" required>
+                                            <input type="text" name="info_six" class="form-control"  required>
                                         </div>
                                     </div>
                                     
