@@ -1,42 +1,8 @@
 import React, { useState } from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 
-const handleSubmit = async (event) => {
-    event.preventDefault();
-    const form = event.target;
-    const name = form.name.value;
-    const email = form.email.value;
-    const phone = form.phone.value;
-    const dropdown = form.dropdown.value;
-    const pdf_file = form.pdf_file.files[0];  // Use files[0] to get the selected file
-    const message = form.message.value;
-
-<<<<<<< HEAD
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('phone', phone);
-    formData.append('dropdown', dropdown);
-    formData.append('pdf_file', pdf_file);
-    formData.append('message', message);
-
-    try {
-        const response = await fetch('http://127.0.0.1:8000/api/mail', {
-            method: 'POST',
-            body: formData
-        });
-
-        const data = await response.json();
-        console.log(data);
-    } catch (error) {
-        console.error('Error:', error);
-    }
-
-
-
-
-
-=======
+const Inquire = () => {
+    const [info, setInfo] = useState('')
     const handleSubmit = (event) => {
         event.preventDefault();
         const form = event.target;
@@ -59,38 +25,39 @@ const handleSubmit = async (event) => {
                 'content-type': 'application/json'
             },
             body: JSON.stringify(info)
+
         })
             .then(res => res.json())
             .then(data => console.log(data))
 
     }
 
->>>>>>> 92a72edbf751f9a345fbf40751d7533f54671131
     // console.log(info)
+
     return (
         <div className='md:px-24 mt-5 md:mt-20'>
 
-            {/* Inquire Title  */}
+            {/ Inquire Title  /}
             <div className='px-5 md:px-0 mb-2 md:mb-10'>
                 <p className='text-xl font-bold'>Do you need support?</p>
                 <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>+880 1324-243474 </h4>
                 <p className='text-base'>Or write to us: info@cdzglobal.com</p>
             </div>
 
-            {/* Inquire Body  */}
+            {/ Inquire Body  /}
             <div className='grid md:grid-cols-3 md:gap-10 bg-[#F3F3F3] p-5 md:p-10'>
 
-                {/* Inquire Text section */}
+                {/ Inquire Text section /}
                 <div className='col-span-1 bg-no-repeat bg-left-bottom mb-2 md:mb-0 bg-hidden' style={{ backgroundImage: `url(${bgInquire})` }}>
                     <h2 className='text-lg md:text-2xl font-semibold md:mb-1 mt-2 md:mt-0'><span className="text-[#DA2128]">Inquire</span> now for Grabbing faster services</h2>
                     <p className='text-sm mt-1 md:mt-8 text-justify'>CDZ Global Logistics Ltd. is a growing provider of freight forwarding and logistics services in Bangladesh. Since its humble beginning in 2014, it quickly became one of the most well-known companies in the country.</p>
                 </div>
 
-                {/* Inquire Form Section */}
+                {/ Inquire Form Section /}
                 <div className='col-span-2'>
                     <form onSubmit={handleSubmit}>
                         <div class="grid md:grid-cols-2 gap-x-10 md:gap-y-5">
-                            {/* Name  */}
+                            {/ Name  /}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     Name
@@ -102,7 +69,7 @@ const handleSubmit = async (event) => {
                                     aria-label="name" />
                             </div>
 
-                            {/* E-mail  */}
+                            {/ E-mail  /}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     E-mail
@@ -115,7 +82,7 @@ const handleSubmit = async (event) => {
                                     aria-label="email" />
                             </div>
 
-                            {/* Phone  */}
+                            {/ Phone  /}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     Phone
@@ -128,7 +95,7 @@ const handleSubmit = async (event) => {
                                     aria-label="phone" />
                             </div>
 
-                            {/* Service Type  */}
+                            {/ Service Type  /}
                             <div class="border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     Service Type
@@ -153,7 +120,7 @@ const handleSubmit = async (event) => {
                             </div>
                         </div>
 
-                        {/* File Upload Field  */}
+                        {/ File Upload Field  /}
                         <div className='py-2'>
                             <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Upload Document</label>
                             <input
@@ -163,7 +130,7 @@ const handleSubmit = async (event) => {
                             /> <br />
                         </div>
 
-                        {/* Message (Text area)  */}
+                        {/ Message (Text area)  /}
                         <div>
                             <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Message</label>
                             <textarea
