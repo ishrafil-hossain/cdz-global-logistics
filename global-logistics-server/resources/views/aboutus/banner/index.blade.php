@@ -163,7 +163,7 @@
                                 <td>{{ $data->sub_title }}</td>
 
                                 <td>
-                                    <img src="{{ asset('storage/images/' . $data->banner) }}" alt="Icon"
+                                    <img src="{{ asset('storage/images/aboutusBanner/' . $data->banner) }}" alt="Icon"
                                         style="width: 90px; height: 50px;">
                                 </td>
                                 <td>{{ $data->pageTitle }}</td>

@@ -296,7 +296,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $fileNamebanner);
+            $request->banner->storeAs('public/images/aboutusBanner', $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -345,7 +345,7 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $updateData['banner']);
+            $request->banner->storeAs('public/images/aboutusBanner', $updateData['banner']);
         }
 
         $aboutUSUpdate->update($updateData);
