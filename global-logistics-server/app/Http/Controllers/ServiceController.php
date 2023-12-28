@@ -44,15 +44,6 @@ class ServiceController extends Controller
 
 
 
-        // // Check if an image is provided for 'child_icon'
-        // if ($request->hasFile('icon')) {
-        //     $fileNameicon = time() . '.' . $request->icon->getClientOriginalExtension();
-        //     $request->icon->storeAs('public/images', $fileNameicon);
-        // } else {
-        //     $fileNameicon = null;
-        // }
-
-
 
           // Check if an image is provided for 'child_icon'
           if ($request->hasFile('icon')) {

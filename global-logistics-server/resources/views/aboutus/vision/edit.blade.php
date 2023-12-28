@@ -73,6 +73,17 @@
                             <input type="text" name="info_two" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditVisionValues->info_two }}">
                         </div>
                     </div>
+                    <div class="row">
+
+                        <div class="col-12">
+                            <label class="form-label">Image <span class="text-danger">*</span></label>
+                            <input type="file" name="image" class="form-control" value="{{ $EditMissionValues->image }}">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/aboutus/vision')}}/{{ $EditVisionValues->image }}" alt="image">
+
+                        </div>
+
+                        
+                    </div>
 
 
 
