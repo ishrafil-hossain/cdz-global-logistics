@@ -6,7 +6,7 @@ import ServiceDetails from '../ServiceDetails/ServiceDetails';
 const Services = () => {
     const data = useLoaderData()
     const services = data.servicetitle
-    console.log(services)
+    // console.log(services)
     return (
         <div>
             <CommonBanner name={services}></CommonBanner>

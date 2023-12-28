@@ -11,16 +11,22 @@ const OurService = (props) => {
         <div>
             <div style={{ backgroundImage: `url(${bg})` }} className=" bg-no-repeat rounded-2xl bg-cover">
                 <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[335px] px-5 rounded-2xl relative group">
+                    
+                    {/* top left icon with background design  */}
                     <div className="w-[46px] h-[70px] bg-white flex items-center justify-center rounded-bl-3xl absolute top-0 group-hover:opacity-0 transition ease-in-out duration-500">
                         <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
                             <img className="w-6 h-6" src={icon} alt="" />
                         </div>
                     </div>
+
+                    {/* before hover text  */}
                     <div className="group-hover:opacity-0 transition ease-in-out duration-500 absolute top-44  2xl:top-36 left-3 right-2">
                         <p className='text-xs 2xl:text-base'>FEATURED STORIES</p>
                         <h2 className='text-lg md:text-xl 2xl:text-3xl font-bold mb-3'>{title}</h2>
                         <p className='text-xs xl:text-sm 2xl:text-lg'>{short_description}</p>
                     </div>
+
+                    {/* after hover text  */}
                     <div className="opacity-0 group-hover:opacity-100 transition ease-in-out duration-500 absolute top-14 lg:top-8 xl:top-12 left-3 right-2">
                         <p className='text-sm 2xl:text-base'>{hover_description}</p>
                         
