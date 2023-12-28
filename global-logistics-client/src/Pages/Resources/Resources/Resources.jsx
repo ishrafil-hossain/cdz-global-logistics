@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import CommonBanner from '../../Shared/CommonBanner/CommonBanner';
 import faqBanner from '../../../assets/images/faq/faq-banner.png'
 import { NavLink, Outlet } from 'react-router-dom';
@@ -6,6 +6,21 @@ import './Resources.css';
 
 const resources = { title: "Resources", banner: faqBanner }
 const Resources = () => {
+    const [profile, setProfile] = useState(true);
+    const [brochure, setBrochure] = useState(false);
+
+    const handleProfile = () => {
+        setProfile(true)
+        setBrochure(false)
+    }
+
+    const handleBrochure = () => {
+        setBrochure(true)
+        setProfile(false)
+    }
+
+    const pr = profile ? "active" : "inactive";
+    const br = brochure ? "active" : "inactive";
     return (
         <div>
             <CommonBanner name={resources}></CommonBanner>
@@ -13,10 +28,18 @@ const Resources = () => {
                 <nav className='col-span-1 w-[70%] lg:w-[50%]'>
                     <p className='font-bold mb-2'>Resources</p>
                     <div className='border-2 border-black border-r-0 p-2'>
-                        <NavLink to="/resources" activeClassName="active-link">Company Profile</NavLink>
+                        <NavLink
+                            onClick={handleProfile}
+                            to="/resources"
+                            className={pr}
+                        >Company Profile</NavLink>
                     </div>
                     <div className='border-2 border-black border-r-0 border-t-0 p-2'>
-                        <NavLink to="/resources/brochure" activeClassName="active-link">Company Brochure</NavLink>
+                        <NavLink
+                            onClick={handleBrochure}
+                            to="/resources/brochure"
+                            className={br}
+                        >Company Brochure</NavLink>
                     </div>
                 </nav>
 

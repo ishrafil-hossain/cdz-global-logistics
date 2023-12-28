@@ -1,5 +1,7 @@
-.active-link {
-    background-color: green;
-    color: #fff;
-    padding: 5px;
+.active {
+    color: #DA2128;
+  }
+
+  .inactive{
+    color: black;
   }
