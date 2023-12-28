@@ -21,7 +21,7 @@ export const router = createBrowserRouter([
       {
         path: '/',
         element: <Home></Home>,
-        loader: () => fetch('https://api.npoint.io/5b0d9866154777831bd2')
+        loader: () => fetch('http://127.0.0.1:8000/api/service')
       },
 
       // about route 
@@ -38,11 +38,11 @@ export const router = createBrowserRouter([
         element: <FAQ></FAQ>
       },
       {
-        path: '/resources/',
+        path: '/resources',
         element: <Resources></Resources>,
         children: [
           {
-            path: '/resources/',
+            path: '/resources',
             element: <CompanyProfile></CompanyProfile>
           },
           {
@@ -55,9 +55,9 @@ export const router = createBrowserRouter([
 
       // dynamic service route 
       {
-        path: '/service/:id',
+        path: '/service/:title',
         element: <Services></Services>,
-        loader: ({ params }) => fetch(`https://api.npoint.io/5b0d9866154777831bd2/${params.id}`)
+        loader: ({ params }) => fetch(`http://127.0.0.1:8000/api/service/${params.title}`)
       },
      
       {

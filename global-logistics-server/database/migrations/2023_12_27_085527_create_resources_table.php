@@ -17,13 +17,13 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('sub_title');
-            $table->string('resource_banner');
+            $table->string('banner');
+            $table->string('company_profile_title');
             $table->text('company_profile_description');
             $table->longText('company_profile_pdf');
+            $table->string('company_brochure_title');
             $table->text('company_brochure_description');
             $table->longText('company_brochure_pdf');
-
-
             $table->timestamps();
         });
     }

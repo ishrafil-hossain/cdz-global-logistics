@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BsCheck } from "react-icons/bs";
 
 const activities = [
@@ -35,6 +35,15 @@ const activities = [
 ]
 
 const Activities = () => {
+    const [activities, setActivities] = useState({})
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/companyActivities')
+            .then(res => res.json())
+            .then(data => setActivities(data.ActivitieslData))
+    }, [])
+
+    console.log(activities)
+
     return (
         <div className="px-5 md:px-20 my-5 md:my-12">
 
@@ -49,13 +58,13 @@ const Activities = () => {
             {/* Activities body  */}
             <div>
                 <h4 className='text-base md:text-xl font-bold'>COMPANY ACTIVITIES </h4>
-                <p className='text-base mt-3 mb-6 text-justify'>CDZ Global Logistics Ltd. is a visionary company with state-of-the-art solutions and services. Our loyalty to our clients and relationships with different buyers, local vendors & suppliers helped us advance the company and attain a reputation.</p>
+                <p className='text-base mt-3 mb-6 text-justify'>{activities?.short_des}</p>
 
             </div>
 
             {/* list of Activities  */}
             <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
-                {
+                {/* {
                     activities.map((item, index) => <div key={index}>
                         <div className='flex'>
                             <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
@@ -64,7 +73,51 @@ const Activities = () => {
                             <p className='text-sm font-bold'>{item.desc}</p>
                         </div>
                     </div>)
-                }
+                } */}
+
+
+                {/* info-1  */}
+                <div className='flex'>
+                    <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
+                        <BsCheck size={20} />
+                    </div>
+                    <p className='text-sm font-bold'>{activities.info_one}</p>
+                </div>
+                {/* info-2  */}
+                <div className='flex'>
+                    <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
+                        <BsCheck size={20} />
+                    </div>
+                    <p className='text-sm font-bold'>{activities.info_two}</p>
+                </div>
+                {/* info-3  */}
+                <div className='flex'>
+                    <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
+                        <BsCheck size={20} />
+                    </div>
+                    <p className='text-sm font-bold'>{activities.info_three}</p>
+                </div>
+                {/* info-4  */}
+                <div className='flex'>
+                    <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
+                        <BsCheck size={20} />
+                    </div>
+                    <p className='text-sm font-bold'>{activities.info_four}</p>
+                </div>
+                {/* info-5  */}
+                <div className='flex'>
+                    <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
+                        <BsCheck size={20} />
+                    </div>
+                    <p className='text-sm font-bold'>{activities.info_five}</p>
+                </div>
+                {/* info-6  */}
+                <div className='flex'>
+                    <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
+                        <BsCheck size={20} />
+                    </div>
+                    <p className='text-sm font-bold'>{activities.info_six}</p>
+                </div>
             </div>
         </div>
     );

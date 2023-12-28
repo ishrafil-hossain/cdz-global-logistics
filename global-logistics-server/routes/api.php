@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
-   
+
 });
 Route::get('service', [ServiceController::class, 'show']);
 
@@ -50,6 +50,9 @@ Route::get('corporateAddress', [ServiceController::class, 'corporateIndex']);
 Route::get('chattogramAddress', [ServiceController::class, 'chattogramIndex']);
 
 Route::post('/mail', [ServiceController::class,'send']);
+
+Route::get('/resource', [ServiceController::class,'resourceIndex']);
+
 
 
 

@@ -1,12 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import CommonBanner from '../../Shared/CommonBanner/CommonBanner'
-import aboutBanner from '../../../assets/images/about-us/about-banner.png'
 import AuthorityMessage from '../AuthorityMessage/AuthorityMessage';
 import Activities from '../Activities/Activities';
 import CommonCard from '../../Shared/CommonCard/CommonCard';
 import ourMission from '../../../assets/images/about-us/our-mission.png'
 
-const about = { serviceName: "About Us", banner: aboutBanner }
 
 const mission = {
     img: ourMission,
@@ -16,11 +14,17 @@ const mission = {
     info2: 'Achieve customer satisfaction added by appropriate tools.'
 }
 
-
 const AboutUs = () => {
+    const [aboutBanner, setAboutBanner] = useState({})
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/aboutUsBanner')
+            .then(res => res.json())
+            .then(data => setAboutBanner(data.aboutUsBannerlData))
+    }, [])
+   
     return (
-        <div>
-            <CommonBanner name={about}></CommonBanner>
+        <div className='container mx-auto'>
+            <CommonBanner name={aboutBanner}></CommonBanner>
             <Activities></Activities>
             <CommonCard value={mission} reverse="order-first md:order-last"></CommonCard>
             <CommonCard value={mission} reverse="order-first md:order-first"></CommonCard>

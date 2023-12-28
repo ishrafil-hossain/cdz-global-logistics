@@ -8,6 +8,7 @@ use App\Models\Authority;
 use App\Models\Goal;
 use App\Models\Mission;
 use App\Models\Vision;
+use App\Models\Resource;
 use Illuminate\Http\Request;
 
 class AboutUsController extends Controller
@@ -524,13 +525,117 @@ class AboutUsController extends Controller
 
         
 
-    public function resourceIndex()
+ public function resourceIndex()
     {
-        // $goalData = Goal::latest()->get();
+         $resourceData = Resource::latest()->get();
         return view("aboutus.resource.index", [
-            // 'goalData' => $goalData,
+             'resourceData' => $resourceData,
         ]);
     }
+
+    public function resourceStore(Request $request)
+    {
+        $request->validate([
+
+            'title'                        => 'required',
+            'sub_title'                    => 'required',
+            'banner'                       => 'required',
+            'company_profile_title'        => 'required',
+            'company_profile_description'  => 'required',
+            'company_profile_pdf'          => 'required',
+            'company_brochure_title'        => 'required',
+            'company_brochure_description' => 'required',
+            'company_brochure_pdf'         => 'required',
+
+        ]);
+
+        if ($request->hasFile('banner')) {
+            $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/ResourceBanner', $fileNamebanner);
+        } else {
+            $fileNamebanner = null;
+        }
+
+        if ($request->hasFile('company_profile_pdf')) {
+            $companyprofilepdf = time() . '.' . $request->company_profile_pdf->getClientOriginalExtension();
+            $request->company_profile_pdf->storeAs('public/pdf/profilepdf', $companyprofilepdf);
+        } else {
+            $companyprofilepdf = null;
+        }
+        if ($request->hasFile('company_brochure_pdf')) {
+            $companybrochurepdf = time() . '.' . $request->company_brochure_pdf->getClientOriginalExtension();
+            $request->company_brochure_pdf->storeAs('public/pdf/brochurepdf', $companybrochurepdf);
+        } else {
+            $companybrochurepdf = null;
+        }
+
+
+        Resource::create([
+
+            'title'                         => $request->title,
+            'sub_title'                     => $request->sub_title,
+            'banner'                        => $fileNamebanner,
+            'company_profile_title'         => $request->company_profile_title,
+            'company_profile_description'   => $request->company_profile_description,
+            'company_profile_pdf'           => $companyprofilepdf,
+            'company_brochure_title'        => $request->company_brochure_title,
+            'company_brochure_description'  => $request->company_brochure_description,
+            'company_brochure_pdf'          => $companybrochurepdf,
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function resourceedit($id)
+    {
+        $EditResourceValues = Resource::findOrFail(decrypt($id));
+        return view('aboutus.resource.edit', compact('EditResourceValues'));
+    }
+
+    public function resourceupdate(Request $request)
+    {
+        $resourceUpdate = Resource::find($request->resource_update_id);
+
+        $updateData = [
+            'title'                         => $request->title,
+            'sub_title'                     => $request->sub_title,
+            'company_profile_title'         => $request->company_profile_title,
+            'company_profile_description'   => $request->company_profile_description,
+            'company_brochure_title'        => $request->company_brochure_title,
+            'company_brochure_description'  => $request->company_brochure_description,
+
+        ];
+
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/ResourceBanner', $updateData['banner']);
+        }
+
+        if ($request->hasFile('company_profile_pdf')) {
+            $updateData['company_profile_pdf'] = time() . '.' . $request->company_profile_pdf->getClientOriginalExtension();
+            $request->company_profile_pdf->storeAs('public/pdf/profilepdf', $updateData['company_profile_pdf']);
+        }
+        if ($request->hasFile('company_brochure_pdf')) {
+            $updateData['company_brochure_pdf'] = time() . '.' . $request->company_brochure_pdf->getClientOriginalExtension();
+            $request->company_brochure_pdf->storeAs('public/pdf/brochurepdf', $updateData['company_brochure_pdf']);
+        }
+
+
+
+        $resourceUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    public function resourcedestroy(Request $request)
+    {
+        Resource::destroy($request->resource_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
     
 }
 
