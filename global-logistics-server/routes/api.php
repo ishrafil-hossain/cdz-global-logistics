@@ -35,6 +35,8 @@ Route::get('aboutUsBanner', [ServiceController::class, 'aboutUsbannerIndex']);
 
 Route::get('authorityMessage', [ServiceController::class, 'authorityIndex']);
 
+Route::get('chairmanMessage', [ServiceController::class, 'chairmanIndex']);
+
 Route::get('companyActivities', [ServiceController::class, 'activitiesIndex']);
 
 Route::get('companyMission', [ServiceController::class, 'missionIndex']);

@@ -60,12 +60,21 @@ Route::middleware([
     Route::post('aboutUsbanner/update', [AboutUsController::class, 'aboutUsbannerupdate'])->name('aboutUsbanner.update');
     Route::delete('aboutUsbanner/delete', [AboutUsController::class, 'aboutUsbannerdestroy'])->name('aboutUsbanner.delete');
 
-    //authority.index
+    //Managing message
     Route::get('authority/index', [AboutUsController::class, 'authorityIndex'])->name('authority.index');
     Route::post('authority/store', [AboutUsController::class, 'authorityStore'])->name('authority.store');
     Route::get('authority/edit/{id}', [AboutUsController::class, 'authorityedit'])->name('authority.edit');
     Route::post('authority/update', [AboutUsController::class, 'authorityupdate'])->name('authority.update');
     Route::delete('authority/delete', [AboutUsController::class, 'authoritydestroy'])->name('authority.delete');
+
+     //chairman message
+    Route::get('chairman/index', [AboutUsController::class, 'chairmanIndex'])->name('chairman.index');
+    Route::post('chairman/store', [AboutUsController::class, 'chairmanStore'])->name('chairman.store');
+    Route::get('chairman/edit/{id}', [AboutUsController::class, 'chairmanedit'])->name('chairman.edit');
+    Route::post('chairman/update', [AboutUsController::class, 'chairmanupdate'])->name('chairman.update');
+    Route::delete('chairman/delete', [AboutUsController::class, 'chairmandestroy'])->name('chairman.delete');
+
+
 
     //company activities
     Route::get('activities./index', [AboutUsController::class, 'activitiesIndex'])->name('activities.index');

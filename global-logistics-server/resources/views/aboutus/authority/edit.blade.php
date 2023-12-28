@@ -42,62 +42,29 @@
                     <div class="row">
 
                         <div class="col-6">
-                            <label class="form-label">Director Name<span class="text-danger">*</span></label>
-                            <input type="text" name="director_name" class="form-control" placeholder="Md sabbir" required value="{{ $EditAuthority->director_name }}">
+                            <label class="form-label">Managing Name<span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" placeholder="Md sabbir" required value="{{ $EditAuthority->name }}">
 
                         </div>
 
                         <div class="col-6">
-                            <label class="form-label">Director Designation<span class="text-danger">*</span></label>
-                            <input type="text" name="director_designation" class="form-control" placeholder="Managing director" required value="{{ $EditAuthority->director_designation }}">
-                        </div>
-                    </div>
-                    <div class="row">
-
-                        <div class="col-6">
-                            <label class="form-label">Director Image<span class="text-danger">*</span></label>
-                            <input type="file" name="director_image" class="form-control"  value="{{ $EditAuthority->director_image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditAuthority->director_image }}" alt="image">
-
-
-                        </div>
-
-                        <div class="col-6">
-                            <label class="form-label">Director Message<span class="text-danger">*</span></label>
-                            <textarea class="form-control" name="director_message" cols="30" rows="4">{{ $EditAuthority->director_message }}</textarea>
-
-                        </div>
-
-
-                    </div>
-
-                    <div class="row">
-
-                        <div class="col-6">
-                            <label class="form-label">Chairmain Name<span class="text-danger">*</span></label>
-                            <input type="text" name="chairmain_name" class="form-control" placeholder="Md sabbir" required value="{{ $EditAuthority->chairmain_name }}">
-
-                        </div>
-
-                        <div class="col-6">
-                            <label class="form-label">Chairmain Designation<span class="text-danger">*</span></label>
-                            <input type="text" name="chairman_designation" class="form-control" placeholder="CEO & MD" required value="{{ $EditAuthority->chairman_designation }}">
+                            <label class="form-label">Managing Designation<span class="text-danger">*</span></label>
+                            <input type="text" name="designation" class="form-control" placeholder="Managing director" required value="{{ $EditAuthority->designation }}">
                         </div>
                     </div>
                     <div class="row">
 
                         <div class="col-6">
-                            <label class="form-label">Chairmain Image<span class="text-danger">*</span></label>
-                            <input type="file" name="chairman_image" class="form-control"  value="{{ $EditAuthority->chairman_image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditAuthority->chairman_image }}" alt="image">
+                            <label class="form-label">Managing Image<span class="text-danger">*</span></label>
+                            <input type="file" name="image" class="form-control"  value="{{ $EditAuthority->image }}">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/managing/')}}/{{ $EditAuthority->image }}" alt="image">
 
 
                         </div>
 
                         <div class="col-6">
-                            <label class="form-label">Chairmain Message<span class="text-danger">*</span></label>
-
-                            <textarea class="form-control" name="chairman_message" cols="30" rows="4">{{ $EditAuthority->chairman_message }}</textarea>
+                            <label class="form-label">Managing Message<span class="text-danger">*</span></label>
+                            <textarea class="form-control" name="message" cols="30" rows="4">{{ $EditAuthority->message }}</textarea>
 
                         </div>
 

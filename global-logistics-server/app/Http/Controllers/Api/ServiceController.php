@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutUsbanner;
 use App\Models\Activities;
 use App\Models\Authority;
+use App\Models\Chairman;
 use App\Models\Contact\Banner;
 use App\Models\Contact\ChattogramOffice;
 use App\Models\Contact\CorporateOffice;
@@ -94,6 +95,7 @@ class ServiceController extends Controller
         ]);
     }
 
+    //managing
     public function authorityIndex()
     {
         $AuthorityData = Authority::latest()->first();
@@ -101,6 +103,18 @@ class ServiceController extends Controller
         return response()->json([
             'success' => true,
             'AuthorityData' => $AuthorityData,
+        ]);
+    }
+
+    //chairman
+
+    public function chairmanIndex()
+    {
+        $ChairmanData = Chairman::latest()->first();
+
+        return response()->json([
+            'success' => true,
+            'ChairmanData' => $ChairmanData,
         ]);
     }
 

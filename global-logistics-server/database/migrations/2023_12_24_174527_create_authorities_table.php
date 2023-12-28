@@ -15,15 +15,11 @@ return new class extends Migration
     {
         Schema::create('authorities', function (Blueprint $table) {
             $table->id();
-            $table->string('director_name');
-            $table->string('director_designation');
-            $table->string('director_image');
-            $table->string('director_message');
+            $table->string('name');
+            $table->string('designation');
+            $table->string('image');
+            $table->string('message');
 
-            $table->string('chairmain_name');
-            $table->string('chairman_designation');
-            $table->string('chairman_image');
-            $table->string('chairman_message');
             $table->timestamps();
         });
     }

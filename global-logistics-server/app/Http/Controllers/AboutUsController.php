@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AboutUsbanner;
 use App\Models\Activities;
 use App\Models\Authority;
+use App\Models\Chairman;
 use App\Models\Goal;
 use App\Models\Mission;
 use App\Models\Vision;
@@ -464,7 +465,6 @@ class AboutUsController extends Controller
     {
         $AuthorityData = Authority::latest()->get();
 
-
         return view("aboutus.authority.index", [
             'AuthorityData' => $AuthorityData,
 
@@ -475,46 +475,30 @@ class AboutUsController extends Controller
     {
         $request->validate([
 
-            'director_name' => 'required',
-            'director_designation' => 'required',
-            'director_image' => 'required',
-            'director_message' => 'required',
-            'chairmain_name' => 'required',
-            'chairman_designation' => 'required',
-            'chairman_image' => 'required',
-            'chairman_message' => 'required',
+            'name' => 'required',
+            'designation' => 'required',
+            'image' => 'required',
+            'message' => 'required',
 
 
         ]);
         // Check if an image is provided for 'banner'
-        if ($request->hasFile('director_image')) {
-            $fileNamedirector_image = time() . '.' . $request->director_image->getClientOriginalExtension();
-            $request->director_image->storeAs('public/images', $fileNamedirector_image);
+        if ($request->hasFile('image')) {
+            $fileNamedirector_image = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->storeAs('public/images/managing', $fileNamedirector_image);
         } else {
             $fileNamedirector_image = null;
         }
 
-        // Check if an image is provided for 'banner'
-        if ($request->hasFile('chairman_image')) {
-            $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
-            $request->chairman_image->storeAs('public/images', $fileNamechairman_image);
-        } else {
-            $fileNamechairman_image = null;
-        }
 
 
 
         Authority::create([
 
-            'director_name' => $request->director_name,
-            'director_designation' => $request->director_designation,
-            'director_message' => $request->director_message,
-            'chairmain_name' => $request->chairmain_name,
-            'chairman_designation' => $request->chairman_designation,
-            'chairman_message' => $request->chairman_message,
-
-            'director_image' => $fileNamedirector_image,
-            'chairman_image' => $fileNamechairman_image,
+            'name' => $request->name,
+            'designation' => $request->designation,
+            'message' => $request->message,
+            'image' => $fileNamedirector_image,
 
 
 
@@ -535,31 +519,17 @@ class AboutUsController extends Controller
 
         $updateData = [
 
-            'director_name' => $request->director_name,
-            'director_designation' => $request->director_designation,
-            'director_message' => $request->director_message,
-            'chairmain_name' => $request->chairmain_name,
-            'chairman_designation' => $request->chairman_designation,
-            'chairman_message' => $request->chairman_message,
-
+            'name'          => $request->name,
+            'designation'   => $request->designation,
+            'message'       => $request->message,
 
 
         ];
 
         // Check if an image is provided for 'banner'
-        if ($request->hasFile('director_image')) {
-            $fileNamedirector_image = time() . '.' . $request->director_image->getClientOriginalExtension();
-            $request->director_image->storeAs('public/images', $fileNamedirector_image);
-        } else {
-            $fileNamedirector_image = null;
-        }
-
-        // Check if an image is provided for 'banner'
-        if ($request->hasFile('chairman_image')) {
-            $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
-            $request->chairman_image->storeAs('public/images', $fileNamechairman_image);
-        } else {
-            $fileNamechairman_image = null;
+        if ($request->hasFile('image')) {
+            $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->storeAs('public/images/managing', $updateData['image']);
         }
 
         $AuthorityUpdate->update($updateData);
@@ -570,6 +540,92 @@ class AboutUsController extends Controller
     public function authoritydestroy(Request $request)
     {
         Authority::destroy($request->authority_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+    //chariman index
+
+    public function chairmanIndex()
+    {
+        $chairmanData = Chairman::latest()->get();
+
+        return view("aboutus.chairman.index", [
+            'chairmanData' => $chairmanData,
+
+        ]);
+    }
+
+    public function chairmanStore(Request $request)
+    {
+        $request->validate([
+
+            'name' => 'required',
+            'designation' => 'required',
+            'image' => 'required',
+            'message' => 'required',
+
+
+        ]);
+        // Check if an image is provided for 'banner'
+        if ($request->hasFile('image')) {
+            $fileNamedirector_image = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->storeAs('public/images/chairman', $fileNamedirector_image);
+        } else {
+            $fileNamedirector_image = null;
+        }
+
+
+
+
+        Chairman::create([
+
+            'name' => $request->name,
+            'designation' => $request->designation,
+            'message' => $request->message,
+            'image' => $fileNamedirector_image,
+
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function chairmanedit($id)
+    {
+        $EditChairman = Chairman::findOrFail(decrypt($id));
+        return view('aboutus.chairman.edit', compact('EditChairman'));
+    }
+
+    public function chairmanupdate(Request $request)
+    {
+        $chairmanUpdate = Chairman::find($request->chairman_update_id);
+
+        $updateData = [
+
+            'name'          => $request->name,
+            'designation'   => $request->designation,
+            'message'       => $request->message,
+
+
+        ];
+
+        // Check if an image is provided for 'banner'
+        if ($request->hasFile('image')) {
+            $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->storeAs('public/images/chairman', $updateData['image']);
+        }
+
+        $chairmanUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    public function chairmandestroy(Request $request)
+    {
+        Chairman::destroy($request->chairman_delete_id);
 
         return back()->with('success', 'Deleted successfully');
     }

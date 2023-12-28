@@ -58,7 +58,8 @@
                 </a>
                 <div class="collapse" id="authority" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        <a class="nav-link" href="{{ route('authority.index') }}">Add Message </a>
+                        <a class="nav-link" href="{{ route('authority.index') }}">Manager Message </a>
+                        <a class="nav-link" href="{{ route('chairman.index') }}">Chairman Message </a>
 
 
                     </nav>
