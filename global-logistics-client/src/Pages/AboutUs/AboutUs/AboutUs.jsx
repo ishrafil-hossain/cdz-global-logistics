@@ -22,6 +22,7 @@ const AboutUs = () => {
 
     const [aboutBanner, setAboutBanner] = useState({})
     const [vision, setVision] = useState({})
+    const [goal, setGoal] = useState({})
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/aboutUsBanner')
             .then(res => res.json())
@@ -29,10 +30,18 @@ const AboutUs = () => {
     }, [])
 
    
+    // vision 
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/companyVision')
             .then(res => res.json())
             .then(data => setVision(data.visionData))
+    }, [])
+
+    // goal 
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/companyGoal')
+            .then(res => res.json())
+            .then(data => setGoal(data.goalData))
     }, [])
    
     return (
@@ -41,7 +50,7 @@ const AboutUs = () => {
             <Activities></Activities>
             <CommonCard value={mission} path="mission" reverse="order-first md:order-last"></CommonCard>
             <CommonCard value={vision} path="vision" reverse="order-first md:order-first"></CommonCard>
-            <CommonCard value={mission} reverse="order-first md:order-last"></CommonCard>
+            <CommonCard value={goal} path="goal" reverse="order-first md:order-last"></CommonCard>
             <AuthorityMessage></AuthorityMessage>
         </div>
     );
