@@ -57,7 +57,7 @@
                         <div class="col-6">
                             <label class="form-label">Director Image<span class="text-danger">*</span></label>
                             <input type="file" name="director_image" class="form-control"  value="{{ $EditAuthority->director_image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditAuthority->director_image }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/authority')}}/{{ $EditAuthority->director_image }}" alt="image">
 
 
                         </div>
@@ -89,7 +89,7 @@
                         <div class="col-6">
                             <label class="form-label">Chairmain Image<span class="text-danger">*</span></label>
                             <input type="file" name="chairman_image" class="form-control"  value="{{ $EditAuthority->chairman_image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditAuthority->chairman_image }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/authority')}}/{{ $EditAuthority->chairman_image }}" alt="image">
 
 
                         </div>

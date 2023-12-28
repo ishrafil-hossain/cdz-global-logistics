@@ -153,7 +153,7 @@
                         <td>{{ $data->director_designation }}</td>
 
                         <td>
-                            <img src="{{ asset('storage/images/' . $data->director_image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                            <img src="{{ asset('storage/images/authority/' . $data->director_image) }}" alt="Icon" style="width: 90px; height: 50px;">
                         </td>
                         <td>{{ $data->director_message }}</td>
 
@@ -161,7 +161,7 @@
                         <td>{{ $data->chairman_designation }}</td>
 
                         <td>
-                            <img src="{{ asset('storage/images/' . $data->chairman_image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                            <img src="{{ asset('storage/images/authority/' . $data->chairman_image) }}" alt="Icon" style="width: 90px; height: 50px;">
                         </td>
                         <td>{{ $data->chairman_message }}</td>
 

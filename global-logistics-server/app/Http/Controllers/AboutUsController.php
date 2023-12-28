@@ -488,7 +488,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('director_image')) {
             $fileNamedirector_image = time() . '.' . $request->director_image->getClientOriginalExtension();
-            $request->director_image->storeAs('public/images', $fileNamedirector_image);
+            $request->director_image->storeAs('public/images/authority', $fileNamedirector_image);
         } else {
             $fileNamedirector_image = null;
         }
@@ -496,7 +496,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('chairman_image')) {
             $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
-            $request->chairman_image->storeAs('public/images', $fileNamechairman_image);
+            $request->chairman_image->storeAs('public/images/authority', $fileNamechairman_image);
         } else {
             $fileNamechairman_image = null;
         }
