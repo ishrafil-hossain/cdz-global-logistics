@@ -1,13 +1,25 @@
 import React from 'react';
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
+import ReactWhatsapp from 'react-whatsapp';
 
 const TopHeader = () => {
     return (
         <div className='bg-[#DA2128] flex justify-between px-2 md:pl-28 lg:pl-48 lg:pr-20'>
             <div className="py-2 flex items-center md:text-xl">
-                <FaFacebookF className='mr-2 md:mr-10 text-white' />
-                <FaLinkedinIn className='mr-2 md:mr-10 text-white' />
-                <FaWhatsapp color="white" />
+                <Link to='https://www.facebook.com/cdzglobalbd'>
+                    <FaFacebookF className='mr-2 md:mr-10 text-white' />
+                </Link>
+                <Link to="https://www.linkedin.com/company/cdz-globalbd/">
+                    <FaLinkedinIn className='mr-2 md:mr-10 text-white' />
+                </Link>
+                <ReactWhatsapp
+                    number='+880 1828632233'
+                    message='Hello Dear Logistics group, I wanna talk to you'>
+                    <FaWhatsapp color="white" />
+                </ReactWhatsapp>
+
+
             </div>
 
             {/* search bar  */}
