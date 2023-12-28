@@ -4,6 +4,7 @@ import PartnersLogo from '../../../assets/images/Partners-Logo.png'
 import { LiaGreaterThanSolid } from "react-icons/lia";
 import { Link } from "react-router-dom";
 import CommonButton from "../CommonButton/CommonButton";
+import ReactWhatsapp from "react-whatsapp";
 
 const Footer = () => {
     return (
@@ -18,10 +19,20 @@ const Footer = () => {
                     <div className="flex items-center mt-5 md:mt-10">
                         <CommonButton name={'Get Quote'}></CommonButton>
                     </div>
+
+                    {/* social contact section  */}
                     <div className="flex text-3xl mt-4 md:mt-10">
-                        <FaSquareFacebook className="mr-5" />
-                        <FaLinkedin className="mr-5" />
-                        <FaSquareWhatsapp />
+                        <Link to='https://www.facebook.com/cdzglobalbd'>
+                            <FaSquareFacebook className="mr-5" />
+                        </Link>
+                        <Link to="https://www.linkedin.com/company/cdz-globalbd/">
+                            <FaLinkedin className="mr-5" />
+                        </Link>
+                        <ReactWhatsapp
+                            number='+880 1828632233'
+                            message='Hello Dear Logistics group, I wanna talk to you'>
+                            <FaSquareWhatsapp />
+                        </ReactWhatsapp>
                     </div>
                 </div>
 

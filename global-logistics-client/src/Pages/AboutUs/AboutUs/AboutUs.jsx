@@ -4,6 +4,7 @@ import AuthorityMessage from '../AuthorityMessage/AuthorityMessage';
 import Activities from '../Activities/Activities';
 import CommonCard from '../../Shared/CommonCard/CommonCard';
 import ourMission from '../../../assets/images/about-us/our-mission.png'
+import { useLoaderData } from 'react-router-dom';
 
 
 const mission = {
@@ -15,19 +16,31 @@ const mission = {
 }
 
 const AboutUs = () => {
+    const data = useLoaderData()
+    const mission = data.missionData
+    console.log(mission)
+
     const [aboutBanner, setAboutBanner] = useState({})
+    const [vision, setVision] = useState({})
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/aboutUsBanner')
             .then(res => res.json())
             .then(data => setAboutBanner(data.aboutUsBannerlData))
+    }, [])
+
+   
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/companyVision')
+            .then(res => res.json())
+            .then(data => setVision(data.visionData))
     }, [])
    
     return (
         <div className='container mx-auto'>
             <CommonBanner name={aboutBanner}></CommonBanner>
             <Activities></Activities>
-            <CommonCard value={mission} reverse="order-first md:order-last"></CommonCard>
-            <CommonCard value={mission} reverse="order-first md:order-first"></CommonCard>
+            <CommonCard value={mission} path="mission" reverse="order-first md:order-last"></CommonCard>
+            <CommonCard value={vision} path="vision" reverse="order-first md:order-first"></CommonCard>
             <CommonCard value={mission} reverse="order-first md:order-last"></CommonCard>
             <AuthorityMessage></AuthorityMessage>
         </div>
