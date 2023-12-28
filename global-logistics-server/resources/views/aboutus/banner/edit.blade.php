@@ -49,7 +49,7 @@
 
                         <div class="col-6">
                             <label class="form-label">Title<span class="text-danger">*</span></label>
-                            <input type="text" name="title" class="form-control" placeholder="About US" required value="{{ $EditAboutUsbanner->id }}">
+                            <input type="text" name="title" class="form-control" placeholder="About US" required value="{{ $EditAboutUsbanner->title }}">
 
                         </div>
 
