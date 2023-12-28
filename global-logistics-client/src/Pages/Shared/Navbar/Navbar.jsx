@@ -9,9 +9,9 @@ const Navbar = () => {
     const [services, setServices] = useState([])
 
     useEffect(() => {
-        fetch('https://api.npoint.io/5b0d9866154777831bd2')
+        fetch('http://127.0.0.1:8000/api/service')
             .then(res => res.json())
-            .then(data => setServices(data))
+            .then(data => setServices(data.service))
     }, [])
 
     return (
@@ -62,11 +62,11 @@ const Navbar = () => {
                             <button className='block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14'>SERVICES
                                 <div className="absolute -ml-48 md:ml-0 p-5 w-60 rounded-lg shadow-lg text-white text-md bg-[#31373F] text-start hidden group-hover:block">
                                     {
-                                        services.map((service, index) => <Link key={index}
+                                        services?.map((service, index) => <Link key={index}
                                             className='mb-3 block hover:border-b-2 text-sm hover:border-red-700 hover:text-gray-400'
-                                            to={`/service/${service.id}`}
+                                            to={`/service/${service?.title}`}
                                             onClick={() => setOpen(false)}
-                                        >{service.serviceName}
+                                        >{service?.title}
                                         </Link>)
                                     }
                                 </div>
