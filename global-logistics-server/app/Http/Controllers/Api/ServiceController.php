@@ -15,6 +15,7 @@ use App\Models\Mission;
 use App\Models\Service;
 use App\Models\Statistics;
 use App\Models\Vision;
+use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactUs;
@@ -37,29 +38,29 @@ class ServiceController extends Controller
     public function search(Request $request)
     {
         $search = $request->input('search');
-    
+
         $serchData = Service::when($search, function ($query, $search) {
             return $query->where('title', 'like', '%' . $search . '%')
                          ->orWhere('sub_title', 'like', '%' . $search . '%')
                          ->orWhere('short_description', 'like', '%' . $search . '%')
                          ->orWhere('hover_description', 'like', '%' . $search . '%')
                          ->orWhere('main_title', 'like', '%' . $search . '%');
-                        
+
         })->get();
-    
+
         return response()->json([
             'success' => true,
             'serchData' => $serchData,
         ]);
     }
-    
+
     public function showServiceName($title)
     {
 
         $service = Service::with('parentServicemodel')->where('title', $title)->firstOrFail();
         return response()->json([
             'success' => true,
-        
+
             'servicetitle' => $service,
         ]);
     }
@@ -192,7 +193,7 @@ class ServiceController extends Controller
             'message'  => 'required|max:255',
         ]);
 
-        
+
         if ($request->hasFile('pdf_file') && $request->file('pdf_file')->isValid()) {
             $pdfFile = $request->file('pdf_file');
 
@@ -211,5 +212,16 @@ class ServiceController extends Controller
                 'message' => 'Please upload a valid PDF file!',
             ], 422);
         }
+    }
+
+    public function resourceIndex(){
+
+        $resourceData = Resource::latest()->first();
+
+        return response()->json([
+            'success' => true,
+            'resourceData' => $resourceData,
+        ]);
+
     }
 }

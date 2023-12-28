@@ -70,43 +70,56 @@
                                             <div class="col-12">
                                                 <label class="form-label">Resource Banner<span
                                                         class="text-danger">*</span></label>
-                                                <input type="file" name="resource_banner" class="form-control" required>
+                                                <input type="file" name="banner" class="form-control" required>
                                             </div>
 
                                         </div>
                                         <br>
 
                                         <div class="row">
+                                            <div class="col-12">
+                                                <label class="form-label"> Profile Title<span class="text-danger">*</span></label>
+                                                <input type="text" name="company_profile_title" class="form-control" required>
+
+                                            </div>
+
 
                                             <div class="col-6">
 
-                                                <label class="form-label">Company Profile Pdf</label>
+                                                <label class="form-label"> Profile Description<span class="text-danger">*</span></label>
+                                                <textarea class="form-control" name="company_profile_description" cols="30" rows="4"></textarea>
+
+                                            </div>
+                                            <div class="col-6">
+
+                                                <label class="form-label">Company Profile Pdf<span class="text-danger">*</span></label>
                                                 <input type="file" name="company_profile_pdf" class="form-control">
 
                                             </div>
-                                            <div class="col-6">
-
-                                                <label class="form-label"> Profile Description</label>
-                                                <textarea class="form-control" name="company_profile_description" cols="30" rows="4"></textarea>
-
-
-                                            </div>
                                         </div>
                                         <br>
 
                                         <div class="row">
 
+                                            <div class="col-12">
+                                                <label class="form-label"> Brochure Title<span class="text-danger">*</span></label>
+                                                <input type="text" name="company_brochure_title" class="form-control" required>
+
+                                            </div>
+
+
+
                                             <div class="col-6">
 
-                                                <label class="form-label">Company Brochure pdf</label>
-                                                <input type="file" name="company_brochure_pdf" class="form-control">
+
+                                                <label class="form-label"> Brochure Description<span class="text-danger">*</span></label>
+                                                <textarea class="form-control" name="company_brochure_description" cols="30" rows="4"></textarea>
 
                                             </div>
                                             <div class="col-6">
 
-                                                <label class="form-label"> Brochure Ddescription</label>
-                                                <textarea class="form-control" name="company_brochure_description" cols="30" rows="4"></textarea>
-
+                                                <label class="form-label">Company Brochure pdf<span class="text-danger">*</span></label>
+                                                <input type="file" name="company_brochure_pdf" class="form-control">
 
                                             </div>
                                         </div>
@@ -131,18 +144,60 @@
                             <th>SL</th>
                             <th>Title</th>
                             <th>Sub_title</th>
-                            <th>Resource Banner</th>
+                            <th>Banner</th>
+                            <th>Profile title</th>
                             <th>Company Profile Pdf</th>
-                            <th>Profile Description</th>
+                            <th> Brochure title</th>
                             <th>Company Brochure pdf</th>
-                            <th> Brochure Ddescription</th>
                             <th>Action</th>
                         </tr>
                     </thead>
+                    @forelse ($resourceData as $key => $resource )
+                        <tr>
+                            <td>{{ $key + 1 }}</td>
 
+                            <td>{{ $resource->title }}</td>
+                            <td>{{ $resource->sub_title }}</td>
 
+                            <td>
+                                <img src="{{ asset('storage/images/ResourceBanner/' . $resource->banner) }}" alt="Icon"
+                                     style="width: 90px; height: 50px;">
+                            </td>
+                            <td>{{ $resource->company_profile_title }}</td>
+                            <td>
+                                <a href="{{ asset('storage/pdf/profilepdf/' . $resource->company_profile_pdf) }}" download class="btn btn-group btn-success"><i class="fa-solid fa-download"></i></a>
 
+                            </td>
+                            <td>{{ $resource->company_brochure_title }}</td>
+                            <td>
+                                <a href="{{ asset('storage/pdf/brochurepdf/' . $resource->company_brochure_pdf) }}" download class="btn btn-group btn-success"><i class="fa-solid fa-download"></i></a>
 
+                            </td>
+
+                            <td class="d-flex">
+                                <a class="btn btn-primary me-1"
+                                   href="{{ route('resource.edit', encrypt($resource->id)) }}"
+                                   style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                    <i class="fa fa-edit" aria-hidden="true"></i>
+                                </a>
+                                <form action="{{ route('resource.delete') }}" method="POST"
+                                      onsubmit="return confirm('Are you sure?')"
+                                      style="display: inline-block; width: 40px; text-align: center;">
+                                    @method('DELETE')
+                                    @csrf
+                                    <input type="hidden" name="resource_delete_id"
+                                           value="{{ $resource->id }}">
+                                    <button class="btn btn-danger btn-sm" style="width: 40px;"><i
+                                            class="fas fa-trash"></i></button>
+                                </form>
+
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" class="text-center text-danger">No data available</td>
+                        </tr>
+                    @endforelse
 
                 </table>
             </div>
