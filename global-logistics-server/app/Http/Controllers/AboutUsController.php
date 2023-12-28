@@ -9,11 +9,12 @@ use App\Models\Goal;
 use App\Models\Mission;
 use App\Models\Vision;
 use App\Models\Resource;
+use App\Models\RequestQuote;
 use Illuminate\Http\Request;
 
 class AboutUsController extends Controller
 {
-    //mission 
+    //mission
 
     public function missionIndex()
     {
@@ -82,7 +83,7 @@ class AboutUsController extends Controller
 
 
 
-    //mission 
+    //mission
 
     public function visionIndex()
     {
@@ -150,7 +151,7 @@ class AboutUsController extends Controller
     }
 
 
-    //Our Goal 
+    //Our Goal
 
     public function goalIndex()
     {
@@ -218,7 +219,7 @@ class AboutUsController extends Controller
     }
 
 
-    //aboutUs banner 
+    //aboutUs banner
 
     public function aboutUsbannerIndex()
     {
@@ -265,7 +266,7 @@ class AboutUsController extends Controller
               'metaDescription' => $request->metaDescription,
               'metaKeywords' => $request->metaKeywords,
               'metaAuthor' => $request->metaAuthor,
-  
+
 
 
         ]);
@@ -291,8 +292,8 @@ class AboutUsController extends Controller
               'metaDescription' => $request->metaDescription,
               'metaKeywords' => $request->metaKeywords,
               'metaAuthor' => $request->metaAuthor,
-  
-       
+
+
         ];
 
         if ($request->hasFile('banner')) {
@@ -312,12 +313,12 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
-      //Company Activities 
+      //Company Activities
 
       public function activitiesIndex()
       {
           $ActivitieslData = Activities::latest()->get();
-          
+
         $seoData = [
             'title' => 'Your Service Page Title',
             'description' => 'Description of your service page.',
@@ -332,7 +333,7 @@ class AboutUsController extends Controller
       public function activitiesStore(Request $request)
       {
           $request->validate([
-  
+
               'title' => 'required',
               'short_des' => 'required',
               'info_one' => 'required',
@@ -341,12 +342,12 @@ class AboutUsController extends Controller
               'info_four' => 'required',
               'info_five' => 'required',
               'info_six' => 'required',
-  
+
           ]);
-  
-  
+
+
           Activities::create([
-  
+
               'title' => $request->title,
               'short_des' => $request->short_des,
               'info_one' => $request->info_one,
@@ -355,17 +356,17 @@ class AboutUsController extends Controller
               'info_four' => $request->info_four,
               'info_five' => $request->info_five,
               'info_six' => $request->info_six,
-              
+
            //for seo
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
             'metaKeywords' => $request->metaKeywords,
             'metaAuthor' => $request->metaAuthor,
 
-  
-  
+
+
           ]);
-  
+
           return back()->with('success', 'Data created successfully');
       }
       public function activitiesedit($id)
@@ -373,13 +374,13 @@ class AboutUsController extends Controller
           $EditActivities = Activities::findOrFail(decrypt($id));
           return view('aboutus.activities.edit', compact('EditActivities'));
       }
-  
+
       public function activitiesupdate(Request $request)
       {
           $ActivitiesUpdate = Activities::find($request->activities_update_id);
-  
+
           $updateData = [
-             
+
             'title' => $request->title,
             'short_des' => $request->short_des,
             'info_one' => $request->info_one,
@@ -388,7 +389,7 @@ class AboutUsController extends Controller
             'info_four' => $request->info_four,
             'info_five' => $request->info_five,
             'info_six' => $request->info_six,
-            
+
            //for seo
            'pageTitle' => $request->pageTitle,
            'metaDescription' => $request->metaDescription,
@@ -396,37 +397,37 @@ class AboutUsController extends Controller
            'metaAuthor' => $request->metaAuthor,
 
           ];
-  
-       
+
+
           $ActivitiesUpdate->update($updateData);
-  
+
           return back()->with('success', 'Update successfully');
       }
 
       public function activitiesdestroy(Request $request)
       {
         Activities::destroy($request->activities_delete_id);
-  
+
           return back()->with('success', 'Deleted successfully');
       }
 
-          //Company Activities 
+          //Company Activities
 
           public function authorityIndex()
           {
               $AuthorityData = Authority::latest()->get();
-              
-         
+
+
               return view("aboutus.authority.index", [
                   'AuthorityData' => $AuthorityData,
-              
+
               ]);
           }
 
           public function authorityStore(Request $request)
           {
               $request->validate([
-      
+
                   'director_name' => 'required',
                   'director_designation' => 'required',
                   'director_image' => 'required',
@@ -435,8 +436,8 @@ class AboutUsController extends Controller
                   'chairman_designation' => 'required',
                   'chairman_image' => 'required',
                   'chairman_message' => 'required',
-      
-      
+
+
               ]);
               // Check if an image is provided for 'banner'
               if ($request->hasFile('director_image')) {
@@ -445,7 +446,7 @@ class AboutUsController extends Controller
               } else {
                   $fileNamedirector_image = null;
               }
-      
+
               // Check if an image is provided for 'banner'
               if ($request->hasFile('chairman_image')) {
                   $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
@@ -453,25 +454,25 @@ class AboutUsController extends Controller
               } else {
                   $fileNamechairman_image = null;
               }
-      
-      
-      
+
+
+
               Authority::create([
-      
+
                   'director_name' => $request->director_name,
                   'director_designation' => $request->director_designation,
                   'director_message' => $request->director_message,
                   'chairmain_name' => $request->chairmain_name,
                   'chairman_designation' => $request->chairman_designation,
                   'chairman_message' => $request->chairman_message,
-            
+
                   'director_image' => $fileNamedirector_image,
                   'chairman_image' => $fileNamechairman_image,
-                  
-      
-      
+
+
+
               ]);
-      
+
               return back()->with('success', 'Data created successfully');
           }
 
@@ -484,20 +485,20 @@ class AboutUsController extends Controller
           public function authorityupdate(Request $request)
           {
               $AuthorityUpdate = Authority::find($request->authority_update_id);
-      
+
               $updateData = [
-              
+
                 'director_name' => $request->director_name,
                 'director_designation' => $request->director_designation,
                 'director_message' => $request->director_message,
                 'chairmain_name' => $request->chairmain_name,
                 'chairman_designation' => $request->chairman_designation,
                 'chairman_message' => $request->chairman_message,
-          
-                 
-             
+
+
+
               ];
-      
+
                // Check if an image is provided for 'banner'
                if ($request->hasFile('director_image')) {
                 $fileNamedirector_image = time() . '.' . $request->director_image->getClientOriginalExtension();
@@ -505,7 +506,7 @@ class AboutUsController extends Controller
             } else {
                 $fileNamedirector_image = null;
             }
-    
+
             // Check if an image is provided for 'banner'
             if ($request->hasFile('chairman_image')) {
                 $fileNamechairman_image = time() . '.' . $request->chairman_image->getClientOriginalExtension();
@@ -513,20 +514,20 @@ class AboutUsController extends Controller
             } else {
                 $fileNamechairman_image = null;
             }
-    
+
               $AuthorityUpdate->update($updateData);
-      
+
               return back()->with('success', 'Update successfully');
           }
 
           public function authoritydestroy(Request $request)
           {
             Authority::destroy($request->authority_delete_id);
-      
+
               return back()->with('success', 'Deleted successfully');
           }
 
-        
+
 
  public function resourceIndex()
     {
@@ -639,7 +640,89 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
-    
+//    Request  A Quote
+
+    public function requestquoteIndex()
+    {
+        $requestquoteData = RequestQuote::latest()->get();
+        return view("aboutus.requestquote.index", [
+            'requestquoteData' => $requestquoteData,
+        ]);
+    }
+
+    public function requestquoteStore(Request $request)
+    {
+        $request->validate([
+
+            'title'         => 'required',
+            'sub_title'     => 'required',
+            'banner'        => 'required',
+            'phone'         => 'required',
+            'email'         => 'required',
+
+        ]);
+
+        if ($request->hasFile('banner')) {
+            $requestNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/RequestQuoteBanner', $requestNamebanner);
+        } else {
+            $requestNamebanner = null;
+        }
+
+
+
+        RequestQuote::create([
+
+            'title'         => $request->title,
+            'sub_title'     => $request->sub_title,
+            'banner'        => $requestNamebanner,
+            'phone'         => $request->phone,
+            'email'         => $request->email,
+
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function requestquoteedit($id)
+    {
+        $EditRequestQuoteValues = RequestQuote::findOrFail(decrypt($id));
+        return view('aboutus.requestquote.edit', compact('EditRequestQuoteValues'));
+    }
+
+    public function requestquoteupdate(Request $request)
+    {
+        $requestquoteUpdate = RequestQuote::find($request->requestquote_update_id);
+
+        $updateData = [
+            'title'         => $request->title,
+            'sub_title'     => $request->sub_title,
+            'phone'         => $request->phone,
+            'email'         => $request->email,
+        ];
+
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/RequestQuoteBanner', $updateData['banner']);
+        }
+        $requestquoteUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+
+    public function requestquotedestroy(Request $request)
+    {
+        RequestQuote::destroy($request->requestquote_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+
+
 }
 
 

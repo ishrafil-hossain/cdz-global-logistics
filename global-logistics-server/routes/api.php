@@ -54,6 +54,9 @@ Route::post('/mail', [ServiceController::class,'send']);
 Route::get('/resource', [ServiceController::class,'resourceIndex']);
 
 
+Route::get('/requestquote', [ServiceController::class,'requestquoteIndex']);
+
+
 
 
 

@@ -12,6 +12,7 @@ use App\Models\Contact\CorporateOffice;
 use App\Models\Goal;
 use App\Models\HomeSection;
 use App\Models\Mission;
+use App\Models\RequestQuote;
 use App\Models\Service;
 use App\Models\Statistics;
 use App\Models\Vision;
@@ -224,4 +225,18 @@ class ServiceController extends Controller
         ]);
 
     }
+
+    public function requestquoteIndex(){
+
+        $requestquoteData = RequestQuote::latest()->first();
+
+        return response()->json([
+            'success' => true,
+            'requestquoteData' => $requestquoteData,
+        ]);
+
+    }
+
+
+
 }
