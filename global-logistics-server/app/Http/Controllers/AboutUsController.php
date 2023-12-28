@@ -200,9 +200,16 @@ class AboutUsController extends Controller
             'short_des' => 'required',
             'info_one' => 'required',
             'info_two' => 'required',
+            'image' => 'required',
 
         ]);
-
+        // Check if an image is provided for 'banner'
+        if ($request->hasFile('image')) {
+            $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->storeAs('public/images/aboutus/goal', $fileNameimage);
+        } else {
+            $fileNameimage = null;
+        }
 
         Goal::create([
 
@@ -210,6 +217,7 @@ class AboutUsController extends Controller
             'short_des' => $request->short_des,
             'info_one' => $request->info_one,
             'info_two' => $request->info_two,
+            'image' => $fileNameimage,
 
 
         ]);
@@ -235,7 +243,14 @@ class AboutUsController extends Controller
 
         ];
 
-
+   
+        // Check if an image is provided for 'banner'
+        if ($request->hasFile('image')) {
+            $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->storeAs('public/images/aboutus/goal', $fileNameimage);
+        } else {
+            $fileNameimage = null;
+        }
 
         $goalUpdate->update($updateData);
 
