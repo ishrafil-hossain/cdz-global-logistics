@@ -46,6 +46,7 @@
                         <a class="nav-link" href="{{ route('mission.index') }}">Our Mission</a>
                         <a class="nav-link" href="{{ route('vision.index') }}">Our Vision</a>
                         <a class="nav-link" href="{{ route('goal.index') }}">Our Goal</a>
+                        <a class="nav-link" href="{{ route('requestquote.index') }}">Request A Quote</a>
 
                     </nav>
                 </div>
@@ -103,7 +104,7 @@
                     data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
                         <a class="nav-link" href="{{ route('resource.index') }}">Add Resource</a>
-                     
+
                     </nav>
                 </div>
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#User"

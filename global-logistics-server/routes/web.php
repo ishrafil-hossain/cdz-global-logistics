@@ -94,6 +94,13 @@ Route::middleware([
     Route::post('goal/update', [AboutUsController::class, 'goalupdate'])->name('goal.update');
     Route::delete('goal/delete', [AboutUsController::class, 'goaldestroy'])->name('goal.delete');
 
+//    Request a Quote
+    Route::get('requestquote/index', [AboutUsController::class, 'requestquoteIndex'])->name('requestquote.index');
+    Route::post('requestquote/store', [AboutUsController::class, 'requestquoteStore'])->name('requestquote.store');
+    Route::get('requestquote/edit/{id}', [AboutUsController::class, 'requestquoteedit'])->name('requestquote.edit');
+    Route::post('requestquote/update', [AboutUsController::class, 'requestquoteupdate'])->name('requestquote.update');
+    Route::delete('requestquote/delete', [AboutUsController::class, 'requestquotedestroy'])->name('requestquote.delete');
+
     // resources and sharing
     Route::get('resource/index', [AboutUsController::class, 'resourceIndex'])->name('resource.index');
     Route::post('resource/store', [AboutUsController::class, 'resourceStore'])->name('resource.store');

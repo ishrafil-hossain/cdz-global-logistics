@@ -9,11 +9,12 @@ use App\Models\Goal;
 use App\Models\Mission;
 use App\Models\Vision;
 use App\Models\Resource;
+use App\Models\RequestQuote;
 use Illuminate\Http\Request;
 
 class AboutUsController extends Controller
 {
-    //mission 
+    //mission
 
     public function missionIndex()
     {
@@ -97,7 +98,7 @@ class AboutUsController extends Controller
 
 
 
-    //mission 
+    //mission
 
     public function visionIndex()
     {
@@ -182,7 +183,7 @@ class AboutUsController extends Controller
     }
 
 
-    //Our Goal 
+    //Our Goal
 
     public function goalIndex()
     {
@@ -243,7 +244,7 @@ class AboutUsController extends Controller
 
         ];
 
-   
+
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
@@ -265,7 +266,7 @@ class AboutUsController extends Controller
     }
 
 
-    //aboutUs banner 
+    //aboutUs banner
 
     public function aboutUsbannerIndex()
     {
@@ -307,7 +308,7 @@ class AboutUsController extends Controller
             'title' => $request->title,
             'sub_title' => $request->sub_title,
             'banner' => $fileNamebanner,
-            //for seo
+
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
             'metaKeywords' => $request->metaKeywords,
@@ -359,7 +360,7 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
-    //Company Activities 
+    //Company Activities
 
     public function activitiesIndex()
     {
@@ -457,7 +458,7 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
-    //Company Activities 
+    //Company Activities
 
     public function authorityIndex()
     {
@@ -685,4 +686,88 @@ class AboutUsController extends Controller
 
         return back()->with('success', 'Deleted successfully');
     }
+
+//    Request  A Quote
+
+    public function requestquoteIndex()
+    {
+        $requestquoteData = RequestQuote::latest()->get();
+        return view("aboutus.requestquote.index", [
+            'requestquoteData' => $requestquoteData,
+        ]);
+    }
+
+    public function requestquoteStore(Request $request)
+    {
+        $request->validate([
+
+            'title'         => 'required',
+            'sub_title'     => 'required',
+            'banner'        => 'required',
+            'phone'         => 'required',
+            'email'         => 'required',
+
+        ]);
+
+        if ($request->hasFile('banner')) {
+            $requestNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/RequestQuoteBanner', $requestNamebanner);
+        } else {
+            $requestNamebanner = null;
+        }
+
+
+
+        RequestQuote::create([
+
+            'title'         => $request->title,
+            'sub_title'     => $request->sub_title,
+            'banner'        => $requestNamebanner,
+            'phone'         => $request->phone,
+            'email'         => $request->email,
+
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function requestquoteedit($id)
+    {
+        $EditRequestQuoteValues = RequestQuote::findOrFail(decrypt($id));
+        return view('aboutus.requestquote.edit', compact('EditRequestQuoteValues'));
+    }
+
+    public function requestquoteupdate(Request $request)
+    {
+        $requestquoteUpdate = RequestQuote::find($request->requestquote_update_id);
+
+        $updateData = [
+            'title'         => $request->title,
+            'sub_title'     => $request->sub_title,
+            'phone'         => $request->phone,
+            'email'         => $request->email,
+        ];
+
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/RequestQuoteBanner', $updateData['banner']);
+        }
+        $requestquoteUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+
+    public function requestquotedestroy(Request $request)
+    {
+        RequestQuote::destroy($request->requestquote_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+
+
 }
