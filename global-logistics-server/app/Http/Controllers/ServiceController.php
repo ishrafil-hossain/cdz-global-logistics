@@ -131,12 +131,12 @@ class ServiceController extends Controller
     
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images', $updateData['image']);
+            $request->image->storeAs('public/images/service_image', $updateData['image']);
         }
     
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $updateData['banner']);
+            $request->banner->storeAs('public/images/service_banner', $updateData['banner']);
         }
     
         $valueUpdate->update($updateData);

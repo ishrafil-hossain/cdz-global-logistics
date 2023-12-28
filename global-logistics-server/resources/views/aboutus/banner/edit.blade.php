@@ -49,7 +49,7 @@
 
                         <div class="col-6">
                             <label class="form-label">Title<span class="text-danger">*</span></label>
-                            <input type="text" name="title" class="form-control" placeholder="About US" required value="{{ $EditAboutUsbanner->id }}">
+                            <input type="text" name="title" class="form-control" placeholder="About US" required value="{{ $EditAboutUsbanner->title }}">
 
                         </div>
 
@@ -64,7 +64,7 @@
                         <div class="col-12">
                             <label class="form-label">Banner<span class="text-danger">*</span></label>
                             <input type="file" name="banner" class="form-control" value="{{ $EditAboutUsbanner->banner }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditAboutUsbanner->banner }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/aboutusBanner')}}/{{ $EditAboutUsbanner->banner }}" alt="image">
 
                         </div>
 
