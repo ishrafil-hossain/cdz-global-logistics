@@ -6,11 +6,12 @@ import CompanyOverviews from "../CompanyOverviews/CompanyOverviews";
 import Statistics from "../Statistics/Statistics";
 const Home = () => {
     const services = useLoaderData()
+    // console.log(services.service,'new')
 
     return (
         <div>
             <Banner></Banner>
-            <OurServices services={services}></OurServices>
+            <OurServices services={services.service}></OurServices>
             <CompanyOverviews></CompanyOverviews>
             <WorkFlow></WorkFlow>
             <Statistics></Statistics>

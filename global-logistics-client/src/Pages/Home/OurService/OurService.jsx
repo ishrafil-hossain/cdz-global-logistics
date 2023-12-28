@@ -1,7 +1,7 @@
 import bg from '../../../assets/images/services/air-freight.png'
 import { NavLink } from "react-router-dom";
 const OurService = (props) => {
-    const { icon, serviceName, id } = props.service
+    const { icon, title,short_description,hover_description } = props.service
     // console.log(props.service)
     const scrollToTop = () => {
         window.scrollTo(0, 0)
@@ -18,14 +18,14 @@ const OurService = (props) => {
                     </div>
                     <div className="group-hover:opacity-0 transition ease-in-out duration-500 absolute top-44  2xl:top-36 left-3 right-2">
                         <p className='text-xs 2xl:text-base'>FEATURED STORIES</p>
-                        <h2 className='text-lg md:text-xl 2xl:text-3xl font-bold mb-3'>{serviceName}</h2>
-                        <p className='text-xs xl:text-sm 2xl:text-lg'>We help transport your load anyplace on the planet, making your business run easily regardless of where products</p>
+                        <h2 className='text-lg md:text-xl 2xl:text-3xl font-bold mb-3'>{title}</h2>
+                        <p className='text-xs xl:text-sm 2xl:text-lg'>{short_description}</p>
                     </div>
                     <div className="opacity-0 group-hover:opacity-100 transition ease-in-out duration-500 absolute top-14 lg:top-8 xl:top-12 left-3 right-2">
-                        <p className='text-sm 2xl:text-base'>We help transport your load anyplace on the planet, making your business run too easy regardless of where products Make your business run easy regardless where products</p>
-                        <p className='text-sm 2xl:text-base mt-4'>We help transport your load anyplace on the planet, making your business too run easy regardless</p>
+                        <p className='text-sm 2xl:text-base'>{hover_description}</p>
+                        
                         <div className="mt-4 md:mt-6" onClick={scrollToTop}>
-                            <NavLink to={`service/${id}`}>
+                            <NavLink to={`service/${title}`}>
                                 <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group">Read More</button>
                             </NavLink>
                         </div>
