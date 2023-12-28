@@ -27,7 +27,8 @@ export const router = createBrowserRouter([
       // about route 
       {
         path: '/about-us',
-        element: <AboutUs></AboutUs>
+        element: <AboutUs></AboutUs>,
+        loader:()=> fetch('http://127.0.0.1:8000/api/companyMission')
       },
       {
         path: '/request-quote',

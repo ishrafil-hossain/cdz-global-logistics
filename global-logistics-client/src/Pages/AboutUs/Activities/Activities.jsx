@@ -42,7 +42,7 @@ const Activities = () => {
             .then(data => setActivities(data.ActivitieslData))
     }, [])
 
-    console.log(activities)
+    // console.log(activities)
 
     return (
         <div className="px-5 md:px-20 my-5 md:my-12">

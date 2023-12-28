@@ -11,7 +11,7 @@ const OurService = (props) => {
         <div>
             <div style={{ backgroundImage: `url(${bg})` }} className=" bg-no-repeat rounded-2xl bg-cover">
                 <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[335px] px-5 rounded-2xl relative group">
-                    
+
                     {/* top left icon with background design  */}
                     <div className="w-[46px] h-[70px] bg-white flex items-center justify-center rounded-bl-3xl absolute top-0 group-hover:opacity-0 transition ease-in-out duration-500">
                         <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">

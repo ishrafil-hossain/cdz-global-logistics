@@ -72,6 +72,14 @@
                                             <input type="text" name="info_two" class="form-control" placeholder="Prvide internation Standred services" required>
                                         </div>
                                     </div>
+                                    <div class="row">
+
+                                        <div class="col-12">
+                                            <label class="form-label">Image <span class="text-danger">*</span></label>
+                                            <input type="file" name="image" class="form-control" required>
+                                        </div>
+
+                                    </div>
 
 
                                     <div class="my-3"></div>
@@ -96,6 +104,7 @@
                         <th>Short Description</th>
                         <th>Information one</th>
                         <th>Information Two</th>
+                        <th>Image</th>
                      
                         <th>Action</th>
                     </tr>
@@ -110,7 +119,10 @@
                         <td>{{ $data->short_des }}</td>
                         <td>{{ $data->info_one }}</td>
                         <td>{{ $data->info_two }}</td>
-                       
+                        <td>
+                            <img src="{{ asset('storage/images/aboutus/vision/' . $data->image) }}" alt="Icon"
+                                style="width: 90px; height: 50px;">
+                        </td>
 
 
 
