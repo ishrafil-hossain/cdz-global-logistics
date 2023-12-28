@@ -44,25 +44,40 @@ class ServiceController extends Controller
 
 
 
-        // Check if an image is provided for 'child_icon'
-        if ($request->hasFile('icon')) {
+        // // Check if an image is provided for 'child_icon'
+        // if ($request->hasFile('icon')) {
+        //     $fileNameicon = time() . '.' . $request->icon->getClientOriginalExtension();
+        //     $request->icon->storeAs('public/images', $fileNameicon);
+        // } else {
+        //     $fileNameicon = null;
+        // }
+
+
+
+          // Check if an image is provided for 'child_icon'
+          if ($request->hasFile('icon')) {
+            
             $fileNameicon = time() . '.' . $request->icon->getClientOriginalExtension();
-            $request->icon->storeAs('public/images', $fileNameicon);
+           
+            $request->icon->storeAs('public/images/icon', $fileNameicon);
         } else {
+            // If no image is provided, set $fileNameicon to null
             $fileNameicon = null;
         }
+
+
 
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images', $fileNameimage);
+            $request->image->storeAs('public/images/service_image', $fileNameimage);
         } else {
             $fileNameimage = null;
         }
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $fileNamebanner);
+            $request->banner->storeAs('public/images/service_banner', $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -120,7 +135,7 @@ class ServiceController extends Controller
     
         if ($request->hasFile('icon')) {
             $updateData['icon'] = time() . '.' . $request->icon->getClientOriginalExtension();
-            $request->icon->storeAs('public/images', $updateData['icon']);
+            $request->icon->storeAs('public/images/icon', $updateData['icon']);
         }
     
         if ($request->hasFile('image')) {

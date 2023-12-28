@@ -31,9 +31,7 @@ class AboutUsController extends Controller
             'info_one' => 'required',
             'info_two' => 'required',
 
-
         ]);
-
 
         Mission::create([
 
@@ -41,7 +39,6 @@ class AboutUsController extends Controller
             'short_des' => $request->short_des,
             'info_one' => $request->info_one,
             'info_two' => $request->info_two,
-
 
         ]);
 
