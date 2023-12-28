@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 
-const Inquire = () => {
+const Inquire = ({quote}) => {
     const [info, setInfo] = useState('')
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -37,27 +37,27 @@ const Inquire = () => {
     return (
         <div className='md:px-24 mt-5 md:mt-20'>
 
-            {/ Inquire Title  /}
+             {/* Inquire Title  */}
             <div className='px-5 md:px-0 mb-2 md:mb-10'>
                 <p className='text-xl font-bold'>Do you need support?</p>
-                <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>+880 1324-243474 </h4>
-                <p className='text-base'>Or write to us: info@cdzglobal.com</p>
+                <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>{quote.phone} </h4>
+                <p className='text-base'>Or write to us: {quote.email}</p>
             </div>
 
-            {/ Inquire Body  /}
+            {/* Inquire Body  */}
             <div className='grid md:grid-cols-3 md:gap-10 bg-[#F3F3F3] p-5 md:p-10'>
 
-                {/ Inquire Text section /}
+                {/* Inquire Text section */}
                 <div className='col-span-1 bg-no-repeat bg-left-bottom mb-2 md:mb-0 bg-hidden' style={{ backgroundImage: `url(${bgInquire})` }}>
                     <h2 className='text-lg md:text-2xl font-semibold md:mb-1 mt-2 md:mt-0'><span className="text-[#DA2128]">Inquire</span> now for Grabbing faster services</h2>
                     <p className='text-sm mt-1 md:mt-8 text-justify'>CDZ Global Logistics Ltd. is a growing provider of freight forwarding and logistics services in Bangladesh. Since its humble beginning in 2014, it quickly became one of the most well-known companies in the country.</p>
                 </div>
 
-                {/ Inquire Form Section /}
+                {/* Inquire Form Section */}
                 <div className='col-span-2'>
                     <form onSubmit={handleSubmit}>
                         <div class="grid md:grid-cols-2 gap-x-10 md:gap-y-5">
-                            {/ Name  /}
+                            {/* Name  */}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     Name
@@ -69,7 +69,7 @@ const Inquire = () => {
                                     aria-label="name" />
                             </div>
 
-                            {/ E-mail  /}
+                            {/* E-mail  */}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     E-mail
@@ -82,7 +82,7 @@ const Inquire = () => {
                                     aria-label="email" />
                             </div>
 
-                            {/ Phone  /}
+                            {/* Phone  */}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     Phone
@@ -95,7 +95,7 @@ const Inquire = () => {
                                     aria-label="phone" />
                             </div>
 
-                            {/ Service Type  /}
+                            {/* Service Type  */}
                             <div class="border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
                                     Service Type
@@ -120,7 +120,7 @@ const Inquire = () => {
                             </div>
                         </div>
 
-                        {/ File Upload Field  /}
+                        {/* File Upload Field  */}
                         <div className='py-2'>
                             <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Upload Document</label>
                             <input
@@ -130,7 +130,7 @@ const Inquire = () => {
                             /> <br />
                         </div>
 
-                        {/ Message (Text area)  /}
+                        {/* Message (Text area)  */}
                         <div>
                             <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Message</label>
                             <textarea

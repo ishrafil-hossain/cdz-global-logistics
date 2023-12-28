@@ -9,7 +9,7 @@ const Services = () => {
     // console.log(services)
     return (
         <div>
-            <CommonBanner name={services}></CommonBanner>
+            <CommonBanner name={services} path="service_banner"></CommonBanner>
             <ServiceDetails></ServiceDetails>
         </div>
     );

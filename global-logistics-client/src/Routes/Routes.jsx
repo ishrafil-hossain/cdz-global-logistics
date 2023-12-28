@@ -32,7 +32,8 @@ export const router = createBrowserRouter([
       },
       {
         path: '/request-quote',
-        element: <RequestQuote></RequestQuote>
+        element: <RequestQuote></RequestQuote>,
+        loader:()=> fetch('http://127.0.0.1:8000/api/requestquote')
       },
       {
         path: '/faq',
