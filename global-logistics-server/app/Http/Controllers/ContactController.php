@@ -32,6 +32,15 @@ class ContactController extends Controller
             'title' => 'required',
             'sub_title' => 'required',
             'banner' => 'required',
+
+            'office_address' => 'required',
+            'office_phone_one' => 'required',
+            'office_phone_two' => 'required',
+            'office_mail' => 'required',
+            'facebook' => 'nullable',
+            'linkedin' => 'nullable',
+            'whatsapp_number' => 'nullable',
+            'whatsapp_message' => 'nullable',
         ]);
 
 
@@ -39,7 +48,7 @@ class ContactController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $fileNamebanner);
+            $request->banner->storeAs('public/images/contactBanner', $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -49,6 +58,15 @@ class ContactController extends Controller
 
             'title' => $request->title,
             'sub_title' => $request->sub_title,
+            'office_address' => $request->office_address,
+            'office_phone_one' => $request->office_phone_one,
+            'office_phone_two' => $request->office_phone_two,
+            'office_mail' => $request->office_mail,
+            'facebook' => $request->facebook,
+            'linkedin' => $request->linkedin,
+            'whatsapp_number' => $request->whatsapp_number,
+            'whatsapp_message' => $request->whatsapp_message,
+
             'banner' => $fileNamebanner,
             //for seo
             'pageTitle' => $request->pageTitle,
@@ -75,6 +93,14 @@ class ContactController extends Controller
         $updateData = [
             'title' => $request->title,
             'sub_title' => $request->sub_title,
+            'office_address' => $request->office_address,
+            'office_phone_one' => $request->office_phone_one,
+            'office_phone_two' => $request->office_phone_two,
+            'office_mail' => $request->office_mail,
+            'facebook' => $request->facebook,
+            'linkedin' => $request->linkedin,
+            'whatsapp_number' => $request->whatsapp_number,
+            'whatsapp_message' => $request->whatsapp_message,
             //for seo
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
@@ -88,7 +114,7 @@ class ContactController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $updateData['banner']);
+            $request->banner->storeAs('public/images/contactBanner', $updateData['banner']);
         }
 
         $bannerUpdate->update($updateData);

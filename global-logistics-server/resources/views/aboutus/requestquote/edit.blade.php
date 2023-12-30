@@ -94,7 +94,7 @@
             </div>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" onclick="window.location='{{ route('resource.index') }}'" data-bs-dismiss="modal">
+            <button type="button" class="btn btn-secondary" onclick="window.location='{{ route('requestquote.index') }}'" data-bs-dismiss="modal">
                 <i class="fa-solid fa-arrow-left"></i> Back
             </button>
             <button type="submit" class="btn btn-primary">Update</button>

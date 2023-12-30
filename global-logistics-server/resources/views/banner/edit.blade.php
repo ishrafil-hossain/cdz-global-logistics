@@ -50,7 +50,70 @@
                         <div class="col-12">
                             <label class="form-label">Banner<span class="text-danger">*</span></label>
                             <input type="file" name="banner" class="form-control" value="{{ $EditBannerValues->banner }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images')}}/{{ $EditBannerValues->banner }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/contactBanner')}}/{{ $EditBannerValues->banner }}" alt="image">
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+
+                        <div class="col-6">
+                            <label class="form-label">Office Address<span class="text-danger">*</span></label>
+                            <input type="text" name="office_address" class="form-control" value="{{ $EditBannerValues->office_address }}" required>
+
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Office Phone One<span class="text-danger">*</span></label>
+                            <input type="number" name="office_phone_one" class="form-control" value="{{ $EditBannerValues->office_phone_one }}" required>
+
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+
+                        <div class="col-6">
+                            <label class="form-label">Office Phone Two<span class="text-danger">*</span></label>
+                            <input type="number" name="office_phone_two" class="form-control" value="{{ $EditBannerValues->office_phone_two }}" required>
+
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Office Mail<span class="text-danger">*</span></label>
+                            <input type="email" name="office_mail" class="form-control" value="{{ $EditBannerValues->office_mail }}" required>
+
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+
+                        <div class="col-6">
+                            <label class="form-label">Facebook Link</label>
+                            <input type="text" name="facebook" class="form-control" value="{{ $EditBannerValues->facebook }}">
+
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Linkedin Link</label>
+                            <input type="text" name="linkedin" class="form-control"value="{{ $EditBannerValues->linkedin }}" >
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+
+                        <div class="col-6">
+                            <label class="form-label">Whatsapp Number</label>
+                            <input type="number" name="whatsapp_number" class="form-control" value="{{ $EditBannerValues->whatsapp_number }}">
+
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Whatsapp Message</label>
+                            <input type="number" name="whatsapp_message" class="form-control"value="{{ $EditBannerValues->whatsapp_message }}" >
+
                         </div>
 
                     </div>
@@ -60,7 +123,7 @@
 
                         <div class="col-6">
                             <label class="form-label"> Meta Page Title</label>
-                            <input type="text" name="pageTitle" class="form-control" value="{{ $EditBannerValues->pageTitle }}" >
+                            <input type="text" name="pageTitle" class="form-control" value="{{ $EditBannerValues->pageTitle }}">
                         </div>
                         <div class="col-6">
                             <label class="form-label"> Meta Description</label>
@@ -71,11 +134,11 @@
                     <div class="row">
                         <div class="col-6">
                             <label class="form-label">Meta Keywords</label>
-                            <input type="text" name="metaKeywords" class="form-control" value="{{ $EditBannerValues->metaKeywords }}" >
+                            <input type="text" name="metaKeywords" class="form-control" value="{{ $EditBannerValues->metaKeywords }}">
                         </div>
                         <div class="col-6">
                             <label class="form-label">Meta Author</label>
-                            <input type="text" name="metaAuthor" class="form-control" value="{{ $EditBannerValues->metaAuthor }}" >
+                            <input type="text" name="metaAuthor" class="form-control" value="{{ $EditBannerValues->metaAuthor }}">
                         </div>
                     </div>
 
