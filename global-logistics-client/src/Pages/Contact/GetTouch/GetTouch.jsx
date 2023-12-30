@@ -5,8 +5,11 @@ import { PiWhatsappLogo } from "react-icons/pi";
 import { TbPhoneCall } from "react-icons/tb";
 import { MdOutlineAttachEmail } from "react-icons/md";
 import ReactWhatsapp from "react-whatsapp";
+import { Link } from "react-router-dom";
 
-const GetTouch = () => {
+const GetTouch = ({ contactInfo }) => {
+    const { office_address, office_phone_one, office_phone_two, office_mail, facebook, linkedin, whatsapp_number, whatsapp_message } = contactInfo
+    // console.log(contactInfo)
     return (
         <div className="Get-Touch">
             {/* Get In Touch */}
@@ -20,8 +23,8 @@ const GetTouch = () => {
                 <FaLocationDot className="text-[#DA2128] mt-2 text-2xl md:text-4xl" />
                 <div className="ml-7 ">
                     <p className="text-base md:text-lg font-semibold">Office Address</p>
-                    <p className="text-xs md:text-base">Loma Centre, 204-B (5th Floor)Tejgaon Gulshan Link Road</p>
-                    <p className="text-xs md:text-base">Dhaka- 1208, Bangladesh</p>
+                    <p className="text-xs md:text-base">{office_address}</p>
+                    {/* <p className="text-xs md:text-base">Dhaka- 1208, Bangladesh</p> */}
                 </div>
             </div>
 
@@ -30,8 +33,8 @@ const GetTouch = () => {
                 <TbPhoneCall className="text-[#DA2128] mt-2 text-2xl md:text-4xl" />
                 <div className="ml-7">
                     <p className="text-base md:text-lg font-semibold">Office Phone Number</p>
-                    <p className="text-xs md:text-base">+880 2 48810837</p>
-                    <p className="text-xs md:text-base">+880 2 48810837</p>
+                    <p className="text-xs md:text-base">{office_phone_one}</p>
+                    <p className="text-xs md:text-base">{office_phone_two}</p>
                 </div>
             </div>
 
@@ -40,7 +43,7 @@ const GetTouch = () => {
                 <MdOutlineAttachEmail className="text-[#DA2128] mt-2 text-2xl md:text-4xl" />
                 <div className="ml-7 ">
                     <p className="text-base md:text-lg font-semibold">Email Address</p>
-                    <p className="text-xs md:text-base">info@Cdzlogistics.com</p>
+                    <p className="text-xs md:text-base">{office_mail}</p>
                 </div>
             </div>
 
@@ -48,13 +51,19 @@ const GetTouch = () => {
             <div className="my-6">
                 <p className="text-lg font-semibold">Follow Us</p>
                 <div className="py-2 md:py-3 flex gap-2 text-4xl">
-                    <FiFacebook className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
-                    <LuLinkedin className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
+                    <Link to={facebook}>
+                        <FiFacebook className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
+                    </Link>
+
+                    <Link to={linkedin}>
+                        <LuLinkedin className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
+                    </Link>
+
 
                     {/* Whatsapp functionality  */}
                     <ReactWhatsapp
-                        number='+880 1828632233'
-                        message='Hello Dear Logistics group, I wanna talk to you'>
+                        number={whatsapp_number}
+                        message={whatsapp_message}>
                         <PiWhatsappLogo className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
                     </ReactWhatsapp>
                 </div>

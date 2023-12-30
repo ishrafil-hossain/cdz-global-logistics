@@ -28,12 +28,12 @@ export const router = createBrowserRouter([
       {
         path: '/about-us',
         element: <AboutUs></AboutUs>,
-        loader:()=> fetch('http://127.0.0.1:8000/api/companyMission')
+        loader: () => fetch('http://127.0.0.1:8000/api/companyMission')
       },
       {
         path: '/request-quote',
         element: <RequestQuote></RequestQuote>,
-        loader:()=> fetch('http://127.0.0.1:8000/api/requestquote')
+        loader: () => fetch('http://127.0.0.1:8000/api/requestquote')
       },
       {
         path: '/faq',
@@ -53,7 +53,7 @@ export const router = createBrowserRouter([
           }
         ]
       },
-     
+
 
       // dynamic service route 
       {
@@ -61,10 +61,11 @@ export const router = createBrowserRouter([
         element: <Services></Services>,
         loader: ({ params }) => fetch(`http://127.0.0.1:8000/api/service/${params.title}`)
       },
-     
+
       {
         path: '/contact',
-        element: <Contact></Contact>
+        element: <Contact></Contact>,
+        loader: () => fetch('http://127.0.0.1:8000/api/contactUsBanner')
       },
       {
         path: '*',
