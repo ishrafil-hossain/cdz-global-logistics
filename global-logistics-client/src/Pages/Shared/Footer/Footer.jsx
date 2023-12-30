@@ -5,8 +5,26 @@ import { LiaGreaterThanSolid } from "react-icons/lia";
 import { Link } from "react-router-dom";
 import CommonButton from "../CommonButton/CommonButton";
 import ReactWhatsapp from "react-whatsapp";
+import { useEffect, useState } from "react";
 
 const Footer = () => {
+    const [corporateOffice, SetCorporateOffice] = useState({})
+    const [chattagramOffice, SetChattagramOffice] = useState({})
+
+    // Corporate Office 
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/corporateAddress')
+            .then(res => res.json())
+            .then(data => SetCorporateOffice(data.corporateOfficeData))
+    }, [])
+
+    // Chattagram Office 
+    useEffect(()=>{
+        fetch('http://127.0.0.1:8000/api/chattogramAddress')
+        .then(res => res.json())
+        .then(data=> SetChattagramOffice(data.chattagramData))
+    }, [])
+    
     return (
         <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20">
@@ -40,27 +58,27 @@ const Footer = () => {
                 <div className="md:mt-[104px] mb-7 md:mb-0">
                     <h4 className="text-xl font-semibold mb-1">Corporate Office</h4>
                     <hr className="w-[35%] mb-2 md:mb-4" />
-                    <p>Location: Loma Centre, 204-B (5th Floor), Tejgaon Gulshan Link Road Dhaka- 1208</p>
-                    <p className="my-1">Phone: +880 2 48810837</p>
-                    <p>Mobile: +880 1730-345181</p>
-                    <p className="my-1">Mobile: +880 1324-243474</p>
-                    <p>Email: info@cdzlogistics.com</p>
+                    <p>{corporateOffice?.location}</p>
+                    <p className="my-1">Phone: {corporateOffice?.phone}</p>
+                    <p>Mobile: {corporateOffice?.movile_one}</p>
+                    <p className="my-1">Mobile: {corporateOffice?.movile_two}</p>
+                    <p>Email: {corporateOffice?.email}</p>
                 </div>
 
                 {/* Chattagram office section  */}
                 <div>
                     <div className="text-white mb-5 md:mb-14">
                         <p className="text-xs">Do you want to connect with us? Please mail</p>
-                        <p>info@cdzglobal.com</p>
+                        <p>{chattagramOffice?.email}</p>
                         <hr className="w-[50%] mt-1" />
                     </div>
                     <h4 className="text-xl font-semibold mb-1">Chattagram Office</h4>
                     <hr className="w-[35%] mb-2 md:mb-4" />
-                    <p>Location: Loma Centre, 204-B (5th Floor), Tejgaon Gulshan Link Road Dhaka- 1208</p>
-                    <p className="my-1">Phone: +880 2 48810837</p>
-                    <p>Mobile: +880 1730-345181</p>
-                    <p className="my-1">Mobile: +880 1324-243474</p>
-                    <p>Email: info@cdzlogistics.com</p>
+                    <p>{chattagramOffice?.location}</p>
+                    <p className="my-1">Phone: {chattagramOffice?.phone}</p>
+                    <p>Mobile: {chattagramOffice?.movile_one}</p>
+                    <p className="my-1">Mobile: {chattagramOffice?.movile_two}</p>
+                    <p>Email: {chattagramOffice?.email}</p>
                     <div className="mt-3 md:mt-10">
                         <img src={PartnersLogo} alt="" />
                     </div>
