@@ -15,7 +15,7 @@ const Navbar = () => {
     }, [])
 
     return (
-        <nav className="flex items-center md:justify-around flex-wrap py-4 md:py-2 md:p-4">
+        <nav className="flex items-center md:justify-between flex-wrap px-5 md:px-20 py-4 md:py-2">
             <div className='flex items-center'>
                 <div className='flex'>
                     {/* logo  */}

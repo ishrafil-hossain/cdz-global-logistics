@@ -45,7 +45,7 @@ const AboutUs = () => {
     }, [])
    
     return (
-        <div className='container mx-auto'>
+        <div>
             <CommonBanner name={aboutBanner} path="aboutusBanner"></CommonBanner>
             <Activities></Activities>
             <CommonCard value={mission} path="mission" reverse="order-first md:order-last"></CommonCard>
