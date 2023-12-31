@@ -42,14 +42,17 @@ export const router = createBrowserRouter([
       {
         path: '/resources',
         element: <Resources></Resources>,
+        loader: () => fetch('http://127.0.0.1:8000/api/resource'),
         children: [
           {
             path: '/resources',
-            element: <CompanyProfile></CompanyProfile>
+            element: <CompanyProfile></CompanyProfile>,
+            loader: () => fetch('http://127.0.0.1:8000/api/resource')
           },
           {
             path: '/resources/brochure',
-            element: <CompanyBrochure></CompanyBrochure>
+            element: <CompanyBrochure></CompanyBrochure>,
+            loader: () => fetch('http://127.0.0.1:8000/api/resource')
           }
         ]
       },

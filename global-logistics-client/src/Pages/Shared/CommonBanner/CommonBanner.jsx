@@ -1,7 +1,7 @@
 
 const CommonBanner = ({name, path}) => {
-    console.log(path, 'from common banner')
     const { title, sub_title, banner } = name;
+    
     return (
         <div>
             <div className="w-full h-[136px] md:h-[240px] bg-black absolute top-[96px] md:top-[120px] lg:top-[120px] opacity-40">
