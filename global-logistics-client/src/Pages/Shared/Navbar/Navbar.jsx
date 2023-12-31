@@ -48,11 +48,12 @@ const Navbar = () => {
                         {/* about us with dropdown  */}
                         <span className='group'>
                             <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 text-start">ABOUT US
-                                <div className="absolute -ml-32 md:ml-0 p-5 w-44 rounded-lg shadow-lg text-white bg-[#31373F] hidden group-hover:block" onClick={() => setOpen(false)}>
-                                    <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/about-us" >About Us</Link>
-                                    <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/request-quote" >Request Quote</Link>
-                                    <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/faq" >F.A.Q.</Link>
-                                    <Link className='mt-2 block hover:border-b-2 hover:border-red-700 hover:text-gray-400' to="/resources/" >Resources</Link>
+                                <div className="absolute -ml-32 md:-ml-6 p-5 w-44 rounded-lg shadow-lg text-white hidden group-hover:block" onClick={() => setOpen(false)}>
+                                    <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/about-us" >About Us</Link>
+
+                                    <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/request-quote" >Request Quote</Link>
+                                    <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/faq" >F.A.Q.</Link>
+                                    <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/resources/" >Resources</Link>
                                 </div>
                             </button>
                         </span>
@@ -60,10 +61,10 @@ const Navbar = () => {
                         {/* services with dropdown  */}
                         <span className='group'>
                             <button className='block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14'>SERVICES
-                                <div className="absolute -ml-48 md:ml-0 p-5 w-60 rounded-lg shadow-lg text-white text-md bg-[#31373F] text-start hidden group-hover:block">
+                                <div className="absolute -ml-48 md:-ml-6 p-5 w-60 rounded-lg shadow-lg text-white text-md text-start hidden group-hover:block">
                                     {
                                         services?.map((service, index) => <Link key={index}
-                                            className='mb-3 block hover:border-b-2 text-sm hover:border-red-700 hover:text-gray-400'
+                                            className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]'
                                             to={`/service/${service?.title}`}
                                             onClick={() => setOpen(false)}
                                         >{service?.title}
