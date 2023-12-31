@@ -272,15 +272,10 @@ class AboutUsController extends Controller
     public function aboutUsbannerIndex()
     {
         $aboutUsBannerlData = AboutUsbanner::latest()->get();
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
+       
         return view("aboutus.banner.index", [
             'aboutUsBannerlData' => $aboutUsBannerlData,
-            'seoData' => $seoData,
+           
         ]);
     }
 
@@ -367,15 +362,10 @@ class AboutUsController extends Controller
     {
         $ActivitieslData = Activities::latest()->get();
 
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
+   
         return view("aboutus.activities.index", [
             'ActivitieslData' => $ActivitieslData,
-            'seoData' => $seoData,
+           
         ]);
     }
     public function activitiesStore(Request $request)
@@ -576,9 +566,6 @@ class AboutUsController extends Controller
             $fileNamedirector_image = null;
         }
 
-
-
-
         Chairman::create([
 
             'name' => $request->name,
@@ -608,7 +595,6 @@ class AboutUsController extends Controller
             'name'          => $request->name,
             'designation'   => $request->designation,
             'message'       => $request->message,
-
 
         ];
 

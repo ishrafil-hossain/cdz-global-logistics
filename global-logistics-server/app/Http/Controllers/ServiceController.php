@@ -14,15 +14,10 @@ class ServiceController extends Controller
     
     {
         $serviceData = Service::latest()->get();
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
+   
         return view("service.index", [
             'serviceData' => $serviceData,
-            'seoData' => $seoData,
+           
         ]);
     }
 

@@ -13,14 +13,8 @@ class HomeController extends Controller
         $allData = HomeSection::get();
 
 
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
-
-        return view("home.index", compact('allData', 'seoData'));
+      
+        return view("home.index", compact('allData'));
     }
 
     public function Store(Request $request)
@@ -46,7 +40,7 @@ class HomeController extends Controller
             'sub_title' => $request->sub_title,
             'banner' => $fileNamebanner,
 
-            //for seo
+            //for seo tag
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
             'metaKeywords' => $request->metaKeywords,
