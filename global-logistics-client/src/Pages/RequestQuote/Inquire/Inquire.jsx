@@ -1,43 +1,63 @@
 import React, { useState } from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 
-const Inquire = ({quote}) => {
-    const [info, setInfo] = useState('')
-    const handleSubmit = (event) => {
+const Inquire = ({ quote }) => {
+    // const [info, setInfo] = useState('')
+    // const handleSubmit = (event) => {
+    //     event.preventDefault();
+    //     const form = event.target;
+    //     const name = form.name.value;
+    //     const email = form.email.value;
+    //     const phone = form.phone.value;
+    //     const dropdown = form.dropdown.value;
+    //     const pdf_file = form.pdf_file.value;
+    //     const message = form.message.value;
+    //     const obj = {
+    //         name, email, phone, dropdown, pdf_file, message
+    //     }
+    //     setInfo(obj)
+
+
+    //     // send to the server 
+    //     fetch('http://127.0.0.1:8000/api/mail', {
+    //         method: 'POST',
+    //         headers: {
+    //             'content-type': 'application/json'
+    //         },
+    //         body: JSON.stringify(info)
+
+    //     })
+    //         .then(res => res.json())
+    //         .then(data => console.log(data))
+
+    // }
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        const form = event.target;
-        const name = form.name.value;
-        const email = form.email.value;
-        const phone = form.phone.value;
-        const dropdown = form.dropdown.value;
-        const pdf_file = form.pdf_file.value;
-        const message = form.message.value;
-        const obj = {
-            name, email, phone, dropdown, pdf_file, message
+
+        const formData = new FormData(event.target);
+        try {
+            const response = await fetch('http://127.0.0.1:8000/api/mail', {
+                method: 'POST',
+                body: formData,
+            });
+            if (response.ok) {
+                // Handle success
+                console.log('Mail sent successfully');
+            } else {
+                // Handle error
+                console.error('Error sending mail');
+            }
+        } catch (error) {
+            console.error('Error:', error);
         }
-        setInfo(obj)
-
-
-        // send to the server 
-        fetch('http://127.0.0.1:8000/api/mail', {
-            method: 'POST',
-            headers: {
-                'content-type': 'application/json'
-            },
-            body: JSON.stringify(info)
-
-        })
-            .then(res => res.json())
-            .then(data => console.log(data))
-
-    }
+    };
 
     // console.log(info)
 
     return (
         <div className='md:px-24 mt-5 md:mt-20'>
 
-             {/* Inquire Title  */}
+            {/* Inquire Title  */}
             <div className='px-5 md:px-0 mb-2 md:mb-10'>
                 <p className='text-xl font-bold'>Do you need support?</p>
                 <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>{quote.phone} </h4>
@@ -140,7 +160,10 @@ const Inquire = ({quote}) => {
                                 rows="10"
                                 placeholder='Write Your Message'></textarea>
                         </div>
-                        <div className="flex items-center">
+                        {/* <p>error</p> */}
+
+                        {/* button  */}
+                        <div className="flex items-center mt-5">
                             <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm md:text-base px-2 md:px-6 py-2 transition ease-in-out hover:bg-white border border-[#D80032] duration-300">GET A QUOTE</button>
                         </div>
                     </form>

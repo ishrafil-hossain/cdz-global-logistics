@@ -1,23 +1,25 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import bgMsg from '../../../assets/images/about-us/bg-msg.png'
 import MessageCard from '../../Shared/MessageCard/MessageCard';
 import Director from '../../../assets/images/about-us/director.png'
 import Chairman from '../../../assets/images/about-us/chairman.png'
 
-const director = {
-    name: 'Faisal Ahmad',
-    designation: 'Managing Director, CDZ Logistics',
-    img: Director,
-    msg: 'Leverage agile frameworks to provide a robust synopsis for strategy foster collaborative thinking to further the overall value proposition. Organically grow the holistic world view of disruptive innovation via workplace diversity and empowerment.'
-}
-const chairman = {
-    name: 'Showkat Chowdhury',
-    designation: 'Chairman, CDZ Logistics',
-    img: Chairman,
-    msg: 'Leverage agile frameworks to provide a robust synopsis for strategy foster collaborative thinking to further the overall value proposition. Organically grow the holistic world view of disruptive innovation via workplace diversity and empowerment.'
-}
-
 const AuthorityMessage = () => {
+    const [chairman, setChairman] = useState({});
+    const [director, setDirector] = useState({});
+
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/chairmanMessage')
+            .then(res => res.json())
+            .then(data => setChairman(data.ChairmanData))
+    }, [])
+
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/authorityMessage')
+            .then(res => res.json())
+            .then(data => setDirector(data.AuthorityData))
+    }, [])
+
     return (
         <div className='relative mt-5 md:mt-20'>
             {/* Authority Title  */}
@@ -30,8 +32,8 @@ const AuthorityMessage = () => {
 
             {/* Authority Body  */}
             <div className=' md:px-20 grid grid-cols-1 md:grid-cols-2  md:relative md:-bottom-10'>
-                <MessageCard message={director} backgroundColor="#F4F4F4" textColor='black'></MessageCard>
-                <MessageCard message={chairman} backgroundColor="#DA2128" textColor='white'></MessageCard>
+                <MessageCard messageInfo={chairman} backgroundColor="#F4F4F4" textColor='black' path="managing"></MessageCard>
+                <MessageCard messageInfo={director} backgroundColor="#DA2128" textColor='white' path="chairman"></MessageCard>
             </div>
 
             <div className='hidden md:block' style={{ backgroundImage: `url(${bgMsg})` }}>
