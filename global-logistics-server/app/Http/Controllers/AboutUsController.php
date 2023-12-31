@@ -6,6 +6,7 @@ use App\Models\AboutUsbanner;
 use App\Models\Activities;
 use App\Models\Authority;
 use App\Models\Chairman;
+use App\Models\Faqs;
 use App\Models\Goal;
 use App\Models\Mission;
 use App\Models\Vision;
@@ -809,7 +810,77 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
+//    FAQS
+
+public function faqsIndex()
+{
+    $faqsData = Faqs::latest()->get();
+    return view("aboutus.faqs.index", [
+        'faqsData' => $faqsData,
+    ]);
+}
+
+public function faqsStore(Request $request)
+    {
+        $request->validate([
+
+            'title'                        => 'required',
+            'sub_title'                    => 'required',
+            'banner'                       => 'required',
+          
+
+        ]);
+
+        if ($request->hasFile('banner')) {
+            $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/faqsBanner', $fileNamebanner);
+        } else {
+            $fileNamebanner = null;
+        }
 
 
+
+        Faqs::create([
+
+            'title'                         => $request->title,
+            'sub_title'                     => $request->sub_title,
+            'banner'                        => $fileNamebanner,
+         
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+    public function faqsEdit($id)
+    {
+        $EditfaqseValues = Faqs::findOrFail(decrypt($id));
+        return view('aboutus.faqs.edit', compact('EditfaqseValues'));
+    }
+
+    public function faqsUpdate(Request $request)
+    {
+        $faqsUpdate = Faqs::find($request->faqs_update_id);
+
+        $updateData = [
+            'title'         => $request->title,
+            'sub_title'     => $request->sub_title,
+           
+        ];
+
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->storeAs('public/images/faqsBanner', $updateData['banner']);
+        }
+        $faqsUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+
+    
+    public function faqsDestroy(Request $request)
+    {
+        Faqs::destroy($request->faqs_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
 
 }

@@ -110,6 +110,13 @@ Route::middleware([
     Route::post('requestquote/update', [AboutUsController::class, 'requestquoteupdate'])->name('requestquote.update');
     Route::delete('requestquote/delete', [AboutUsController::class, 'requestquotedestroy'])->name('requestquote.delete');
 
+//    Faqs
+    Route::get('faqs/index', [AboutUsController::class, 'faqsIndex'])->name('faqs.index');
+    Route::post('faqs/store', [AboutUsController::class, 'faqsStore'])->name('faqs.store');
+    Route::get('faqs/edit/{id}', [AboutUsController::class, 'faqsEdit'])->name('faqs.edit');
+    Route::post('faqs/update', [AboutUsController::class, 'faqsUpdate'])->name('faqs.update');
+    Route::delete('faqs/delete', [AboutUsController::class, 'faqsDestroy'])->name('faqs.delete');
+
     // resources and sharing
     Route::get('resource/index', [AboutUsController::class, 'resourceIndex'])->name('resource.index');
     Route::post('resource/store', [AboutUsController::class, 'resourceStore'])->name('resource.store');
