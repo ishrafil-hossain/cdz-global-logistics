@@ -45,7 +45,7 @@ const Activities = () => {
     // console.log(activities)
 
     return (
-        <div className="px-5 md:px-20 my-5 md:my-12">
+        <div className="px-5 md:px-20 my-5 md:my-12 container mx-auto">
 
             {/* Activities Title  */}
             <div className="pb-5 md:pb-12 ms-5 md:ms-0 text-center">

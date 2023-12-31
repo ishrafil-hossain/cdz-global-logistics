@@ -26,7 +26,7 @@ const AboutUs = () => {
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/aboutUsBanner')
             .then(res => res.json())
-            .then(data => setAboutBanner(data.aboutUsBannerlData))
+            .then(data => setAboutBanner(data?.aboutUsBannerlData))
     }, [])
 
    
@@ -34,14 +34,14 @@ const AboutUs = () => {
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/companyVision')
             .then(res => res.json())
-            .then(data => setVision(data.visionData))
+            .then(data => setVision(data?.visionData))
     }, [])
 
     // goal 
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/companyGoal')
             .then(res => res.json())
-            .then(data => setGoal(data.goalData))
+            .then(data => setGoal(data?.goalData))
     }, [])
    
     return (

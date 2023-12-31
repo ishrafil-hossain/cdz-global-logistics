@@ -24,7 +24,7 @@ const Resources = () => {
     return (
         <div>
             <CommonBanner name={resources} path="ResourceBanner"></CommonBanner>
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-5 px-5 md:px-24 py-20'>
+            <div className='grid grid-cols-1 md:grid-cols-3 gap-5 px-5 md:px-24 py-20 container mx-auto'>
                 <nav className='col-span-1 w-[70%] lg:w-[50%]'>
                     <p className='font-bold mb-2'>Resources</p>
                     <div className={`border-2 border-l-8 border-black border-r-0 p-2 ${pr}`}>

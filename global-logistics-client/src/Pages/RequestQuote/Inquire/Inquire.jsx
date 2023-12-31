@@ -55,7 +55,7 @@ const Inquire = ({ quote }) => {
     // console.log(info)
 
     return (
-        <div className='md:px-24 mt-5 md:mt-20'>
+        <div className='md:px-24 mt-5 md:mt-20 container mx-auto'>
 
             {/* Inquire Title  */}
             <div className='px-5 md:px-0 mb-2 md:mb-10'>

@@ -4,9 +4,9 @@ import { FiPhone } from "react-icons/fi";
 
 const HelpCenter = () => {
     return (
-        <div>
-            <div className='' style={{ backgroundImage: `url(${bgMsg})` }}>
-                <div className='bg-[#D80032]/60 text-white px-5 md:px-24 py-5 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-5 items-center'>
+        <div style={{ backgroundImage: `url(${bgMsg})` }}>
+            <div className='bg-[#D80032]/60 text-white'>
+                <div className='px-5 md:px-24 py-5 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-5 items-center container mx-auto'>
                     <div>
                         <h4 className='text-2xl font-bold'>How can we help you?</h4>
                         <p className='text-sm my-5'>Get questions? We are here to answer you.</p>

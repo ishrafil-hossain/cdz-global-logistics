@@ -12,7 +12,7 @@ const ServiceDetails = () => {
     console.log(services)
 
     return (
-        <div className='px-5 md:px-24 my-5 md:my-10'>
+        <div className='px-5 md:px-24 my-5 md:my-10 container mx-auto'>
             {/* service title  */}
             <div className='mb-5 md:mb-20'>
                 <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>{main_title}</h2>

@@ -4,9 +4,11 @@ const CommonBanner = ({ name, path }) => {
 
     return (
         <div className='bg-no-repeat bg-cover' style={{ backgroundImage: `url(http://127.0.0.1:8000/storage/images/${path}/${banner})` }}>
-            <div className='bg-black/50 text-white px-5 md:px-20 py-14'>
-                <h2 className='text-lg md:text-4xl 2xl:text-5xl md:mb-5 font-semibold'>{title}</h2>
-                <p className='text-xs md:text-base 2xl:text-lg md:w-[60%]'>{sub_title}</p>
+            <div className='bg-black/50 text-white'>
+                <div className="px-5 md:px-20 py-14 container mx-auto">
+                    <h2 className='text-lg md:text-4xl 2xl:text-5xl md:mb-5 font-semibold'>{title}</h2>
+                    <p className='text-xs md:text-base 2xl:text-lg md:w-[60%]'>{sub_title}</p>
+                </div>
             </div>
         </div>
     );

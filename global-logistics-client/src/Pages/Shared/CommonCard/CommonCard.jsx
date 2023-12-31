@@ -5,7 +5,7 @@ const CommonCard = ({ value , reverse, path}) => {
     const { title, short_des, info_one, info_two, image } = value
     
     return (
-        <div className="px-5 md:px-20 my-10 md:my-20">
+        <div className="px-5 md:px-20 my-10 md:my-20 container mx-auto">
             <div className={`grid grid-cols-1 md:grid-cols-2 items-center gap-10 `}>
 
                 {/* img section*/}

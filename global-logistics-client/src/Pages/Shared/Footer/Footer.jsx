@@ -27,7 +27,7 @@ const Footer = () => {
     
     return (
         <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20 container mx-auto">
 
                 {/* logo section  */}
                 <div className="mb-7 md:mb-0">
@@ -86,7 +86,7 @@ const Footer = () => {
             </div>
 
             {/* copy write and develop section  */}
-            <div className="md:flex justify-between mt-5 md:mt-10">
+            <div className="md:flex justify-between mt-5 md:mt-10 container mx-auto">
                 <p className="md:mr-28 text-xs"> &copy; 2022 CDZ Global Logistics Ltd. All rights reserved.</p>
                 <Link to="https://flytesolutions.com" className="hover:text-[#DA2128] text-xs">Developed By - Flyte Solutions Ltd.</Link>
             </div>
