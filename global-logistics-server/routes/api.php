@@ -57,6 +57,7 @@ Route::get('/resource', [ServiceController::class,'resourceIndex']);
 
 
 Route::get('/requestquote', [ServiceController::class,'requestquoteIndex']);
+Route::get('/faqs', [ServiceController::class,'faqsIndex']);
 
 
 

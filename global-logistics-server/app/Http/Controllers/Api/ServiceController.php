@@ -21,6 +21,7 @@ use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactUs;
+use App\Models\Faqs;
 
 class ServiceController extends Controller
 {
@@ -247,6 +248,16 @@ class ServiceController extends Controller
         return response()->json([
             'success' => true,
             'requestquoteData' => $requestquoteData,
+        ]);
+
+    }
+    public function faqsIndex(){
+
+        $faqsData = Faqs::latest()->first();
+
+        return response()->json([
+            'success' => true,
+            'faqsData' => $faqsData,
         ]);
 
     }
