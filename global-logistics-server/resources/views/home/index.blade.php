@@ -2,18 +2,19 @@
 @section('content')
 
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="{{ $seoData['description'] }}">
-  <meta name="keywords" content="{{ $seoData['keywords'] }}">
-  <meta name="author" content="{{ $seoData['author'] }}">
-  <title>{{ $seoData['title'] }}</title>
-    
-  
-</head>
+
+        <meta name="description" content="{{ isset($allData[0]) ? $allData[0]['metaDescription'] : '' }}">`
+        <meta name="keywords" content="{{ isset($allData[0]) ? $allData[0]['metaKeywords'] : '' }}">
+        <meta name="author" content="{{ isset($allData[0]) ? $allData[0]['metaAuthor'] : '' }}">
+        <meta name="title" content="{{ isset($allData[0]) ? $allData[0]['pageTitle'] : '' }}">
+
+
+    </head>
+
     <body>
         <div class="text-center">
             <h4 class="mt-2 mb-2"> Home Section</h4>
@@ -141,7 +142,7 @@
                             <th>Page Title</th>
                             <th>Meta Description</th>
                             <th>Meta Keywords</th>
-                        
+
                             <th>Action</th>
 
 
@@ -165,17 +166,21 @@
                                 {{-- <td>{{ $data->metaAuthor }}</td> --}}
 
                                 <td class="d-flex">
-                                    <a class="btn btn-primary me-1" href="{{ route('home.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                    <a class="btn btn-primary me-1" href="{{ route('home.edit', encrypt($data->id)) }}"
+                                        style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
                                         <i class="fa fa-edit" aria-hidden="true"></i>
                                     </a>
-                                    <form action="{{ route('home.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                    <form action="{{ route('home.delete') }}" method="POST"
+                                        onsubmit="return confirm('Are you sure?')"
+                                        style="display: inline-block; width: 40px; text-align: center;">
                                         @method('DELETE')
                                         @csrf
                                         <input type="hidden" name="home_data_id" value="{{ $data->id }}">
-                                        <button class="btn btn-danger btn-sm" style="width: 100%;"><i class="fas fa-trash"></i></button>
+                                        <button class="btn btn-danger btn-sm" style="width: 100%;"><i
+                                                class="fas fa-trash"></i></button>
                                     </form>
                                 </td>
-                                
+
                             </tr>
                         @empty
                             <tr>
@@ -190,6 +195,6 @@
             </div>
         </div>
 
-       
+
 
     @endsection

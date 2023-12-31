@@ -6,10 +6,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-        <meta name="description" content="{{ $seoData['description'] }}">
-        <meta name="keywords" content="{{ $seoData['keywords'] }}">
-        <meta name="author" content="{{ $seoData['author'] }}">
-        <title>{{ $seoData['title'] }}</title>
+        <meta name="description" content="{{ isset($aboutUsBannerlData[0]) ? $aboutUsBannerlData[0]['metaDescription'] : '' }}">`
+        <meta name="keywords" content="{{ isset($aboutUsBannerlData[0]) ? $aboutUsBannerlData[0]['metaKeywords'] : '' }}">
+        <meta name="author" content="{{ isset($aboutUsBannerlData[0]) ? $aboutUsBannerlData[0]['metaAuthor'] : '' }}">
+        <meta name="title" content="{{ isset($aboutUsBannerlData[0]) ? $aboutUsBannerlData[0]['pageTitle'] : '' }}">
 
 
     </head>

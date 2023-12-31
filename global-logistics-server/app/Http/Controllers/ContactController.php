@@ -13,15 +13,10 @@ class ContactController extends Controller
     {
         $allData = Banner::latest()->get();
 
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
+     
         return view("contact.banner.index", [
             'bannerData' => $allData,
-            'seoData' => $seoData,
+           
         ]);
     }
     //create service srore
@@ -135,15 +130,10 @@ class ContactController extends Controller
     public function corporateIndex()
     {
         $corporateOfficeData = CorporateOffice::latest()->get();
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
+      
         return view("contact.corporate.index", [
             'allcorporateOfficeData' => $corporateOfficeData,
-            'seoData' => $seoData,
+           
         ]);
     }
 
@@ -220,15 +210,10 @@ class ContactController extends Controller
     public function chattogramIndex()
     {
         $chattagramData = ChattogramOffice::latest()->get();
-        $seoData = [
-            'title' => 'Your Service Page Title',
-            'description' => 'Description of your service page.',
-            'keywords' => 'service, air freight, icon, image, subtitle, short description, hover description, main title, banner',
-            'author' => 'Your Name',
-        ];
+       
         return view("contact.chattogram.index", [
             'allchattagramData' => $chattagramData,
-            'seoData' => $seoData,
+           
         ]);
     }
 
