@@ -53,11 +53,7 @@ Route::get('chattogramAddress', [ServiceController::class, 'chattogramIndex']);
 
 Route::post('/mail', [ServiceController::class,'send']);
 
-// Route::middleware('cors')->group(function () {
-//     // Your routes here
-//     Route::post('/mail', [ServiceController::class,'send']);
 
-// });
 
 Route::get('/resource', [ServiceController::class,'resourceIndex']);
 
