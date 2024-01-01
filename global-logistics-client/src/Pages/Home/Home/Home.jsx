@@ -11,7 +11,7 @@ const Home = () => {
     return (
         <div>
             <Banner></Banner>
-            <OurServices services={services.service}></OurServices>
+            <OurServices></OurServices>
             <CompanyOverviews></CompanyOverviews>
             <WorkFlow></WorkFlow>
             <Statistics></Statistics>
