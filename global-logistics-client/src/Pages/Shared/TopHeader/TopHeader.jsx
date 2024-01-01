@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import ReactWhatsapp from 'react-whatsapp';
+import { ServiceContext } from '../../../Provider/ServiceProvider'
 
 const TopHeader = () => {
+    const { setSearch} = useContext(ServiceContext)
+
     return (
         <div className='bg-[#DA2128]'>
             <div className='bg-[#DA2128] flex justify-between px-2 md:pl-28 lg:pl-48 lg:pr-20 container mx-auto'>
@@ -30,6 +33,7 @@ const TopHeader = () => {
                         <input
                             type="text"
                             placeholder="Search..."
+                            onChange={(e) => setSearch(e.target.value)}
                             className="text-xs md:text-base pl-10 md:pr-4 py-2 focus:outline-none w-24 md:w-64 bg-[#DA2128] text-white placeholder-white"
                         />
                         <div className="absolute inset-y-0 left-0 pl-4 md:pl-3 flex items-center pointer-events-none">
