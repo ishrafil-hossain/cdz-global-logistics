@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const Inquire = ({ quote }) => {
-    const [popup, setPopup] = useState('');
     const handleSubmit = async (event) => {
         event.preventDefault();
 
@@ -14,13 +15,15 @@ const Inquire = ({ quote }) => {
             });
             if (response.ok) {
                 // Handle success
-                setPopup('Mail sent successfully');
+                toast.success('Mail sent successfully'); // Show toast
             } else {
                 // Handle error
                 console.error('Error sending mail');
+                toast.error('Error sending mail'); // Show error toast
             }
         } catch (error) {
             console.error('Error:', error);
+            toast.error('Error: ' + error.message); 
         }
     };
 
@@ -56,7 +59,7 @@ const Inquire = ({ quote }) => {
                                     class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2" type="text"
                                     placeholder="Enter your name"
                                     name='name'
-                                    aria-label="name" />
+                                    aria-label="name" required />
                             </div>
 
                             {/* E-mail  */}
@@ -69,7 +72,7 @@ const Inquire = ({ quote }) => {
                                     type="email"
                                     placeholder="Enter your email"
                                     name='email'
-                                    aria-label="email" />
+                                    aria-label="email" required />
                             </div>
 
                             {/* Phone  */}
@@ -82,7 +85,7 @@ const Inquire = ({ quote }) => {
                                     type="number"
                                     placeholder="Enter your Phone"
                                     name='phone'
-                                    aria-label="phone" />
+                                    aria-label="phone" required />
                             </div>
 
                             {/* Service Type  */}
@@ -128,10 +131,13 @@ const Inquire = ({ quote }) => {
                                 id=""
                                 cols="30"
                                 rows="10"
-                                placeholder='Write Your Message'></textarea>
+                                placeholder='Write Your Message'
+                                required
+                            ></textarea>
                         </div>
 
-                        <p>{popup}</p>
+                        {/* <p>{popup}</p> */}
+                        <ToastContainer />
 
                         {/* button  */}
                         <div className="flex items-center mt-5">
