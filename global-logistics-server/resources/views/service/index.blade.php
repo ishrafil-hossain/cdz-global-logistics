@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-          <meta name="description" content="{{ isset($serviceData[0]) ? $serviceData[0]['metaDescription'] : '' }}">`
+        <meta name="description" content="{{ isset($serviceData[0]) ? $serviceData[0]['metaDescription'] : '' }}">`
         <meta name="keywords" content="{{ isset($serviceData[0]) ? $serviceData[0]['metaKeywords'] : '' }}">
         <meta name="author" content="{{ isset($serviceData[0]) ? $serviceData[0]['metaAuthor'] : '' }}">
         <meta name="title" content="{{ isset($serviceData[0]) ? $serviceData[0]['pageTitle'] : '' }}">
@@ -200,8 +200,8 @@
                                         style="width: 90px; height: 50px;">
                                 </td>
                                 <td>
-                                    <img src="{{ asset('storage/images/service_banner/' . $data->banner) }}" alt="Icon"
-                                        style="width: 90px; height: 50px;">
+                                    <img src="{{ asset('storage/images/service_banner/' . $data->banner) }}"
+                                        alt="Icon" style="width: 90px; height: 50px;">
                                 </td>
 
 

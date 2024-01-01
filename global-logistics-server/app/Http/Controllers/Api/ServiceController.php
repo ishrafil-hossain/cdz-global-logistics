@@ -66,24 +66,24 @@ class ServiceController extends Controller
             'servicetitle' => $service,
         ]);
     }
-    //home banner
-        public function homeIndex()
-        {
-            $allData = HomeSection::latest()->first();
-            return response()->json([
-                'success' => true,
-                'allData' => $allData,
-            ]);
-        }
-
+    // //home banner
     // public function homeIndex()
     // {
-    //     $allData = HomeSection::orderBy('id', 'desc')->take(3)->get();
+    //     $allData = HomeSection::latest()->first();
     //     return response()->json([
     //         'success' => true,
     //         'allData' => $allData,
     //     ]);
     // }
+
+    public function homeIndex()
+    {
+        $allData = HomeSection::orderBy('id', 'desc')->take(3)->get();
+        return response()->json([
+            'success' => true,
+            'allData' => $allData,
+        ]);
+    }
 
     public function statisticsIndex()
     {
@@ -221,7 +221,7 @@ class ServiceController extends Controller
         if ($request->hasFile('pdf_file') && $request->file('pdf_file')->isValid()) {
             $pdfFile = $request->file('pdf_file');
 
-           
+
             mail::to('masumbillah.swe21@gmail.com')->send(new ContactUs($formData, $pdfFile));
 
             return response()->json([
