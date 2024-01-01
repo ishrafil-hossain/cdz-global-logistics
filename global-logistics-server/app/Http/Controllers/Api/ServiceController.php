@@ -36,7 +36,7 @@ class ServiceController extends Controller
     }
 
 
-   // http://127.0.0.1:8000/api/search?search=dolorum
+    // http://127.0.0.1:8000/api/search?search=dolorum
 
     public function search(Request $request)
     {
@@ -44,11 +44,10 @@ class ServiceController extends Controller
 
         $serchData = Service::when($search, function ($query, $search) {
             return $query->where('title', 'like', '%' . $search . '%')
-                         ->orWhere('sub_title', 'like', '%' . $search . '%')
-                         ->orWhere('short_description', 'like', '%' . $search . '%')
-                         ->orWhere('hover_description', 'like', '%' . $search . '%')
-                         ->orWhere('main_title', 'like', '%' . $search . '%');
-
+                ->orWhere('sub_title', 'like', '%' . $search . '%')
+                ->orWhere('short_description', 'like', '%' . $search . '%')
+                ->orWhere('hover_description', 'like', '%' . $search . '%')
+                ->orWhere('main_title', 'like', '%' . $search . '%');
         })->get();
 
         return response()->json([
@@ -67,15 +66,24 @@ class ServiceController extends Controller
             'servicetitle' => $service,
         ]);
     }
-//home banner
-    public function homeIndex()
-    {
-        $allData = HomeSection::latest()->first();
-        return response()->json([
-            'success' => true,
-            'allData' => $allData,
-        ]);
-    }
+    //home banner
+        public function homeIndex()
+        {
+            $allData = HomeSection::latest()->first();
+            return response()->json([
+                'success' => true,
+                'allData' => $allData,
+            ]);
+        }
+
+    // public function homeIndex()
+    // {
+    //     $allData = HomeSection::orderBy('id', 'desc')->take(3)->get();
+    //     return response()->json([
+    //         'success' => true,
+    //         'allData' => $allData,
+    //     ]);
+    // }
 
     public function statisticsIndex()
     {
@@ -203,7 +211,7 @@ class ServiceController extends Controller
         $formData = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone' => 'nullable|string|max:20',
+            'phone' => 'required|string|max:20',
             'dropdown' => 'required|string',
             'pdf_file' => 'required|mimes:pdf|max:2048',
             'message'  => 'required|max:255',
@@ -213,9 +221,7 @@ class ServiceController extends Controller
         if ($request->hasFile('pdf_file') && $request->file('pdf_file')->isValid()) {
             $pdfFile = $request->file('pdf_file');
 
-            // Store the uploaded PDF file (optional, adjust as needed)
-            // $storedPath = $pdfFile->store('pdfs', 'public');
-            // Send email with PDF attachment using the ContactUs Mailable
+           
             mail::to('masumbillah.swe21@gmail.com')->send(new ContactUs($formData, $pdfFile));
 
             return response()->json([
@@ -230,7 +236,10 @@ class ServiceController extends Controller
         }
     }
 
-    public function resourceIndex(){
+
+
+    public function resourceIndex()
+    {
 
         $resourceData = Resource::latest()->first();
 
@@ -238,10 +247,10 @@ class ServiceController extends Controller
             'success' => true,
             'resourceData' => $resourceData,
         ]);
-
     }
 
-    public function requestquoteIndex(){
+    public function requestquoteIndex()
+    {
 
         $requestquoteData = RequestQuote::latest()->first();
 
@@ -249,9 +258,9 @@ class ServiceController extends Controller
             'success' => true,
             'requestquoteData' => $requestquoteData,
         ]);
-
     }
-    public function faqsIndex(){
+    public function faqsIndex()
+    {
 
         $faqsData = Faqs::latest()->first();
 
@@ -259,9 +268,5 @@ class ServiceController extends Controller
             'success' => true,
             'faqsData' => $faqsData,
         ]);
-
     }
-
-
-
 }
