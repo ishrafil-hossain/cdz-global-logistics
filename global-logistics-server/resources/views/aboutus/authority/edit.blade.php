@@ -57,7 +57,7 @@
                         <div class="col-6">
                             <label class="form-label">Managing Image<span class="text-danger">*</span></label>
                             <input type="file" name="image" class="form-control"  value="{{ $EditAuthority->image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/managing/')}}/{{ $EditAuthority->image }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/md/')}}/{{ $EditAuthority->image }}" alt="image">
 
 
                         </div>

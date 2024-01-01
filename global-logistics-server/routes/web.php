@@ -67,7 +67,7 @@ Route::middleware([
     Route::post('authority/update', [AboutUsController::class, 'authorityupdate'])->name('authority.update');
     Route::delete('authority/delete', [AboutUsController::class, 'authoritydestroy'])->name('authority.delete');
 
-     //chairman message
+    //chairman message
     Route::get('chairman/index', [AboutUsController::class, 'chairmanIndex'])->name('chairman.index');
     Route::post('chairman/store', [AboutUsController::class, 'chairmanStore'])->name('chairman.store');
     Route::get('chairman/edit/{id}', [AboutUsController::class, 'chairmanedit'])->name('chairman.edit');
@@ -103,14 +103,14 @@ Route::middleware([
     Route::post('goal/update', [AboutUsController::class, 'goalupdate'])->name('goal.update');
     Route::delete('goal/delete', [AboutUsController::class, 'goaldestroy'])->name('goal.delete');
 
-//    Request a Quote
+    //    Request a Quote
     Route::get('requestquote/index', [AboutUsController::class, 'requestquoteIndex'])->name('requestquote.index');
     Route::post('requestquote/store', [AboutUsController::class, 'requestquoteStore'])->name('requestquote.store');
     Route::get('requestquote/edit/{id}', [AboutUsController::class, 'requestquoteedit'])->name('requestquote.edit');
     Route::post('requestquote/update', [AboutUsController::class, 'requestquoteupdate'])->name('requestquote.update');
     Route::delete('requestquote/delete', [AboutUsController::class, 'requestquotedestroy'])->name('requestquote.delete');
 
-//    Faqs
+    //    Faqs
     Route::get('faqs/index', [AboutUsController::class, 'faqsIndex'])->name('faqs.index');
     Route::post('faqs/store', [AboutUsController::class, 'faqsStore'])->name('faqs.store');
     Route::get('faqs/edit/{id}', [AboutUsController::class, 'faqsEdit'])->name('faqs.edit');

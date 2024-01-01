@@ -57,7 +57,7 @@
                         <div class="col-6">
                             <label class="form-label">Chairman Image<span class="text-danger">*</span></label>
                             <input type="file" name="image" class="form-control"  value="{{ $EditChairman->image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/chairman/')}}/{{ $EditChairman->image }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/chair/')}}/{{ $EditChairman->image }}" alt="image">
 
 
                         </div>

@@ -113,7 +113,7 @@
                         <td>{{ $data->designation }}</td>
 
                         <td>
-                            <img src="{{ asset('storage/images/chairman/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                            <img src="{{ asset('storage/images/chair/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
                         </td>
                         <td>{{ $data->message }}</td>
 

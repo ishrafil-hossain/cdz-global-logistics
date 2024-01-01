@@ -273,10 +273,10 @@ class AboutUsController extends Controller
     public function aboutUsbannerIndex()
     {
         $aboutUsBannerlData = AboutUsbanner::latest()->get();
-       
+
         return view("aboutus.banner.index", [
             'aboutUsBannerlData' => $aboutUsBannerlData,
-           
+
         ]);
     }
 
@@ -363,10 +363,10 @@ class AboutUsController extends Controller
     {
         $ActivitieslData = Activities::latest()->get();
 
-   
+
         return view("aboutus.activities.index", [
             'ActivitieslData' => $ActivitieslData,
-           
+
         ]);
     }
     public function activitiesStore(Request $request)
@@ -476,7 +476,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNamedirector_image = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/managing', $fileNamedirector_image);
+            $request->image->storeAs('public/images/md', $fileNamedirector_image);
         } else {
             $fileNamedirector_image = null;
         }
@@ -520,7 +520,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/managing', $updateData['image']);
+            $request->image->storeAs('public/images/md', $updateData['image']);
         }
 
         $AuthorityUpdate->update($updateData);
@@ -562,7 +562,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNamedirector_image = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/chairman', $fileNamedirector_image);
+            $request->image->storeAs('public/images/chair', $fileNamedirector_image);
         } else {
             $fileNamedirector_image = null;
         }
@@ -602,7 +602,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/chairman', $updateData['image']);
+            $request->image->storeAs('public/images/chair', $updateData['image']);
         }
 
         $chairmanUpdate->update($updateData);
@@ -730,7 +730,7 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
-//    Request  A Quote
+    //    Request  A Quote
 
     public function requestquoteIndex()
     {
@@ -810,24 +810,24 @@ class AboutUsController extends Controller
         return back()->with('success', 'Deleted successfully');
     }
 
-//    FAQS
+    //    FAQS
 
-public function faqsIndex()
-{
-    $faqsData = Faqs::latest()->get();
-    return view("aboutus.faqs.index", [
-        'faqsData' => $faqsData,
-    ]);
-}
+    public function faqsIndex()
+    {
+        $faqsData = Faqs::latest()->get();
+        return view("aboutus.faqs.index", [
+            'faqsData' => $faqsData,
+        ]);
+    }
 
-public function faqsStore(Request $request)
+    public function faqsStore(Request $request)
     {
         $request->validate([
 
             'title'                        => 'required',
             'sub_title'                    => 'required',
             'banner'                       => 'required',
-          
+
 
         ]);
 
@@ -845,7 +845,7 @@ public function faqsStore(Request $request)
             'title'                         => $request->title,
             'sub_title'                     => $request->sub_title,
             'banner'                        => $fileNamebanner,
-         
+
         ]);
 
         return back()->with('success', 'Data created successfully');
@@ -863,7 +863,7 @@ public function faqsStore(Request $request)
         $updateData = [
             'title'         => $request->title,
             'sub_title'     => $request->sub_title,
-           
+
         ];
 
         if ($request->hasFile('banner')) {
@@ -875,12 +875,11 @@ public function faqsStore(Request $request)
         return back()->with('success', 'Update successfully');
     }
 
-    
+
     public function faqsDestroy(Request $request)
     {
         Faqs::destroy($request->faqs_delete_id);
 
         return back()->with('success', 'Deleted successfully');
     }
-
 }
