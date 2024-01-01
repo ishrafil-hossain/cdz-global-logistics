@@ -2,35 +2,7 @@ import React, { useState } from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 
 const Inquire = ({ quote }) => {
-    // const [info, setInfo] = useState('')
-    // const handleSubmit = (event) => {
-    //     event.preventDefault();
-    //     const form = event.target;
-    //     const name = form.name.value;
-    //     const email = form.email.value;
-    //     const phone = form.phone.value;
-    //     const dropdown = form.dropdown.value;
-    //     const pdf_file = form.pdf_file.value;
-    //     const message = form.message.value;
-    //     const obj = {
-    //         name, email, phone, dropdown, pdf_file, message
-    //     }
-    //     setInfo(obj)
-
-
-    //     // send to the server 
-    //     fetch('http://127.0.0.1:8000/api/mail', {
-    //         method: 'POST',
-    //         headers: {
-    //             'content-type': 'application/json'
-    //         },
-    //         body: JSON.stringify(info)
-
-    //     })
-    //         .then(res => res.json())
-    //         .then(data => console.log(data))
-
-    // }
+    const [popup, setPopup] = useState('');
     const handleSubmit = async (event) => {
         event.preventDefault();
 
@@ -42,7 +14,7 @@ const Inquire = ({ quote }) => {
             });
             if (response.ok) {
                 // Handle success
-                console.log('Mail sent successfully');
+                setPopup('Mail sent successfully');
             } else {
                 // Handle error
                 console.error('Error sending mail');
@@ -51,8 +23,6 @@ const Inquire = ({ quote }) => {
             console.error('Error:', error);
         }
     };
-
-    // console.log(info)
 
     return (
         <div className='md:px-24 mt-5 md:mt-20 container mx-auto'>
@@ -160,7 +130,8 @@ const Inquire = ({ quote }) => {
                                 rows="10"
                                 placeholder='Write Your Message'></textarea>
                         </div>
-                        {/* <p>error</p> */}
+
+                        <p>{popup}</p>
 
                         {/* button  */}
                         <div className="flex items-center mt-5">

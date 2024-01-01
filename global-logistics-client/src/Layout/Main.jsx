@@ -5,7 +5,7 @@ import TopHeader from "../Pages/Shared/TopHeader/TopHeader";
 
 const Main = () => {
     return (
-        <div className="">
+        <div>
             <TopHeader></TopHeader>
             <Navbar></Navbar>
             <Outlet></Outlet>

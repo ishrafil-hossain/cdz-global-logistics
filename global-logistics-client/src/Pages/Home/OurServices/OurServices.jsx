@@ -1,14 +1,23 @@
 import { Link } from "react-router-dom";
 import OurService from "../OurService/OurService";
+import { useState } from "react";
 
 const OurServices = ({ services }) => {
+    // const [search, setSearch] = useState('');
     const scrollToTop = () => {
         window.scrollTo(0, 0)
     }
-    
+
+    // console.log(search)
+
     return (
         <div className="mb-5 md:px-20 pt-10 md:pt-20 container mx-auto">
             <div className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">
+                {/* <input
+                    type="text"
+                    placeholder="search..."
+                    onChange={(e)=> setSearch(e.target.value)}
+                /> */}
                 <div className="flex justify-center">
                     <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>What We Do</span>
                 </div>
@@ -24,6 +33,16 @@ const OurServices = ({ services }) => {
                         service={service}
                     ></OurService>)
                 }
+                {/* {
+                    services
+                        ?.filter((item) => {
+                            return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search)
+                        }) 
+                        ?.map((service, index) => <OurService
+                        key={index}
+                        service={service}
+                    ></OurService>)
+                } */}
             </div>
         </div>
     );
