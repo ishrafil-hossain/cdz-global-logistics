@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import bgMsg from '../../../assets/images/about-us/bg-msg.png'
-import MessageCard from '../../Shared/MessageCard/MessageCard';
-import Director from '../../../assets/images/about-us/director.png'
-import Chairman from '../../../assets/images/about-us/chairman.png'
+import quote from '../../../assets/images/about-us/quote.png'
 
 const AuthorityMessage = () => {
     const [chairman, setChairman] = useState({});
@@ -11,13 +9,13 @@ const AuthorityMessage = () => {
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/chairmanMessage')
             .then(res => res.json())
-            .then(data => setChairman(data.ChairmanData))
+            .then(data => setChairman(data?.ChairmanData))
     }, [])
 
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/authorityMessage')
             .then(res => res.json())
-            .then(data => setDirector(data.AuthorityData))
+            .then(data => setDirector(data?.AuthorityData))
     }, [])
 
     return (
@@ -33,11 +31,54 @@ const AuthorityMessage = () => {
 
                 {/* Authority Body  */}
                 <div className=' md:px-20 grid grid-cols-1 md:grid-cols-2  md:relative md:-bottom-10'>
-                    {/* <MessageCard messageInfo={chairman} backgroundColor="black" textColor='black' path="managing"></MessageCard> */}
-                    
-                    <MessageCard messageInfo={chairman} backgroundColor="#eeeeee" textColor='black' path="managing"></MessageCard>
 
-                    <MessageCard messageInfo={director} backgroundColor="#DA2128" textColor='white' path="chairman"></MessageCard>
+                    {/* Managing Director Section  */}
+                    <div className="bg-[#C6C6C6] text-black p-5 md:p-8 lg:p-16">
+                        <div className=' flex justify-between'>
+                            <div className='flex items-center gap-3'>
+                                {/* Managing Image  */}
+                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`http://127.0.0.1:8000/storage/images/md/${director?.image}`} alt="" />
+
+                                {/* Managing Name and Designation */}
+                                <div>
+                                    <h4 className='text-base md:text-xl font-extrabold'>{director?.name}</h4>
+                                    <p className='text-sm md:text-base'>{director?.designation}, CDZ Logistics</p>
+                                </div>
+                            </div>
+
+                            {/* Quote image  */}
+                            <div className='bg-red-700 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center'>
+                                <img src={quote} alt="" />
+                            </div>
+                        </div>
+
+                        {/* Authority Message  */}
+                        <p className='text-sm md:text-base text-justify italic mt-3 md:mt-6 lg:mt-10'>{director?.message}</p>
+                    </div>
+
+                    {/* Chairman Section  */}
+                    <div className="bg-[#DA2128] text-white p-5 md:p-8 lg:p-16">
+                        <div className=' flex justify-between'>
+                            <div className='flex items-center gap-3'>
+                                {/* Chairman Image  */}
+                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`http://127.0.0.1:8000/storage/images/chair/${chairman?.image}`} alt="" />
+
+                                {/* Chairman Name and Designation */}
+                                <div>
+                                    <h4 className='text-base md:text-xl font-extrabold'>{chairman?.name}</h4>
+                                    <p className='text-sm md:text-base'>{chairman?.designation}, CDZ Logistics</p>
+                                </div>
+                            </div>
+
+                            {/* Quote image  */}
+                            <div className='bg-red-700 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center'>
+                                <img src={quote} alt="" />
+                            </div>
+                        </div>
+
+                        {/* Authority Message  */}
+                        <p className='text-sm md:text-base text-justify italic mt-3 md:mt-6 lg:mt-10'>{chairman?.message}</p>
+                    </div>
                 </div>
             </div>
 

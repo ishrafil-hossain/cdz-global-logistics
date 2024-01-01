@@ -13,7 +13,7 @@ const Question = () => {
 
             {/* accordion  */}
             <div className='mt-5 bg-[#F3F3F3] '>
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-10 md:px-20 container mx-auto'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-5 items-center md:gap-10 md:px-20 container mx-auto py-5'>
                     <FAQAccordion></FAQAccordion>
                     <div>
                         <img src={accordion} alt="" />

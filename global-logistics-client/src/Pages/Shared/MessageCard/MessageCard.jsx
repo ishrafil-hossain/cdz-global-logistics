@@ -2,8 +2,9 @@ import React from 'react';
 import quote from '../../../assets/images/about-us/quote.png'
 
 const MessageCard = ({ messageInfo, backgroundColor, textColor, path }) => {
+
     const { image, name, designation, message } = messageInfo
-    // console.log(backgroundColor, 'background color')
+    console.log('path and image', path, image)
     return (
         <div className={`bg-[${backgroundColor}] text-${textColor} p-5 md:p-8 lg:p-16`}>
             <div className=' flex justify-between'>
