@@ -5,4 +5,3 @@
 <h3>Service : {{$data['dropdown']}}</h3>
 
 
-Thanks For Your Message
