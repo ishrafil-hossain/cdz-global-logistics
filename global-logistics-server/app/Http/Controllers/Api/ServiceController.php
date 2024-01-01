@@ -204,8 +204,8 @@ class ServiceController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:20',
-            'dropdown' => 'required|string',
-            'pdf_file' => 'required|mimes:pdf|max:2048',
+            'dropdown' => 'string',
+            'pdf_file' => 'mimes:pdf|max:2048',
             'message'  => 'required|max:255',
         ]);
 
