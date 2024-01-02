@@ -1,65 +1,65 @@
 .curve img {
-    width: 90%;
+    width: 100%;
 }
 
 .curve-box {
     position: absolute;
     right: 50px;
-    width: 900px;
-    height: 60px;
+    width: 100%;
+    height: 80px;
     background-color: white;
     top: -10px;
-    animation: curveAnimation 6s linear infinite;
+    animation: curveAnimation 4s linear infinite;
 
 }
 
 
 @keyframes curveAnimation {
     0% {
-        width: 900px;
+        width: 100%;
     }
 
     10% {
-        width: 800px;
+        width: 90%;
     }
     20% {
-        width: 700px;
+        width: 80%;
     }
 
     30% {
-        width: 600px;
+        width: 70%;
     }
 
 
     40% {
-        width: 500px;
+        width: 60%;
     }
 
 
     50% {
-        width: 400px;
+        width: 50%;
     }
 
 
     60% {
-        width: 300px;
+        width: 40%;
     }
 
 
     70% {
-        width: 200px;
+        width: 30%;
     }
 
     80% {
-        width: 100px;
+        width: 20%;
     }
 
     90% {
-        width: 50px;
+        width: 10%;
     }
 
     100% {
-        width: 0px;
+        width: 0%;
     }
 }
 
@@ -81,7 +81,7 @@
         width: 90%;
     }
 }
-@media only screen and (min-width: 1536){
+@media only screen and (min-width: 1540){
     .curve img {
         width: 100%;
     }
