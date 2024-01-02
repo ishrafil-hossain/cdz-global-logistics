@@ -170,6 +170,7 @@ Route::middleware([
         Route::put('/user/update', [UserProfileController::class, 'update'])->name('user.update');
     });
     
+    Route::get('service/{service_name}', [AdminController::class, 'serviceByName'])->name('service.idby');
 
 
 });
