@@ -97,8 +97,8 @@ const Inquire = ({ quote }) => {
                                     <select
                                         class="block appearance-none bg-transparent border border-black w-full text-gray-700 p-2 pr-8 rounded"
                                         name='dropdown'
-                                        id="grid-state">
-                                        <option>Select Service</option>
+                                        id="grid-state"
+                                        required>
                                         <option>IOR/EORSOLUTIONS (DSP)</option>
                                         <option>AIR FREIGHT</option>
                                         <option>OCEAN FREIGHT</option>
@@ -120,6 +120,7 @@ const Inquire = ({ quote }) => {
                                 type="file"
                                 className=" w-full border border-black "
                                 name='pdf_file'
+                                required
                             /> <br />
                         </div>
 
