@@ -24,28 +24,28 @@
                         @method('put')
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" name="name" value="{{ old('name', Auth::user()->name) }}" class="form-control">
+                            <input type="text" name="name" value="{{ old('name', Auth::user()->name) }}" class="form-control" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" name="email" value="{{ old('email', Auth::user()->email) }}" class="form-control">
+                            <input type="email" name="email" value="{{ old('email', Auth::user()->email) }}" class="form-control" required>
                         </div>
                         <!-- ... -->
                         <div class="form-group">
                             <label for="current_password">Current Password</label>
-                            <input type="password" name="current_password" class="form-control">
+                            <input type="password" name="current_password" class="form-control" required>
                         </div>
                         <!-- ... -->
 
 
                         <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" name="password" class="form-control">
+                            <label for="password">Password<span class="text-danger"> (min 8 characters)</span></label>
+                            <input type="password" name="password" class="form-control" required>
                         </div>
 
                         <div class="form-group">
                             <label for="password_confirmation">Confirm Password</label>
-                            <input type="password" name="password_confirmation" class="form-control">
+                            <input type="password" name="password_confirmation" class="form-control" required>
                         </div>
 
                         <button type="submit" class="btn btn-primary">Update Profile</button>
