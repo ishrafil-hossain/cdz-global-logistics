@@ -3,6 +3,13 @@ import OurService from "../OurService/OurService";
 import { useContext } from "react";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 
+import { Autoplay, Navigation } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+
+
 const OurServices = () => {
     const { search, services } = useContext(ServiceContext)
     const scrollToTop = () => {
@@ -20,16 +27,29 @@ const OurServices = () => {
 
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-20 px-5 md:px-0">
+            <Swiper
+                slidesPerView={3}
+                spaceBetween={10}
+                autoplay={{
+                    delay: 1000,
+                    disableOnInteraction: false,
+                }}
+                loop={true}
+                navigation={true}
+                modules={[Autoplay, Navigation]}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-20 px-5 md:px-0">
                 {
                     services
                         ?.filter((item) => {
                             return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search)
-                        })
-                        ?.map((service, index) => <OurService
-                            key={index}
-                            service={service}
-                        ></OurService>)
+                        }).
+                        map((service, index) => (
+                            <SwiperSlide key={index}>
+                                <OurService
+                                    service={service}
+                                ></OurService>
+                            </SwiperSlide>
+                        ))
                 }
                 {
                     services && services.length > 0 && services.filter((item) => {
@@ -38,7 +58,7 @@ const OurServices = () => {
                         <p className=" text-red-500 text-lg text-center">Your targeted service is not found</p>
                     )
                 }
-            </div>
+            </Swiper>
         </div>
     );
 };

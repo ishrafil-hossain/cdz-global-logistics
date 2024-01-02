@@ -17,8 +17,6 @@ const ServiceProvider = ({ children }) => {
         setSearch
     }
 
-    console.log('from provider', services)
-
     return (
         <ServiceContext.Provider value={Info}>
             {children}
