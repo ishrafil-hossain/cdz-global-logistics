@@ -28,7 +28,8 @@
 
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between">
-            <span></span>
+            <span>
+            </span>
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Customer">Add Corporate Address</button>
             <!-- Modal -->
             <div class="modal fade" id="Customer" tabindex="-1" aria-labelledby="CustomerLabel" aria-hidden="true">
@@ -43,64 +44,91 @@
                             <div class="modal-body">
                                 <div class="message">
                                     @if ($errors->any())
-                                        <div class="alert alert-danger">
-                                            <ul>
-                                                @foreach ($errors->all() as $error)
-                                                    <li>{{ $error }}</li>
-                                                @endforeach
-                                            </ul>
-                                        </div>
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
                                     @endif
                                 </div>
+
+
                                 <div class="border p-3 rounded">
                                     <div class="row">
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Office Address<span class="text-danger">*</span></label>
                                             <textarea class="form-control" name="location" cols="30" rows="4" placeholder="Office Location" required></textarea>
+
                                         </div>
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Telephone Number<span class="text-danger">*</span></label>
-                                            <input type="text" name="phone" class="form-control" placeholder="+880-2-981100" required>
+                                            <input type="text" name="phone" class="form-control" placeholder=" +880-2-981100" required>
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Mobile 1<span class="text-danger">*</span></label>
                                             <input type="text" name="movile_one" class="form-control" placeholder="+880 1987654344" required>
+
                                         </div>
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Mobile 2<span class="text-danger">*</span></label>
                                             <input type="text" name="movile_two" class="form-control" placeholder="+880 124574877" required>
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Email Address<span class="text-danger">*</span></label>
                                             <input type="email" name="email" class="form-control" placeholder="info@cdzlogistic.com" required>
+
                                         </div>
+
+
                                     </div>
+
                                     <br>
                                     <h6 style="text-decoration: underline;">Seo Tag</h6>
                                     <div class="row">
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
+
                                             <label class="form-label"> Meta Page Title</label>
                                             <input type="text" name="pageTitle" class="form-control">
+
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
+
                                             <label class="form-label"> Meta Description</label>
                                             <textarea class="form-control" name="metaDescription" cols="30" rows="4"></textarea>
+
+
                                         </div>
                                     </div>
+
+
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <label class="form-label">Meta Keywords</label>
                                             <input type="text" name="metaKeywords" class="form-control">
+
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-6">
                                             <label class="form-label">Meta Author</label>
                                             <input type="text" name="metaAuthor" class="form-control">
+
                                         </div>
+
+
                                     </div>
+
+
                                     <div class="my-3"></div>
                                 </div>
                             </div>
@@ -115,57 +143,66 @@
         </div>
         <!-- table -->
         <div class="card-body">
-            <div class="table-responsive">
-                <table id="datatablesSimple" class="table table-bordered">
-                    <thead>
-                        <tr class="text-capitalize">
-                            <th>SL</th>
-                            <th>Office Location</th>
-                            <th>Telephone Number</th>
-                            <th>Mobile One</th>
-                            <th>Mobile Two</th>
-                            <th>Email</th>
-                            <th>Page Title</th>
-                            <th>Meta Description</th>
-                            <th>Meta Keywords</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($allcorporateOfficeData as $key => $data)
-                            <tr>
-                                <td>{{ $key + 1 }}</td>
-                                <td>{{ $data->location }}</td>
-                                <td>{{ $data->phone }}</td>
-                                <td>{{ $data->movile_one }}</td>
-                                <td>{{ $data->movile_two }}</td>
-                                <td>{{ $data->email }}</td>
-                                <td>{{ $data->pageTitle }}</td>
-                                <td>{{ $data->metaDescription }}</td>
-                                <td>{{ $data->metaKeywords }}</td>
-                                <td class="d-flex">
-                                    <a class="btn btn-primary me-1" href="{{ route('corporate.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
-                                        <i class="fa fa-edit" aria-hidden="true"></i>
-                                    </a>
-                                    <form action="{{ route('corporate.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
-                                        @method('DELETE')
-                                        @csrf
-                                        <input type="hidden" name="corporate_delete_id" value="{{ $data->id }}">
-                                        <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-danger">No data available</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+            <table id="datatablesSimple">
+                <thead>
+                    <tr class="text-capitalize">
+                        <th>SL</th>
+                        <th>Office Location</th>
+                        <th>Telephone Number</th>
+                        <th>Mobile One</th>
+                        <th>Mobile Two</th>
+                        <th>Email</th>
+                        <th>Page Title</th>
+                        <th>Meta Description</th>
+                        <th>Meta Keywords</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse ($allcorporateOfficeData as $key => $data)
+                    <tr>
+                        <td>{{ $key + 1 }}</td>
+
+                        <td>{{ $data->location }}</td>
+                        <td>{{ $data->phone }}</td>
+                        <td>{{ $data->movile_one }}</td>
+                        <td>{{ $data->movile_two }}</td>
+                        <td>{{ $data->email }}</td>
+                        <td>{{ $data->pageTitle }}</td>
+                        <td>{{ $data->metaDescription }}</td>
+                        <td>{{ $data->metaKeywords }}</td>
+
+
+
+                        <td class="d-flex">
+
+
+                            <a class="btn btn-primary me-1" href="{{ route('corporate.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                <i class="fa fa-edit" aria-hidden="true"></i>
+                            </a>
+
+                            <form action="{{ route('corporate.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                @method('DELETE')
+                                @csrf
+                                <input type="hidden" name="corporate_delete_id" value="{{ $data->id }}">
+                                <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
+                            </form>
+
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="3" class="text-center text-danger">No data available</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+
+
+
+            </table>
         </div>
     </div>
-    
 
 
 

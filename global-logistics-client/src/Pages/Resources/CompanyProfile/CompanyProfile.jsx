@@ -1,17 +1,17 @@
-import React from 'react';
-import { Link, useLoaderData } from 'react-router-dom';
+import React, { useContext } from 'react';
+import { Link } from 'react-router-dom';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const CompanyProfile = () => {
-    const data = useLoaderData()
-    const profile = data.resourceData
-    // console.log(profile)
+    const { resources } = useContext(ServiceContext)
+
     return (
         <div>
-            <h4 className='text-xl font-bold mb-2'>{profile?.company_profile_title}</h4>
+            <h4 className='text-xl font-bold mb-2'>{resources?.company_profile_title}</h4>
             <hr className='border border-black mb-5'/>
-            <p className='text-base text-justify'>{profile?.company_profile_description}</p>
+            <p className='text-base text-justify'>{resources?.company_profile_description}</p>
 
-            <Link to={`http://127.0.0.1:8000/storage/pdf/brochurepdf/${profile?.company_profile_pdf}`} without rel='noreferrer' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {profile?.company_profile_title} PDF</Link>
+            <Link to={`http://127.0.0.1:8000/storage/pdf/brochurepdf/${resources?.company_profile_pdf}`} without rel='noreferrer' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_profile_title} PDF</Link>
         </div>
     );
 };

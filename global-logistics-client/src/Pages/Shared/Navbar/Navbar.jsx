@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import logo from '../../../assets/images/logo.png'
 import { FaRectangleXmark } from 'react-icons/fa6';
 import { GiHamburgerMenu } from 'react-icons/gi';
 import { Link } from 'react-router-dom';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Navbar = () => {
+    const { services } = useContext(ServiceContext)
     const [open, setOpen] = useState(false);
-    const [services, setServices] = useState([])
-
-    useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/service')
-            .then(res => res.json())
-            .then(data => setServices(data.service))
-    }, [])
 
     return (
         <nav className="flex items-center md:justify-between flex-wrap px-5 md:px-20 py-4 md:py-2 container mx-auto">

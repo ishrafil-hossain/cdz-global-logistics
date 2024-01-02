@@ -1,12 +1,13 @@
 import React from 'react';
 import CommonBanner from '../../Shared/CommonBanner/CommonBanner';
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData, useParams } from 'react-router-dom';
 import ServiceDetails from '../ServiceDetails/ServiceDetails';
 
 const Services = () => {
     const data = useLoaderData()
     const services = data.servicetitle
-    // console.log(services)
+    // const { title } = useParams();
+    // console.log(title, 'from params')
     return (
         <div>
             <CommonBanner name={services} path="service_banner"></CommonBanner>

@@ -25,6 +25,9 @@ use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 Route::get('/', [AdminController::class, 'Dashboardindex']);
 Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
+Route::middleware(['auth'])->group(function () {
+    Route::put('/user/update', [UserProfileController::class, 'update'])->name('user.update');
+});
 
 
 Route::middleware([
@@ -166,11 +169,10 @@ Route::middleware([
 
     //profile seeting
     Route::get('profile/index', [UserProfileController::class, 'show'])->name('profile.index');
-    Route::middleware(['auth'])->group(function () {
-        Route::put('/user/update', [UserProfileController::class, 'update'])->name('user.update');
-    });
-    
+
+
+
+    //testing
+
     Route::get('service/{service_name}', [AdminController::class, 'serviceByName'])->name('service.idby');
-
-
 });

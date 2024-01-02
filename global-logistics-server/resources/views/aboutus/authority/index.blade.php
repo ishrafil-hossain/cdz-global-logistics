@@ -18,13 +18,15 @@
 
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between">
-            <span></span>
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AuthorityMessage">Add Authority Message</button>
+            <span>
+            </span>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Customer">Add Authority Message</button>
             <!-- Modal -->
-            <div class="modal fade" id="AuthorityMessage" tabindex="-1" aria-labelledby="AuthorityMessageLabel" aria-hidden="true">
+            <div class="modal fade" id="Customer" tabindex="-1" aria-labelledby="CustomerLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
+
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <!-- add form -->
@@ -33,34 +35,45 @@
                             <div class="modal-body">
                                 <div class="message">
                                     @if ($errors->any())
-                                        <div class="alert alert-danger">
-                                            <ul>
-                                                @foreach ($errors->all() as $error)
-                                                    <li>{{ $error }}</li>
-                                                @endforeach
-                                            </ul>
-                                        </div>
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
                                     @endif
                                 </div>
+
+
+
+
                                 <div class="border p-3 rounded">
                                     <div class="row">
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Managing Name<span class="text-danger">*</span></label>
                                             <input type="text" name="name" class="form-control" placeholder="Md sabbir" required>
+
                                         </div>
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Managing Designation<span class="text-danger">*</span></label>
                                             <input type="text" name="designation" class="form-control" placeholder="Managing director" required>
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Managing Image<span class="text-danger">*</span></label>
                                             <input type="file" name="image" class="form-control" required>
+
                                         </div>
-                                        <div class="col-md-6">
+
+                                        <div class="col-6">
                                             <label class="form-label">Managing Message<span class="text-danger">*</span></label>
                                             <textarea class="form-control" name="message" cols="30" rows="4"></textarea>
+
                                         </div>
                                     </div>
                                     <div class="my-3"></div>
@@ -77,51 +90,60 @@
         </div>
         <!-- table -->
         <div class="card-body">
-            <div class="table-responsive">
-                <table id="datatablesSimple" class="table table-bordered">
-                    <thead>
-                        <tr class="text-capitalize">
-                            <th>SL</th>
-                            <th>Managing Name</th>
-                            <th>Managing Designation</th>
-                            <th>Managing Image</th>
-                            <th>Managing Message</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($AuthorityData as $key => $data)
-                            <tr>
-                                <td>{{ $key + 1 }}</td>
-                                <td>{{ $data->name }}</td>
-                                <td>{{ $data->designation }}</td>
-                                <td>
-                                    <img src="{{ asset('storage/images/md/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
-                                </td>
-                                <td>{{ $data->message }}</td>
-                                <td class="d-flex">
-                                    <a class="btn btn-primary me-1" href="{{ route('authority.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
-                                        <i class="fa fa-edit" aria-hidden="true"></i>
-                                    </a>
-                                    <form action="{{ route('authority.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
-                                        @method('DELETE')
-                                        @csrf
-                                        <input type="hidden" name="authority_delete_id" value="{{ $data->id }}">
-                                        <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center text-danger">No data available</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+            <table id="datatablesSimple">
+                <thead>
+                    <tr class="text-capitalize">
+                        <th>SL</th>
+                        <th>Managing Name</th>
+                        <th>Managing Designation</th>
+                        <th>Managing Image</th>
+                        <th>Managing Message</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+
+
+                <tbody>
+                    @forelse ($AuthorityData as $key => $data)
+                    <tr>
+                        <td>{{ $key + 1 }}</td>
+
+                        <td>{{ $data->name }}</td>
+                        <td>{{ $data->designation }}</td>
+
+                        <td>
+                            <img src="{{ asset('storage/images/md/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                        </td>
+                        <td>{{ $data->message }}</td>
+
+                        <td class="d-flex">
+                            <a class="btn btn-primary me-1" href="{{ route('authority.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                <i class="fa fa-edit" aria-hidden="true"></i>
+                            </a>
+                            <form action="{{ route('authority.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                @method('DELETE')
+                                @csrf
+                                <input type="hidden" name="authority_delete_id" value="{{ $data->id }}">
+                                <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
+                            </form>
+
+                        </td>
+
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="3" class="text-center text-danger">No data available</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+
+
+
+
+            </table>
         </div>
     </div>
-    
 
 
 

@@ -1,30 +1,15 @@
 import { FaSquareFacebook, FaLinkedin, FaSquareWhatsapp } from "react-icons/fa6";
 import logo from '../../../assets/images/logo.png'
 import PartnersLogo from '../../../assets/images/Partners-Logo.png'
-import { LiaGreaterThanSolid } from "react-icons/lia";
 import { Link } from "react-router-dom";
 import CommonButton from "../CommonButton/CommonButton";
 import ReactWhatsapp from "react-whatsapp";
-import { useEffect, useState } from "react";
+import { useContext } from "react";
+import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Footer = () => {
-    const [corporateOffice, SetCorporateOffice] = useState({})
-    const [chattagramOffice, SetChattagramOffice] = useState({})
+    const { corporateOffice, chattagramOffice } = useContext(ServiceContext)
 
-    // Corporate Office 
-    useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/corporateAddress')
-            .then(res => res.json())
-            .then(data => SetCorporateOffice(data.corporateOfficeData))
-    }, [])
-
-    // Chattagram Office 
-    useEffect(()=>{
-        fetch('http://127.0.0.1:8000/api/chattogramAddress')
-        .then(res => res.json())
-        .then(data=> SetChattagramOffice(data.chattagramData))
-    }, [])
-    
     return (
         <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20 container mx-auto">

@@ -1,15 +1,12 @@
 import GetTouch from "../GetTouch/GetTouch";
 import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
-import banner from '../../../assets/images/contact-banner.png'
 import GoogleMap from "../GoogleMap/GoogleMap";
-import { useLoaderData } from "react-router-dom";
-
-// const contact = { serviceName: "Contact", banner: banner }
+import { useContext } from "react";
+import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Contact = () => {
-    const data = useLoaderData()
-    const contact = data.bannerData;
-    // console.log(contact)
+    const { contact} = useContext(ServiceContext)
+    
     return (
         <div>
             <CommonBanner name={contact} path="contactBanner"></CommonBanner>

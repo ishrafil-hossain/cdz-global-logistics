@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import CommonBanner from '../../Shared/CommonBanner/CommonBanner';
-import { NavLink, Outlet, useLoaderData } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import './Resources.css';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Resources = () => {
+    const { resources } = useContext(ServiceContext)
     const [profile, setProfile] = useState(true);
     const [brochure, setBrochure] = useState(false);
-    const data = useLoaderData()
-    const resources = data?.resourceData
 
     const handleProfile = () => {
         setProfile(true)

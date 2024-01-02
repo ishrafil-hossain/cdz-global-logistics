@@ -29,7 +29,7 @@ const OurServices = () => {
 
             <Swiper
                 slidesPerView={3}
-                spaceBetween={10}
+                spaceBetween={100}
                 autoplay={{
                     delay: 1000,
                     disableOnInteraction: false,
