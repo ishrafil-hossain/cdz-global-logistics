@@ -61,11 +61,14 @@ const GetTouch = ({ contactInfo }) => {
 
 
                     {/* Whatsapp functionality  */}
-                    <ReactWhatsapp
-                        number={whatsapp_number}
-                        message={whatsapp_message}>
-                        <PiWhatsappLogo className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
-                    </ReactWhatsapp>
+                    {
+                        whatsapp_number &&
+                        <ReactWhatsapp
+                            number={whatsapp_number}
+                            message={whatsapp_message}>
+                            <PiWhatsappLogo className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
+                        </ReactWhatsapp>
+                    }
                 </div>
             </div>
         </div>
