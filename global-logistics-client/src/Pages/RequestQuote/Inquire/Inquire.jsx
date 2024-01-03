@@ -2,12 +2,13 @@ import React from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useForm } from 'react-hook-form';
 
 const Inquire = ({ quote }) => {
-    const handleSubmit = async (event) => {
-        event.preventDefault();
+    const { register, handleSubmit, formState: { errors }, } = useForm()
 
-        const formData = new FormData(event.target);
+    const onSubmit = async (data) => {
+        console.log(data)
         try {
             const response = await fetch('http://127.0.0.1:8000/api/mail', {
                 method: 'POST',
@@ -23,9 +24,31 @@ const Inquire = ({ quote }) => {
             }
         } catch (error) {
             console.error('Error:', error);
-            toast.error('Error: ' + error.message); 
+            toast.error('Error: ' + error.message);
         }
-    };
+    }
+    // const handleSubmit = async (event) => {
+    //     event.preventDefault();
+
+    //     const formData = new FormData(event.target);
+    //     try {
+    //         const response = await fetch('http://127.0.0.1:8000/api/mail', {
+    //             method: 'POST',
+    //             body: formData,
+    //         });
+    //         if (response.ok) {
+    //             // Handle success
+    //             toast.success('Mail sent successfully'); // Show toast
+    //         } else {
+    //             // Handle error
+    //             console.error('Error sending mail');
+    //             toast.error('Error sending mail'); // Show error toast
+    //         }
+    //     } catch (error) {
+    //         console.error('Error:', error);
+    //         toast.error('Error: ' + error.message);
+    //     }
+    // };
 
     return (
         <div className='md:px-24 mt-5 md:mt-20 container mx-auto'>
@@ -48,57 +71,61 @@ const Inquire = ({ quote }) => {
 
                 {/* Inquire Form Section */}
                 <div className='col-span-2'>
-                    <form onSubmit={handleSubmit}>
+                    <form onSubmit={handleSubmit(onSubmit)}>
                         <div class="grid md:grid-cols-2 gap-x-10 md:gap-y-5">
                             {/* Name  */}
-                            <div class=" border-gray-500 py-2">
+                            <div class=" border-gray-500 py-1">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
-                                    Name
+                                    Name *
                                 </label>
                                 <input
                                     class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2" type="text"
                                     placeholder="Enter your name"
-                                    name='name'
-                                    aria-label="name" required />
+                                    {...register("name", { required: true })}
+                                    aria-label="name" />
+                                {errors.name && <span className='text-[#DA2128]'>Please enter your name</span>}
                             </div>
 
                             {/* E-mail  */}
-                            <div class=" border-gray-500 py-2">
+                            <div class=" border-gray-500 py-1">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
-                                    E-mail
+                                    E-mail *
                                 </label>
                                 <input
                                     class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2"
                                     type="email"
                                     placeholder="Enter your email"
-                                    name='email'
-                                    aria-label="email" required />
+                                    {...register("email", { required: true })}
+                                    aria-label="email" />
+                                {errors.email && <span className='text-[#DA2128]'>Please enter your email</span>}
                             </div>
 
                             {/* Phone  */}
                             <div class=" border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
-                                    Phone
+                                    Phone *
                                 </label>
                                 <input
                                     class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2 leading-tight"
                                     type="number"
                                     placeholder="Enter your Phone"
-                                    name='phone'
-                                    aria-label="phone" required />
+                                    {...register("phone", { required: true })}
+                                    aria-label="phone" />
+                                {errors.phone && <span className='text-[#DA2128]'>Please provide your phone number</span>}
                             </div>
 
                             {/* Service Type  */}
                             <div class="border-gray-500 py-2">
                                 <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
-                                    Service Type
+                                    Service Type *
                                 </label>
                                 <div class="relative">
                                     <select
                                         class="block appearance-none bg-transparent border border-black w-full text-gray-700 p-2 pr-8 rounded"
-                                        name='dropdown'
+                                        {...register("dropdown", { required: true })}
                                         id="grid-state"
-                                        required>
+                                    >
+                                        {errors.dropdown && <span className='text-[#DA2128]'>Please select service</span>}
                                         <option>IOR/EORSOLUTIONS (DSP)</option>
                                         <option>AIR FREIGHT</option>
                                         <option>OCEAN FREIGHT</option>
@@ -115,26 +142,30 @@ const Inquire = ({ quote }) => {
 
                         {/* File Upload Field  */}
                         <div className='py-2'>
-                            <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Upload Document</label>
+                            <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Upload Document *</label>
                             <input
                                 type="file"
                                 className=" w-full border border-black "
                                 name='pdf_file'
-                                required
-                            /> <br />
+                                {...register("pdf_file", { required: true })}
+                            />
+                            {errors.pdf_file && <span className='text-[#DA2128]'>Please upload your document</span>}
+                            <br />
                         </div>
 
                         {/* Message (Text area)  */}
                         <div>
-                            <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Message</label>
+                            <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Message *</label>
                             <textarea
-                                className='w-full p-2 mt-1 bg-transparent border border-black' name="message"
+                                className='w-full p-2 mt-1 bg-transparent border border-black'
+                                name="message"
+                                {...register("message", { required: true })}
                                 id=""
                                 cols="30"
                                 rows="10"
                                 placeholder='Write Your Message'
-                                required
                             ></textarea>
+                            {errors.message && <span className='text-[#DA2128]'>Please write your message</span>}
                         </div>
 
                         {/* <p>{popup}</p> */}
