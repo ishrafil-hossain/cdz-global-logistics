@@ -9,6 +9,9 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Footer = () => {
     const { corporateOffice, chattagramOffice } = useContext(ServiceContext)
+    const scrollToTop = () => {
+        window.scrollTo(0, 0)
+    }
 
     return (
         <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
@@ -16,7 +19,9 @@ const Footer = () => {
 
                 {/* logo section  */}
                 <div className="mb-7 md:mb-0">
-                    <img className="mb-2 md:mb-10" src={logo} alt="" />
+                    <Link to="/" onClick={scrollToTop}>
+                        <img className="mb-2 md:mb-10" src={logo} alt="cdd_global_logistics_logo" />
+                    </Link>
                     <h2 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h2>
                     <p className="mt-3">Ensure Consistece, Compliance Trade Activities.</p>
                     <div className="flex items-center mt-5 md:mt-10">

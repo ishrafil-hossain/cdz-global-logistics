@@ -15,7 +15,7 @@ const OurService = (props) => {
                     {/* top left icon with background design  */}
                     <div className="w-[46px] h-[70px] bg-white flex items-center justify-center rounded-bl-3xl absolute top-0 group-hover:opacity-0 transition ease-in-out duration-500">
                         <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
-                            <img className="w-6 h-6" src={`http://127.0.0.1:8000/storage/images/icon/${icon}`} alt="" />
+                            <img loading='lazy' className="w-6 h-6" src={`http://127.0.0.1:8000/storage/images/icon/${icon}`} alt="" />
                         </div>
                     </div>
 

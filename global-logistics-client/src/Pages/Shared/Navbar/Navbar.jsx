@@ -15,7 +15,9 @@ const Navbar = () => {
                 <div className='flex'>
                     {/* logo  */}
                     <div className="text-white ms-2 md:ms-0 w-20 h-8 md:w-36 md:h-16">
-                        <img src={logo} alt="" />
+                        <Link to="/">
+                            <img src={logo} alt="cdd_global_logistics_logo" />
+                        </Link>
                     </div>
 
                     {/* menu icon for mobile device  */}
