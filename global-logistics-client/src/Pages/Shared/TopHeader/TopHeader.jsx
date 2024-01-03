@@ -5,7 +5,16 @@ import ReactWhatsapp from 'react-whatsapp';
 import { ServiceContext } from '../../../Provider/ServiceProvider'
 
 const TopHeader = () => {
-    const { setSearch} = useContext(ServiceContext)
+    const { setSearch } = useContext(ServiceContext);
+
+    const handleSearch = (e) => {
+        if (e.key === 'Enter') {
+            const ourServicesSection = document.getElementById('our-services');
+            if (ourServicesSection) {
+                ourServicesSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }
 
     return (
         <div className='bg-[#DA2128]'>
@@ -34,6 +43,7 @@ const TopHeader = () => {
                             type="text"
                             placeholder="Search..."
                             onChange={(e) => setSearch(e.target.value)}
+                            onKeyDown={handleSearch}
                             className="text-xs md:text-base pl-10 md:pr-4 py-2 focus:outline-none w-24 md:w-64 bg-[#DA2128] text-white placeholder-white"
                         />
                         <div className="absolute inset-y-0 left-0 pl-4 md:pl-3 flex items-center pointer-events-none">

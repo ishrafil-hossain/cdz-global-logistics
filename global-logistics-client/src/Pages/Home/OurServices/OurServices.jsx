@@ -18,7 +18,7 @@ const OurServices = () => {
 
     return (
         <div className="mb-5 md:px-20 pt-10 md:pt-20 container mx-auto">
-            <div className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">
+            <div id="our-services" className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">
                 <div className="flex justify-center">
                     <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>What We Do</span>
                 </div>
