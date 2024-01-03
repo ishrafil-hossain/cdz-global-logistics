@@ -92,7 +92,7 @@
                     <nav class="sb-sidenav-menu-nested nav">
                         <a class="nav-link" href="{{ route('banner.index') }}">Banner</a>
                         <a class="nav-link" href="{{ route('corporate.index') }}">Corporate Office</a>
-                        <a class="nav-link" href="{{ route('chattogram.index') }}">Chottogram Office</a>
+                        <a class="nav-link" href="{{ route('chattogram.index') }}">Chattogram Office</a>
                     </nav>
                 </div>
 
