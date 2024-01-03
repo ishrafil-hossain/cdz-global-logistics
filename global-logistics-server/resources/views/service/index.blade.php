@@ -129,7 +129,7 @@
             </div>
             <!-- table -->
             <div class="card-body">
-                <div class="table-responsive">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
                     <table id="datatablesSimple" class="table table-bordered">
                         <thead>
                             <tr class="text-capitalize">
@@ -142,7 +142,7 @@
                                 <th>Icon</th>
                                 <th>Image</th>
                                 <th>Banner</th>
-                                <th>Meta Keywords</th>
+                                {{-- <th>Meta Keywords</th> --}}
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -164,7 +164,7 @@
                                     <td>
                                         <img src="{{ asset('storage/images/service_banner/' . $data->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
                                     </td>
-                                    <td>{{ $data->metaKeywords }}</td>
+                                    {{-- <td>{{ $data->metaKeywords }}</td> --}}
                                     <td class="d-flex">
                                         <a class="btn btn-primary me-1" href="{{ route('service.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
                                             <i class="fa fa-edit" aria-hidden="true"></i>
