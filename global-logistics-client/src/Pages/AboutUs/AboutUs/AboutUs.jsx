@@ -4,6 +4,7 @@ import AuthorityMessage from '../AuthorityMessage/AuthorityMessage';
 import Activities from '../Activities/Activities';
 import CommonCard from '../../Shared/CommonCard/CommonCard';
 import { ServiceContext } from '../../../Provider/ServiceProvider';
+import CompanyPhoto from '../CompanyPhoto/CompanyPhoto';
 
 const AboutUs = () => {
     const { aboutBanner, mission, vision, goal } = useContext(ServiceContext)
@@ -15,6 +16,7 @@ const AboutUs = () => {
             <CommonCard value={mission} path="mission" reverse="order-first md:order-last"></CommonCard>
             <CommonCard value={vision} path="vision" reverse="order-first md:order-first"></CommonCard>
             <CommonCard value={goal} path="goal" reverse="order-first md:order-last"></CommonCard>
+            <CompanyPhoto></CompanyPhoto>
             <AuthorityMessage></AuthorityMessage>
         </div>
     );
