@@ -1,0 +1,86 @@
+import React from 'react';
+import ServiceInfo from '../ServiceInfo/ServiceInfo';
+import IORObjective from '../../../assets/images/ior-objective-photo.png'
+
+const objectives = [
+    {
+        id: 1,
+        service_includes: "Conducting a compliance assessment to determine import restrictions."
+    },
+    {
+        id: 2,
+        service_includes: "Taking responsibility for customs, tax, and other regulatory authorities."
+    },
+    {
+        id: 3,
+        service_includes: "Applying for the necessary import/export licenses or permits"
+    },
+    {
+        id: 4,
+        service_includes: "Complying with all necessary filing requirements for paying duties and taxes"
+    },
+    {
+        id: 5,
+        service_includes: "Simplifying the process of obtaining clearance for shipments."
+    },
+    {
+        id: 6,
+        service_includes: "Reducing the expenses of establishing legal entities in countries for clients."
+    },
+    {
+        id: 7,
+        service_includes: "Minimizing their exposure to corporate taxes."
+    },
+]
+
+const IorEorService = () => {
+    return (
+        <div className='container mx-auto'>
+            <div className='px-5 md:px-24 my-5 md:my-10'>
+                <div>
+                    <div className='mb-5'>
+                        <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>IOR/EOR Solutions</h2>
+                    </div>
+
+                    <div className='mb-5 md:mb-10 text-sm text-justify'>
+                        <p className='mb-3'>The Importer of Record (IoR) & Exporter of Record (EoR) services has been established to meet the needs & overcome the challenges of international traders by providing a unique source for trading support with its powerhouse of experiences and expertise to fulfil all their Import and Export requirements.</p>
+                        <p className='mb-3'>At CDZ, we know the necessity of smooth export & import process for client which enables their business to maintain the flow of the supply chain. Our logistics & regulatory expert team can review your supply chain to help enhance customs clearance activities, identify potential risk areas, optimize internal controls and procedures to maximize internal compliance in the most efficient manner.</p>
+                        <p className=''>This allows companies to easily expand into new markets without the burden and exposures of establishing new legal entities in each country.</p>
+                    </div>
+                </div>
+                <div>
+                    <div className='mb-5'>
+                        <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>Role of an Importer of Record</h2>
+                    </div>
+
+                    <div className='mb-5 md:mb-10 text-sm text-justify'>
+                        <p className='mb-3'>As IOR, CDZ plays an important role in controlling the import of banned substances and materials as well as in the payment of the correct customs duties - following the right tariff, and other fees to the government. As a result, IOR is accountable for importing and paying all related duties and fees on behalf of their clients.</p>
+
+                        <p className=''>An IOR obtains the necessary documentation from the exporter to import and clear the goods in the destination country.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div className='grid md:grid-cols-5 text-white'>
+                <div className='relative col-start-3 bg-black col-span-3 py-7 pl-5 md:pl-20'>
+                    <div className='absolute -left-[350px] hidden md:block'>
+                        <img className='w-[400px]' src={IORObjective} alt="" />
+                    </div>
+                    <h2 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h2>
+                    <hr className='w-[50%] border mt-1 mb-5 border-[#DA2128]' />
+                    <p className='mb-5 md:w-3/4'>CDZ Global Logistics Ltd. assists companies that do not have a corporate presence in Bangladesh, via the use of CDZ entity.</p>
+                    <div>
+                        {
+                            objectives?.map((service, index) => <ServiceInfo key={index} service={service} marginClass="mb-2">
+                            </ServiceInfo>)
+                        }
+                    </div>
+                    <button className="mt-7 bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group">Get Started</button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default IorEorService;

@@ -3,14 +3,10 @@ import { useLoaderData } from 'react-router-dom';
 import productivity from '../../../assets/images/services/productivity.png'
 import ServiceInfo from '../ServiceInfo/ServiceInfo';
 
-const ServiceDetails = () => {
-    const data = useLoaderData()
-    const service = data?.servicetitle
-    const { image, main_title, short_description, hover_description } = service
-    const services = service?.parent_servicemodel;
-    console.log(service.image)
-    console.log(services)
-
+const ServiceDetails = ({services}) => {
+    const { main_title, short_description, hover_description } = services
+    const serviceInfo = services?.parent_servicemodel;
+   
     return (
         <div className='px-5 md:px-24 my-5 md:my-10 container mx-auto'>
             {/* service title  */}
@@ -32,7 +28,7 @@ const ServiceDetails = () => {
                         <h2 className='text-lg font-semibold mb-2 md:mb-5'>Service Includes</h2>
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                             {
-                                services?.map((service, index) => <ServiceInfo key={index} service={service}>
+                                serviceInfo?.map((info, index) => <ServiceInfo key={index} info={info}>
                                 </ServiceInfo>)
                             }
                         </div>
