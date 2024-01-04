@@ -16,9 +16,10 @@ return new class extends Migration
         Schema::create('chattogram_offices', function (Blueprint $table) {
             $table->id();
             $table->string('location');
-            $table->string('phone');
-            $table->string('movile_one');
-            $table->string('movile_two');
+            $table->string('phone')->nullable();
+            $table->string('phone_two')->nullable();
+            $table->string('movile_one')->nullable();;
+            $table->string('movile_two')->nullable();
             $table->string('email');
             $table->string('pageTitle')->nullable();
             $table->string('metaDescription')->nullable();

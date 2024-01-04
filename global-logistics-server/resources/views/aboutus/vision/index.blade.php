@@ -51,16 +51,7 @@
                                             <textarea class="form-control" name="short_des" cols="30" rows="4" placeholder="Our Mission is to provide..." required></textarea>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label class="form-label">Information One<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_one" class="form-control" placeholder="Provide international standard services" required>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="form-label">Information Two<span class="text-danger">*</span></label>
-                                            <input type="text" name="info_two" class="form-control" placeholder="Provide international standard services" required>
-                                        </div>
-                                    </div>
+                                 
                                     <div class="row">
                                         <div class="col-md-12">
                                             <label class="form-label">Image <span class="text-danger">*</span></label>
@@ -88,8 +79,7 @@
                             <th>SL</th>
                             <th>Title</th>
                             <th>Short Description</th>
-                            <th>Information one</th>
-                            <th>Information Two</th>
+                
                             <th>Image</th>
                             <th>Action</th>
                         </tr>
@@ -100,8 +90,7 @@
                             <td>{{ $key + 1 }}</td>
                             <td>{{ $data->title }}</td>
                             <td>{{ $data->short_des }}</td>
-                            <td>{{ $data->info_one }}</td>
-                            <td>{{ $data->info_two }}</td>
+                  
                             <td>
                                 <img src="{{ asset('storage/images/aboutus/vision/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
                             </td>

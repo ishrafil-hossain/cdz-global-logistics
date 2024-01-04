@@ -32,8 +32,7 @@ class AboutUsController extends Controller
 
             'title' => 'required',
             'short_des' => 'required',
-            'info_one' => 'required',
-            'info_two' => 'required',
+           
             'image' => 'required',
 
         ]);
@@ -50,8 +49,7 @@ class AboutUsController extends Controller
 
             'title' => $request->title,
             'short_des' => $request->short_des,
-            'info_one' => $request->info_one,
-            'info_two' => $request->info_two,
+          
             'image' => $fileNameimage,
 
         ]);
@@ -73,8 +71,7 @@ class AboutUsController extends Controller
         $updateData = [
             'title' => $request->title,
             'short_des' => $request->short_des,
-            'info_one' => $request->info_one,
-            'info_two' => $request->info_two,
+          
 
         ];
 
@@ -116,8 +113,7 @@ class AboutUsController extends Controller
 
             'title' => 'required',
             'short_des' => 'required',
-            'info_one' => 'required',
-            'info_two' => 'required',
+
             'image' => 'required',
 
 
@@ -135,8 +131,7 @@ class AboutUsController extends Controller
 
             'title' => $request->title,
             'short_des' => $request->short_des,
-            'info_one' => $request->info_one,
-            'info_two' => $request->info_two,
+
             'image' => $fileNameimage,
 
 
@@ -158,8 +153,6 @@ class AboutUsController extends Controller
         $updateData = [
             'title' => $request->title,
             'short_des' => $request->short_des,
-            'info_one' => $request->info_one,
-            'info_two' => $request->info_two,
 
         ];
 
@@ -201,8 +194,6 @@ class AboutUsController extends Controller
 
             'title' => 'required',
             'short_des' => 'required',
-            'info_one' => 'required',
-            'info_two' => 'required',
             'image' => 'required',
 
         ]);
@@ -218,8 +209,7 @@ class AboutUsController extends Controller
 
             'title' => $request->title,
             'short_des' => $request->short_des,
-            'info_one' => $request->info_one,
-            'info_two' => $request->info_two,
+          
             'image' => $fileNameimage,
 
 
@@ -241,8 +231,7 @@ class AboutUsController extends Controller
         $updateData = [
             'title' => $request->title,
             'short_des' => $request->short_des,
-            'info_one' => $request->info_one,
-            'info_two' => $request->info_two,
+          
 
         ];
 

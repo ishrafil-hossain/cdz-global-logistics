@@ -17,8 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('short_des');
-            $table->string('info_one');
-            $table->string('info_two');
+
             $table->string('image');
             $table->timestamps();
         });

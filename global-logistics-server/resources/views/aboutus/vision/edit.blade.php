@@ -60,19 +60,7 @@
 
                         </div>
                     </div>
-                    <div class="row">
-
-                        <div class="col-6">
-                            <label class="form-label">Information One<span class="text-danger">*</span></label>
-                            <input type="text" name="info_one" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditVisionValues->info_one }}">
-
-                        </div>
-
-                        <div class="col-6">
-                            <label class="form-label">Information Two<span class="text-danger">*</span></label>
-                            <input type="text" name="info_two" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditVisionValues->info_two }}">
-                        </div>
-                    </div>
+               
                     <div class="row">
 
                         <div class="col-12">

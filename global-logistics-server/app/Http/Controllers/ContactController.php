@@ -144,8 +144,9 @@ class ContactController extends Controller
 
             'location' => 'required',
             'phone' => 'required',
+            'phone_two' => 'nullable',
             'movile_one' => 'required',
-            'movile_two' => 'required',
+            'movile_two' => 'nullable',
             'email' => 'required',
 
         ]);
@@ -155,6 +156,7 @@ class ContactController extends Controller
 
             'location' => $request->location,
             'phone' => $request->phone,
+            'phone_two' => $request->phone_two,
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
@@ -184,6 +186,7 @@ class ContactController extends Controller
         $updateData = [
             'location' => $request->location,
             'phone' => $request->phone,
+            'phone_two' => $request->phone_two,
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
@@ -223,9 +226,10 @@ class ContactController extends Controller
         $request->validate([
 
             'location' => 'required',
-            'phone' => 'required',
-            'movile_one' => 'required',
-            'movile_two' => 'required',
+            'phone' => 'nullable',
+            'phone_two' => 'nullable',
+            'movile_one' => 'nullable',
+            'movile_two' => 'nullable',
             'email' => 'required',
 
         ]);
@@ -233,11 +237,14 @@ class ContactController extends Controller
 
         ChattogramOffice::create([
 
+        
             'location' => $request->location,
             'phone' => $request->phone,
+            'phone_two' => $request->phone_two,
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
+
 
             //for seo
             'pageTitle' => $request->pageTitle,
@@ -261,11 +268,14 @@ class ContactController extends Controller
         $ChattogramOfficeUpdate = ChattogramOffice::find($request->chattogram_update_id);
 
         $updateData = [
+           
             'location' => $request->location,
             'phone' => $request->phone,
+            'phone_two' => $request->phone_two,
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
+
 
             //for seo
             'pageTitle' => $request->pageTitle,

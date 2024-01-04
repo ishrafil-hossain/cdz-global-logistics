@@ -55,12 +55,23 @@
                                 <div class="border p-3 rounded">
                                     <div class="row">
                                         <div class="col-md-6">
+                                            <label class="form-label">Email Address<span class="text-danger">*</span></label>
+                                            <input type="email" name="email" class="form-control" placeholder="info@cdzlogistic.com" required>
+                                        </div>
+                                        <div class="col-md-6">
                                             <label class="form-label">Office Address<span class="text-danger">*</span></label>
                                             <textarea class="form-control" name="location" cols="30" rows="4" placeholder="Office Location" required></textarea>
                                         </div>
+                                    </div>
+                                    <div class="row">
+                                       
                                         <div class="col-md-6">
-                                            <label class="form-label">Telephone Number<span class="text-danger">*</span></label>
+                                            <label class="form-label">Telephone Number 1<span class="text-danger">*</span></label>
                                             <input type="text" name="phone" class="form-control" placeholder="+880-2-981100" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Telephone Number 2</label>
+                                            <input type="text" name="phone_two" class="form-control" placeholder="+880-2-981100">
                                         </div>
                                     </div>
                                     <div class="row">
@@ -69,16 +80,11 @@
                                             <input type="text" name="movile_one" class="form-control" placeholder="+880 1987654344" required>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="form-label">Mobile 2<span class="text-danger">*</span></label>
-                                            <input type="text" name="movile_two" class="form-control" placeholder="+880 124574877" required>
+                                            <label class="form-label">Mobile 2</label>
+                                            <input type="text" name="movile_two" class="form-control" placeholder="+880 124574877">
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label class="form-label">Email Address<span class="text-danger">*</span></label>
-                                            <input type="email" name="email" class="form-control" placeholder="info@cdzlogistic.com" required>
-                                        </div>
-                                    </div>
+                                  
                                     <br>
                                     <h6 style="text-decoration: underline;">Seo Tag</h6>
                                     <div class="row">
@@ -121,7 +127,8 @@
                         <tr class="text-capitalize">
                             <th>SL</th>
                             <th>Office Location</th>
-                            <th>Telephone Number</th>
+                            <th>Telephone One</th>
+                            <th>Telephone Two</th>
                             <th>Mobile One</th>
                             <th>Mobile Two</th>
                             <th>Email</th>
@@ -137,6 +144,7 @@
                                 <td>{{ $key + 1 }}</td>
                                 <td>{{ $data->location }}</td>
                                 <td>{{ $data->phone }}</td>
+                                <td>{{ $data->phone_two }}</td>
                                 <td>{{ $data->movile_one }}</td>
                                 <td>{{ $data->movile_two }}</td>
                                 <td>{{ $data->email }}</td>

@@ -32,15 +32,29 @@
                 </div>
 
                 <div class="border p-3 rounded">
+
                     <div class="row">
-                        <div class="col-6">
+
+                        <div class="col-md-6">
                             <label class="form-label">Office Address<span class="text-danger">*</span></label>
-                            <textarea class="form-control" name="location" cols="30" rows="4" placeholder="Office Location" required>{{ $EditCorporateOfficeValues->location }}</textarea>
+                            <textarea class="form-control" name="location" cols="30" rows="4" placeholder="Office Location" required> {{ $EditCorporateOfficeValues->location }}</textarea>
                         </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address<span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control" placeholder="info@cdzlogistic.com" required value="{{ $EditCorporateOfficeValues->email }}">
+                        </div>
+                        
+                    </div>
+                    <div class="row">
+                       
 
                         <div class="col-6">
                             <label class="form-label">Telephone Number<span class="text-danger">*</span></label>
                             <input type="text" name="phone" class="form-control" placeholder="+880-2-981100" value="{{ $EditCorporateOfficeValues->phone }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Telephone Number 2</label>
+                            <input type="text" name="phone_two" class="form-control" placeholder="+880-2-981100" value="{{ $EditCorporateOfficeValues->phone_two }}">
                         </div>
                     </div>
 
@@ -51,17 +65,12 @@
                         </div>
 
                         <div class="col-6">
-                            <label class="form-label">Mobile 2<span class="text-danger">*</span></label>
-                            <input type="text" name="movile_two" class="form-control" placeholder="+880 124574877" value="{{ $EditCorporateOfficeValues->movile_two }}" required>
+                            <label class="form-label">Mobile 2</label>
+                            <input type="text" name="movile_two" class="form-control" placeholder="+880 124574877" value="{{ $EditCorporateOfficeValues->movile_two }}">
                         </div>
                     </div>
 
-                    <div class="row">
-                        <div class="col-6">
-                            <label class="form-label">Email Address<span class="text-danger">*</span></label>
-                            <input type="email" name="email" class="form-control" placeholder="info@cdzlogistic.com" value="{{ $EditCorporateOfficeValues->email }}" required>
-                        </div>
-                    </div>
+                 
 
                     <br>
                     <h6 style="text-decoration: underline;">Seo Tag</h6>
