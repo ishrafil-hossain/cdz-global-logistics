@@ -1,6 +1,6 @@
 
 const CommonBanner = ({ name, path }) => {
-    const { title, sub_title, banner } = name;
+    const { title, sub_title, banner } = name ? name : '';
 
     return (
         <div className='bg-no-repeat bg-cover' style={{ backgroundImage: `url(http://127.0.0.1:8000/storage/images/${path}/${banner})` }}>

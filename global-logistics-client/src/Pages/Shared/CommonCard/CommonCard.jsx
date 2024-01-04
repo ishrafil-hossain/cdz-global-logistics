@@ -2,7 +2,7 @@ import React from 'react';
 import { BsCheck } from "react-icons/bs";
 
 const CommonCard = ({ value , reverse, path}) => {
-    const { title, short_des, info_one, info_two, image } = value
+    const { title, short_des, info_one, info_two, image } = value ? value : ''
     
     return (
         <div className="px-5 md:px-20 my-10 md:my-20 container mx-auto">

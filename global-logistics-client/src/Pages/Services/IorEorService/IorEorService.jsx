@@ -72,7 +72,7 @@ const IorEorService = () => {
                     <p className='mb-5 md:w-3/4'>CDZ Global Logistics Ltd. assists companies that do not have a corporate presence in Bangladesh, via the use of CDZ entity.</p>
                     <div>
                         {
-                            objectives?.map((service, index) => <ServiceInfo key={index} service={service} marginClass="mb-2">
+                            objectives?.map((service, index) => <ServiceInfo key={index} info={service} marginClass="mb-2">
                             </ServiceInfo>)
                         }
                     </div>
