@@ -1,22 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import bgMsg from '../../../assets/images/about-us/bg-msg.png'
 import quote from '../../../assets/images/about-us/quote.png'
+import axios from 'axios';
 
 const AuthorityMessage = () => {
     const [chairman, setChairman] = useState({});
     const [director, setDirector] = useState({});
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/chairmanMessage')
-            .then(res => res.json())
-            .then(data => setChairman(data?.ChairmanData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/chairmanMessage');
+                setChairman(response.data?.ChairmanData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/authorityMessage')
-            .then(res => res.json())
-            .then(data => setDirector(data?.AuthorityData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/authorityMessage');
+                setDirector(response.data?.AuthorityData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     return (
         <div className='relative mt-5 md:mt-20'>

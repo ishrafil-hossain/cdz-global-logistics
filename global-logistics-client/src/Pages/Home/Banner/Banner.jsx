@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 import CommonButton from "../../Shared/CommonButton/CommonButton";
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -12,14 +13,21 @@ import 'swiper/css/autoplay';
 // import required modules
 import { Navigation, Pagination, Mousewheel, Keyboard, Autoplay } from 'swiper/modules';
 
+
 const Banner = () => {
     const [banner, setBanner] = useState([]);
+    
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/home')
-            .then(res => res.json())
-            .then(data => setBanner(data?.allData))
-    }, [])
-    // console.log(banner,'from banner')
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/home');
+                setBanner(response.data?.allData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     return (
         <div className='container mx-auto'>

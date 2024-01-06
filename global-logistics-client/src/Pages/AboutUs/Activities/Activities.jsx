@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { BsCheck } from "react-icons/bs";
 
@@ -36,11 +37,18 @@ const activities = [
 
 const Activities = () => {
     const [activities, setActivities] = useState({})
+   
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/companyActivities')
-            .then(res => res.json())
-            .then(data => setActivities(data.ActivitieslData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/companyActivities');
+                setActivities(response.data?.ActivitieslData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     // console.log(activities)
 

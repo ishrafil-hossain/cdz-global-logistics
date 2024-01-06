@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import CountUp from 'react-countup';
 import bgMsg from '../../../assets/images/about-us/bg-msg.png'
 import { IoIosPersonAdd } from "react-icons/io";
