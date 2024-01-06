@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import OurService from "../OurService/OurService";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
+import { RotatingLines } from 'react-loader-spinner'
 
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -11,10 +12,37 @@ import 'swiper/css/navigation';
 
 
 const OurServices = () => {
-    const { search, services } = useContext(ServiceContext)
+    const { search, services, loading } = useContext(ServiceContext)
+    const [slidesPerView, setSlidesPerView] = useState(3);
+    const [spaceBetween, setSpaceBetween] = useState(100);
     const scrollToTop = () => {
         window.scrollTo(0, 0)
     }
+
+    const handleResize = () => {
+        // Adjust slidesPerView based on window width
+        if (window.innerWidth <= 600) {
+            setSlidesPerView(1);
+            setSpaceBetween(30)
+        }
+        else if (window.innerWidth <= 1024) {
+            setSlidesPerView(2);
+            setSpaceBetween(50)
+          }
+        else {
+            setSlidesPerView(3);
+            setSpaceBetween(100)
+        }
+      };
+    
+      // Add event listener for window resize
+      useEffect(() => {
+        window.addEventListener('resize', handleResize);
+        handleResize(); // Call the function once to set initial value
+        return () => {
+          window.removeEventListener('resize', handleResize);
+        };
+      }, []);
 
     return (
         <div className="mb-5 md:px-20 pt-10 md:pt-20 container mx-auto">
@@ -24,12 +52,27 @@ const OurServices = () => {
                 </div>
                 <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">Complete Cargo & Logistics Solutions Services</h1>
                 <Link to="/request-quote" onClick={scrollToTop}>Are you grab the services? <span className="text-lg text-red-500 font-bold">Get Quote</span></Link>
+                {
+                    loading && <div className="flex justify-center mt-2 md:mt-10">
+                        <RotatingLines
+                            visible={true}
+                            height="96"
+                            width="96"
+                            color="#FF0000"
+                            strokeWidth="5"
+                            animationDuration="0.75"
+                            ariaLabel="rotating-lines-loading"
+                            wrapperStyle={{}}
+                            wrapperClass=""
+                        />
+                    </div>
+                }
 
             </div>
 
             <Swiper
-                slidesPerView={3}
-                spaceBetween={100}
+                slidesPerView={slidesPerView}
+                spaceBetween={spaceBetween}
                 autoplay={{
                     delay: 1000,
                     disableOnInteraction: false,

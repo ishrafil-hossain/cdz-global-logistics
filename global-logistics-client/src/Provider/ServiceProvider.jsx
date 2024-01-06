@@ -15,6 +15,7 @@ const ServiceProvider = ({ children }) => {
     const [corporateOffice, SetCorporateOffice] = useState({})
     const [chattagramOffice, SetChattagramOffice] = useState({})
     const [statistic, setStatistic] = useState({})
+    const [loading, setLoading] = useState(true)
 
    
     // Load services data 
@@ -23,6 +24,7 @@ const ServiceProvider = ({ children }) => {
             try {
                 const response = await axios.get('http://127.0.0.1:8000/api/service');
                 setServices(response.data?.service);
+                setLoading(false)
             } catch (error) {
                 console.error('Error fetching data:', error.message);
             }
@@ -176,7 +178,9 @@ const ServiceProvider = ({ children }) => {
         contact,
         corporateOffice,
         chattagramOffice,
-        statistic
+        statistic,
+        loading,
+
     }
 
     return (

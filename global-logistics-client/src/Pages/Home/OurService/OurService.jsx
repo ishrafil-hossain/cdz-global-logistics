@@ -8,7 +8,7 @@ const OurService = (props) => {
     }
 
     return (
-        <div>
+        <div className='mx-4 md:mx-0'>
             <div style={{ backgroundImage: `url(http://127.0.0.1:8000/storage/images/service_image/${image})` }} className=" bg-no-repeat rounded-2xl bg-cover">
                 <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[335px] px-5 rounded-2xl relative group">
 

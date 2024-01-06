@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
@@ -14,24 +14,41 @@ import photo6 from '../../../assets/images/cdz-photo-gallery/photo-6.jpg'
 import photo7 from '../../../assets/images/cdz-photo-gallery/photo-7.jpg'
 
 const CompanyPhoto = () => {
+    const [slidesPerView, setSlidesPerView] = useState(3);
+    
+    const handleResize = () => {
+        // Adjust slidesPerView based on window width
+        if (window.innerWidth <= 600) {
+            setSlidesPerView(1);
+        }
+        else if (window.innerWidth <= 1024) {
+            setSlidesPerView(2);
+          }
+        else {
+            setSlidesPerView(3);
+        }
+      };
+    
+      // Add event listener for window resize
+      useEffect(() => {
+        window.addEventListener('resize', handleResize);
+        handleResize(); // Call the function once to set initial value
+        return () => {
+          window.removeEventListener('resize', handleResize);
+        };
+      }, []);
     return (
-        <div className='mx-20 photo-gallery'>
+        <div className='px-5 md:px-20 photo-gallery container mx-auto'>
             <Swiper
-                slidesPerView={3}
+                slidesPerView={slidesPerView}
                 spaceBetween={10}
                 autoplay={{
                     delay: 1500,
                     disableOnInteraction: false,
-                }}
+                }} 
                 loop={true}
                 modules={[Autoplay]}>
-                {/* {
-                    slides.map((slide) => (
-                        <SwiperSlide key={slide.name} className=''>
-                            <img src={slide.img} alt="" />
-                        </SwiperSlide>
-                    ))
-                } */}
+                
                 <SwiperSlide  className='w-[361px] h-[240px]'>
                     <img src={photo1} alt="" />
                 </SwiperSlide>
