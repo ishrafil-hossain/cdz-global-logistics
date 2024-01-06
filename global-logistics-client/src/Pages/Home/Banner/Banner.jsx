@@ -22,7 +22,7 @@ const Banner = () => {
     // console.log(banner,'from banner')
 
     return (
-        <div className=''>
+        <div className='container mx-auto'>
             <Swiper
                 loop={true}
                 cssMode={true}

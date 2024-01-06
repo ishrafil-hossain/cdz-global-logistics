@@ -38,7 +38,7 @@ const WorkFlow = () => {
                             <p className='text-sm mt-3'>Global Supplier</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
-                        <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded"></hr>
+                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded"></hr>
                     </div>
 
                     {/* 2. Destination Port */}
@@ -50,7 +50,7 @@ const WorkFlow = () => {
                             <p className='text-sm mt-3 ml-7'>Destination Port</p>
                             <img className='mt-3 absolute -right-12 hidden lg:block' src={arrow} alt="" />
                         </div>
-                        <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
                     {/* 3. Custom Clearance */}
@@ -62,7 +62,7 @@ const WorkFlow = () => {
                             <p className='text-sm mt-3 ml-7'>Custom Clearance</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
-                        <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
                     {/* 4. CDZ Warehouse */}
@@ -74,7 +74,7 @@ const WorkFlow = () => {
                             <p className='text-sm mt-3 ml-7'>CDZ Warehouse</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
-                        <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
                     {/* 5. Customer Door */}
@@ -84,7 +84,7 @@ const WorkFlow = () => {
                         <div>
                             <p className='text-sm mt-3 text-center'>Customer Door</p>
                         </div>
-                        <hr class="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
+                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
 
                     </div>
                 </div>

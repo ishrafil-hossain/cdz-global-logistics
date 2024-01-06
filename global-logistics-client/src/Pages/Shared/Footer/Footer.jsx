@@ -9,7 +9,7 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Footer = () => {
     const { corporateOffice, chattagramOffice } = useContext(ServiceContext)
-    console.log(chattagramOffice)
+    
     const scrollToTop = () => {
         window.scrollTo(0, 0)
     }

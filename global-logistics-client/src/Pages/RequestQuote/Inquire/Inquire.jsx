@@ -49,26 +49,26 @@ const Inquire = ({ quote }) => {
                 {/* Inquire Form Section */}
                 <div className='col-span-2'>
                     <form onSubmit={handleSubmit}>
-                        <div class="grid md:grid-cols-2 gap-x-10 md:gap-y-5">
+                        <div className="grid md:grid-cols-2 gap-x-10 md:gap-y-5">
                             {/* Name  */}
-                            <div class=" border-gray-500 py-2">
-                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
+                            <div className=" border-gray-500 py-2">
+                                <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
                                     Name
                                 </label>
                                 <input
-                                    class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2" type="text"
+                                    className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2" type="text"
                                     placeholder="Enter your name"
                                     name='name'
                                     aria-label="name" required />
                             </div>
 
                             {/* E-mail  */}
-                            <div class=" border-gray-500 py-2">
-                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
+                            <div className=" border-gray-500 py-2">
+                                <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
                                     E-mail
                                 </label>
                                 <input
-                                    class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2"
+                                    className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2"
                                     type="email"
                                     placeholder="Enter your email"
                                     name='email'
@@ -76,12 +76,12 @@ const Inquire = ({ quote }) => {
                             </div>
 
                             {/* Phone  */}
-                            <div class=" border-gray-500 py-2">
-                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
+                            <div className=" border-gray-500 py-2">
+                                <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
                                     Phone
                                 </label>
                                 <input
-                                    class="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2 leading-tight"
+                                    className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2 leading-tight"
                                     type="number"
                                     placeholder="Enter your Phone"
                                     name='phone'
@@ -89,13 +89,13 @@ const Inquire = ({ quote }) => {
                             </div>
 
                             {/* Service Type  */}
-                            <div class="border-gray-500 py-2">
-                                <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="grid-name">
+                            <div className="border-gray-500 py-2">
+                                <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
                                     Service Type
                                 </label>
-                                <div class="relative">
+                                <div className="relative">
                                     <select
-                                        class="block appearance-none bg-transparent border border-black w-full text-gray-700 p-2 pr-8 rounded"
+                                        className="block appearance-none bg-transparent border border-black w-full text-gray-700 p-2 pr-8 rounded"
                                         name='dropdown'
                                         id="grid-state"
                                         required>
@@ -106,8 +106,8 @@ const Inquire = ({ quote }) => {
                                         <option>ROAD FREIGHT</option>
                                         <option>CUSTOMS BROKARAGE</option>
                                     </select>
-                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
-                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
+                                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
                                     </div>
                                 </div>
                             </div>
@@ -115,7 +115,7 @@ const Inquire = ({ quote }) => {
 
                         {/* File Upload Field  */}
                         <div className='py-2'>
-                            <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Upload Document</label>
+                            <label className=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2">Upload Document</label>
                             <input
                                 type="file"
                                 className=" w-full border border-black "
@@ -126,7 +126,7 @@ const Inquire = ({ quote }) => {
 
                         {/* Message (Text area)  */}
                         <div>
-                            <label class=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2" for="grid-name">Message</label>
+                            <label className=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2">Message</label>
                             <textarea
                                 className='w-full p-2 mt-1 bg-transparent border border-black' name="message"
                                 id=""

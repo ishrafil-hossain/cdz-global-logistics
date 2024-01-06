@@ -19,28 +19,28 @@ const Statistics = () => {
                             </div>
                             <p>Client Satisfaction</p>
 
-                            <h2 className='text-5xl mt-2'><CountUp duration={6} start={0} end={statistic?.client_satisfaction} enableScrollSpy={true}></CountUp>%</h2>
+                            <h2 className='text-5xl mt-2'><CountUp duration={6} start={0} end={statistic?.client_satisfaction ?? 0} enableScrollSpy={true}></CountUp>%</h2>
                         </div>
                         <div>
                             <div className='flex justify-center text-6xl'>
                                 <LuShip />
                             </div>
                             <p>Number of Shipment</p>
-                            <h2 className='text-5xl mt-2'><CountUp duration={6} start={0} end={statistic?.successful_shipment} enableScrollSpy={true}></CountUp>+</h2>
+                            <h2 className='text-5xl mt-2'><CountUp duration={6} start={0} end={statistic?.successful_shipment ?? 0} enableScrollSpy={true}></CountUp>+</h2>
                         </div>
                         <div>
                             <div className='flex justify-center text-6xl'>
                                 <IoIosPersonAdd />
                             </div>
                             <p>Total Provider</p>
-                            <h2 className='text-5xl mt-2'><CountUp duration={7} start={0} end={statistic?.total_provider} enableScrollSpy={true}></CountUp>+</h2>
+                            <h2 className='text-5xl mt-2'><CountUp duration={7} start={0} end={statistic?.total_provider ?? 0} enableScrollSpy={true}></CountUp>+</h2>
                         </div>
                         <div>
                             <div className='flex justify-center text-6xl'>
                                 <LuShip />
                             </div>
                             <p>Years of Experinece</p>
-                            <h2 className='text-5xl mt-2'><CountUp duration={10} start={0} end={statistic?.company_experience} enableScrollSpy={true}></CountUp>+</h2>
+                            <h2 className='text-5xl mt-2'><CountUp duration={10} start={0} end={statistic?.company_experience ?? 0} enableScrollSpy={true}></CountUp>+</h2>
                         </div>
                     </div>
                 </div>
