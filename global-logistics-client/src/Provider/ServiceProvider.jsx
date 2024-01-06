@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState } from 'react';
-// import { useParams } from 'react-router-dom';
+import axios from 'axios';
 
 export const ServiceContext = createContext(null)
 const ServiceProvider = ({ children }) => {
@@ -16,86 +16,150 @@ const ServiceProvider = ({ children }) => {
     const [chattagramOffice, SetChattagramOffice] = useState({})
     const [statistic, setStatistic] = useState({})
 
-    // const { title } = useParams();
-    // console.log(title)
-
+   
     // Load services data 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/service')
-            .then(res => res.json())
-            .then(data => setServices(data?.service))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/service');
+                setServices(response.data?.service);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
 
     // Load About Us Banner data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/aboutUsBanner')
-            .then(res => res.json())
-            .then(data => setAboutBanner(data?.aboutUsBannerlData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/aboutUsBanner');
+                setAboutBanner(response.data?.aboutUsBannerlData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
-    // Load About Us Mission data 
+    // Load About Us Mission data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/companyMission')
-            .then(res => res.json())
-            .then(data => setMission(data?.missionData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/companyMission');
+                setMission(response.data?.missionData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     //  Load About Us vision data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/companyVision')
-            .then(res => res.json())
-            .then(data => setVision(data?.visionData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/companyVision');
+                setVision(response.data?.visionData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     // Load About Us goal data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/companyGoal')
-            .then(res => res.json())
-            .then(data => setGoal(data?.goalData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/companyGoal');
+                setGoal(response.data?.goalData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     // Load Request Quote data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/requestquote')
-            .then(res => res.json())
-            .then(data => setQuote(data?.requestquoteData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/requestquote');
+                setQuote(response.data?.requestquoteData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
     
     // Load Resources data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/resource')
-            .then(res => res.json())
-            .then(data => setResources(data?.resourceData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/resource');
+                setResources(response.data?.resourceData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
     
     // Load Contact Banner data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/contactUsBanner')
-            .then(res => res.json())
-            .then(data => setContact(data?.bannerData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/contactUsBanner');
+                setContact(response.data?.bannerData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     // Load Footer Corporate Office data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/corporateAddress')
-            .then(res => res.json())
-            .then(data => SetCorporateOffice(data?.corporateOfficeData))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/corporateAddress');
+                SetCorporateOffice(response.data?.corporateOfficeData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
-    // Load Footer Chattagram Office data 
-    useEffect(()=>{
-        fetch('http://127.0.0.1:8000/api/chattogramAddress')
-        .then(res => res.json())
-        .then(data=> SetChattagramOffice(data?.chattagramData))
-    }, [])
+    // Load Footer Chattagram Office data
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/chattogramAddress');
+                SetChattagramOffice(response.data?.chattagramData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
 
     // Load Statistic data
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/CompanyStatistics')
-            .then(res => res.json())
-        .then(data=> setStatistic(data?.allStatistics))
-    }, [])
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/CompanyStatistics');
+                setStatistic(response.data?.allStatistics);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
     
 
 
