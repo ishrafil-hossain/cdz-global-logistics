@@ -1,13 +1,14 @@
 import React, { useContext } from 'react';
 import CountUp from 'react-countup';
 import bgMsg from '../../../assets/images/about-us/bg-msg.png'
-import { IoIosPersonAdd } from "react-icons/io";
-import { LuShip } from "react-icons/lu";
+import { IoIosPersonAdd, IoIosCube } from "react-icons/io";
+import { HiMiniSquare3Stack3D } from "react-icons/hi2";
+import { BsFillCalendarFill } from 'react-icons/bs';
 import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Statistics = () => {
     const { statistic } = useContext(ServiceContext)
-    
+
     return (
         <div className='' style={{ backgroundImage: `url(${bgMsg})` }}>
             <div className='bg-[#DA2128D9]/80 text-white'>
@@ -18,29 +19,55 @@ const Statistics = () => {
                                 <IoIosPersonAdd />
                             </div>
                             <p>Client Satisfaction</p>
-
-                            <h2 className='text-5xl mt-2'><CountUp duration={6} start={0} end={statistic?.client_satisfaction ?? 0} enableScrollSpy={true}></CountUp>%</h2>
+                            <h2 className='text-5xl mt-2'>
+                                <CountUp
+                                    duration={6}
+                                    start={0}
+                                    end={statistic?.client_satisfaction ?? 99}
+                                    enableScrollSpy={true}
+                                    scrollSpyOnce={true}>
+                                </CountUp>%
+                            </h2>
                         </div>
                         <div>
                             <div className='flex justify-center text-6xl'>
-                                <LuShip />
+                                <IoIosCube />
                             </div>
                             <p>Number of Shipment</p>
-                            <h2 className='text-5xl mt-2'><CountUp duration={6} start={0} end={statistic?.successful_shipment ?? 0} enableScrollSpy={true}></CountUp>+</h2>
+                            <h2 className='text-5xl mt-2'>
+                                <CountUp
+                                    duration={6}
+                                    start={0}
+                                    end={statistic?.successful_shipment ?? 100}
+                                    enableScrollSpy={true}
+                                    scrollSpyOnce={true}>
+                                </CountUp>+</h2>
                         </div>
                         <div>
-                            <div className='flex justify-center text-6xl'>
-                                <IoIosPersonAdd />
+                            <div className='flex justify-center text-6xl text-white'>
+                                <HiMiniSquare3Stack3D />
                             </div>
                             <p>Total Provider</p>
-                            <h2 className='text-5xl mt-2'><CountUp duration={7} start={0} end={statistic?.total_provider ?? 0} enableScrollSpy={true}></CountUp>+</h2>
+                            <h2 className='text-5xl mt-2'>
+                                <CountUp
+                                    duration={7}
+                                    start={0}
+                                    end={statistic?.total_provider ?? 50} enableScrollSpy={true}
+                                    scrollSpyOnce={true}>
+                                </CountUp>+</h2>
                         </div>
                         <div>
                             <div className='flex justify-center text-6xl'>
-                                <LuShip />
+                                <BsFillCalendarFill />
                             </div>
                             <p>Years of Experinece</p>
-                            <h2 className='text-5xl mt-2'><CountUp duration={10} start={0} end={statistic?.company_experience ?? 0} enableScrollSpy={true}></CountUp>+</h2>
+                            <h2 className='text-5xl mt-2'>
+                                <CountUp
+                                    duration={10}
+                                    start={0}
+                                    end={statistic?.company_experience ?? 13} enableScrollSpy={true}
+                                    scrollSpyOnce={true}>
+                                </CountUp>+</h2>
                         </div>
                     </div>
                 </div>
