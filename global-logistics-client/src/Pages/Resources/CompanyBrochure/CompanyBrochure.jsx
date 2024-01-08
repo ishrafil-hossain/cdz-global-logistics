@@ -11,7 +11,7 @@ const CompanyBrochure = () => {
             <hr className='border border-black mb-5' />
             <p className='text-base text-justify'>{resources?.company_brochure_description}</p>
 
-            <Link to={`http://127.0.0.1:8000/storage/pdf/brochurepdf/${resources?.company_brochure_pdf}`} without rel='noreferrer' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_brochure_title} PDF</Link>
+            <Link to={`http://127.0.0.1:8000/storage/pdf/brochurepdf/${resources?.company_brochure_pdf}`} rel='noreferrer noopener' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_brochure_title} PDF</Link>
         </div>
     );
 };
