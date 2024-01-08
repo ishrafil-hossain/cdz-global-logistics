@@ -82,7 +82,7 @@ const Navbar = () => {
             </div>
 
             <div className='ml-20 md:ml-0 hidden md:inline'>
-                <Link to='/request-quote' className="flex items-center">
+                <Link to="/request-quote" className="flex items-center">
                     <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm md:text-base px-2 md:px-6 py-2 transition ease-in-out hover:scale-105 hover:bg-white hover:border-2 border-[#D80032] duration-300">GET A QUOTE</button>
                 </Link>
             </div>

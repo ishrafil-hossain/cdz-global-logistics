@@ -8,7 +8,8 @@ import { useContext } from "react";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Footer = () => {
-    const { corporateOffice, chattagramOffice } = useContext(ServiceContext)
+    const { corporateOffice, chattagramOffice, contact } = useContext(ServiceContext)
+    const { facebook, linkedin, whatsapp_number, whatsapp_message } = contact ? contact : ''
     
     const scrollToTop = () => {
         window.scrollTo(0, 0)
@@ -26,20 +27,20 @@ const Footer = () => {
                     <h2 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h2>
                     <p className="mt-3">Ensure Consistece, Compliance Trade Activities.</p>
                     <div className="flex items-center mt-5 md:mt-10">
-                        <CommonButton name={'Get Quote'}></CommonButton>
+                        <CommonButton name={'Get Quote'} path="/request-quote"></CommonButton>
                     </div>
 
                     {/* social contact section  */}
                     <div className="flex text-3xl mt-4 md:mt-10">
-                        <Link to='https://www.facebook.com/cdzglobalbd'>
+                        <Link to={facebook}>
                             <FaSquareFacebook className="mr-5" />
                         </Link>
-                        <Link to="https://www.linkedin.com/company/cdz-globalbd/">
+                        <Link to={linkedin}>
                             <FaLinkedin className="mr-5" />
                         </Link>
                         <ReactWhatsapp
-                            number='+880 1828632233'
-                            message='Hello Dear Logistics group, I wanna talk to you'>
+                            number={whatsapp_number? whatsapp_number : ''}
+                            message={whatsapp_message? whatsapp_message :''}>
                             <FaSquareWhatsapp />
                         </ReactWhatsapp>
                     </div>

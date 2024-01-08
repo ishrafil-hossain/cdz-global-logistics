@@ -5,7 +5,8 @@ import ReactWhatsapp from 'react-whatsapp';
 import { ServiceContext } from '../../../Provider/ServiceProvider'
 
 const TopHeader = () => {
-    const { setSearch } = useContext(ServiceContext);
+    const { setSearch, contact } = useContext(ServiceContext);
+    const { facebook, linkedin, whatsapp_number, whatsapp_message } = contact ? contact : ''
 
     const handleSearch = (e) => {
         if (e.key === 'Enter') {
@@ -20,15 +21,15 @@ const TopHeader = () => {
         <div className='bg-[#DA2128]'>
             <div className='bg-[#DA2128] flex justify-between px-2 md:pl-28 lg:pl-48 lg:pr-20 container mx-auto'>
                 <div className="py-2 flex items-center md:text-xl">
-                    <Link to='https://www.facebook.com/cdzglobalbd'>
+                    <Link to={facebook}>
                         <FaFacebookF className='mr-2 md:mr-10 text-white' />
                     </Link>
-                    <Link to="https://www.linkedin.com/company/cdz-globalbd/">
+                    <Link to={linkedin}>
                         <FaLinkedinIn className='mr-2 md:mr-10 text-white' />
                     </Link>
                     <ReactWhatsapp
-                        number='+880 1828632233'
-                        message='Hello Dear Logistics group, I wanna talk to you'>
+                        number={whatsapp_number? whatsapp_number : ''}
+                        message={whatsapp_message? whatsapp_message :''}>
                         <FaWhatsapp color="white" />
                     </ReactWhatsapp>
 

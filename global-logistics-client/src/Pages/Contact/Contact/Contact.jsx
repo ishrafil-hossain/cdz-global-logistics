@@ -5,7 +5,7 @@ import { useContext } from "react";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Contact = () => {
-    const { contact} = useContext(ServiceContext)
+    const { contact } = useContext(ServiceContext)
     
     return (
         <div>

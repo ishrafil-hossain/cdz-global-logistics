@@ -1,6 +1,7 @@
 import React from 'react';
 import ServiceInfo from '../ServiceInfo/ServiceInfo';
 import IORObjective from '../../../assets/images/ior-objective-photo.png'
+import { Link } from 'react-router-dom';
 
 const objectives = [
     {
@@ -34,6 +35,10 @@ const objectives = [
 ]
 
 const IorEorService = () => {
+    const scrollToTop = () => {
+        window.scrollTo(0, 0)
+    }
+
     return (
         <div className='container mx-auto'>
             <div className='px-5 md:px-24 my-5 md:my-10'>
@@ -76,7 +81,9 @@ const IorEorService = () => {
                             </ServiceInfo>)
                         }
                     </div>
-                    <button className="mt-7 bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group">Get Started</button>
+                    <Link to="/request-quote" onClick={scrollToTop}>
+                        <button className="mt-7 bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group">Get Started</button>
+                    </Link>
                 </div>
             </div>
         </div>

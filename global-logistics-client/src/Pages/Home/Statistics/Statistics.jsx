@@ -23,7 +23,7 @@ const Statistics = () => {
                                 <CountUp
                                     duration={6}
                                     start={0}
-                                    end={statistic?.client_satisfaction ?? 99}
+                                    end={statistic?.client_satisfaction}
                                     enableScrollSpy={true}
                                     scrollSpyOnce={true}>
                                 </CountUp>%
@@ -38,7 +38,7 @@ const Statistics = () => {
                                 <CountUp
                                     duration={6}
                                     start={0}
-                                    end={statistic?.successful_shipment ?? 100}
+                                    end={statistic?.successful_shipment}
                                     enableScrollSpy={true}
                                     scrollSpyOnce={true}>
                                 </CountUp>+</h2>
@@ -52,7 +52,7 @@ const Statistics = () => {
                                 <CountUp
                                     duration={7}
                                     start={0}
-                                    end={statistic?.total_provider ?? 50} enableScrollSpy={true}
+                                    end={statistic?.total_provider} enableScrollSpy={true}
                                     scrollSpyOnce={true}>
                                 </CountUp>+</h2>
                         </div>
@@ -65,7 +65,7 @@ const Statistics = () => {
                                 <CountUp
                                     duration={10}
                                     start={0}
-                                    end={statistic?.company_experience ?? 13} enableScrollSpy={true}
+                                    end={statistic?.company_experience} enableScrollSpy={true}
                                     scrollSpyOnce={true}>
                                 </CountUp>+</h2>
                         </div>
