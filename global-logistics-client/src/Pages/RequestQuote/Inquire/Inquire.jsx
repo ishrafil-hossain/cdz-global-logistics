@@ -1,12 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { ThreeDots } from 'react-loader-spinner'
 
 const Inquire = ({ quote }) => {
-    const handleSubmit = async (event) => {
-        event.preventDefault();
+    const [loader, setLoader] = useState(false)
 
+    const handleSubmit = async (event) => {
+        setLoader(true)
+        event.preventDefault();
+       
         const formData = new FormData(event.target);
         try {
             const response = await fetch('http://127.0.0.1:8000/api/mail', {
@@ -16,6 +20,8 @@ const Inquire = ({ quote }) => {
             if (response.ok) {
                 // Handle success
                 toast.success('Mail sent successfully'); // Show toast
+                setLoader(false)
+                event.target.reset();
             } else {
                 // Handle error
                 console.error('Error sending mail');
@@ -23,7 +29,7 @@ const Inquire = ({ quote }) => {
             }
         } catch (error) {
             console.error('Error:', error);
-            toast.error('Error: ' + error.message); 
+            toast.error('Error: ' + error.message);
         }
     };
 
@@ -142,7 +148,16 @@ const Inquire = ({ quote }) => {
 
                         {/* button  */}
                         <div className="flex items-center mt-5">
-                            <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm md:text-base px-2 md:px-6 py-2 transition ease-in-out hover:bg-white border border-[#D80032] duration-300">GET A QUOTE</button>
+                            <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm md:text-base px-2 md:px-6 py-2 mr-3 transition ease-in-out hover:bg-white border border-[#D80032] duration-300">GET A QUOTE </button>
+                            {loader && <ThreeDots
+                                visible={true}
+                                height="40"
+                                width="40"
+                                color="#FF0000"
+                                radius="9"
+                                ariaLabel="three-dots-loading"
+                                wrapperStyle={{}}
+                                wrapperClass="" />}
                         </div>
                     </form>
                 </div>

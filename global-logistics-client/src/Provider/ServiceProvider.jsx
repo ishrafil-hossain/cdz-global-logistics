@@ -179,6 +179,7 @@ const ServiceProvider = ({ children }) => {
         corporateOffice,
         chattagramOffice,
         statistic,
+        setLoading,
         loading,
 
     }
