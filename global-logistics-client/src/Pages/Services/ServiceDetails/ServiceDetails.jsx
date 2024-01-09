@@ -21,7 +21,7 @@ const ServiceDetails = ({ services }) => {
             {/* service body  */}
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-10'>
                 {/* service info section  */}
-                <div className='px-5 md:px-20 2xl:px-0'>
+                <div className='px-5 md:px-20'>
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
                         <p className='mb-3'>{short_description}</p>
                         <p className=''>{hover_description}</p>
