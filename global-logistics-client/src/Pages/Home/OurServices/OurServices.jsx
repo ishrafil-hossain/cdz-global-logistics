@@ -56,8 +56,8 @@ const OurServices = () => {
                     loading && <div className="flex justify-center mt-2 md:mt-10">
                         <RotatingLines
                             visible={true}
-                            height="96"
-                            width="96"
+                            height="80"
+                            width="80"
                             color="#FF0000"
                             strokeWidth="5"
                             animationDuration="0.75"

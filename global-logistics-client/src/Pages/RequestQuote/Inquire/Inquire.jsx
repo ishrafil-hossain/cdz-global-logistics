@@ -28,10 +28,12 @@ const Inquire = ({ quote }) => {
                 // Handle error
                 console.error('Error sending mail');
                 toast.error('Error sending mail'); // Show error toast
+                setLoader(false)
             }
         } catch (error) {
             console.error('Error:', error);
             toast.error('Error: ' + error.message);
+            setLoader(false)
         }
     };
 

@@ -27,6 +27,7 @@ const ServiceProvider = ({ children }) => {
                 setLoading(false)
             } catch (error) {
                 console.error('Error fetching data:', error.message);
+                setLoading(false)
             }
         };
         fetchData();
