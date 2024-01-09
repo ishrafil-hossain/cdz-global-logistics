@@ -112,7 +112,7 @@
                         </div>
                         <div class="col-6">
                             <label class="form-label">Whatsapp Message</label>
-                            <input type="number" name="whatsapp_message" class="form-control"value="{{ $EditBannerValues->whatsapp_message }}" >
+                            <input type="text" name="whatsapp_message" class="form-control"value="{{ $EditBannerValues->whatsapp_message }}" >
 
                         </div>
 

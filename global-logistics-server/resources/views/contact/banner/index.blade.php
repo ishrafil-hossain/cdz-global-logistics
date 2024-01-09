@@ -107,7 +107,7 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label">Whatsapp Message</label>
-                                                <input type="number" name="whatsapp_message" class="form-control">
+                                                <input type="text" name="whatsapp_message" class="form-control">
                                             </div>
                                         </div>
                                         <br>
