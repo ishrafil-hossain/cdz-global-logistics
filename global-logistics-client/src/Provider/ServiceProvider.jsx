@@ -3,6 +3,7 @@ import axios from 'axios';
 
 export const ServiceContext = createContext(null)
 const ServiceProvider = ({ children }) => {
+    const [homeBanner, setHomeBanner] = useState([]);
     const [services, setServices] = useState([]);
     const [search, setSearch] = useState('');
     const [aboutBanner, setAboutBanner] = useState({})
@@ -17,6 +18,19 @@ const ServiceProvider = ({ children }) => {
     const [statistic, setStatistic] = useState({})
     const [loading, setLoading] = useState(true)
 
+
+    // Load Home Banner data 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/home');
+                setHomeBanner(response.data?.allData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
    
     // Load services data 
     useEffect(() => {
@@ -27,7 +41,7 @@ const ServiceProvider = ({ children }) => {
                 setLoading(false)
             } catch (error) {
                 console.error('Error fetching data:', error.message);
-                setLoading(false)
+                // setLoading(false)
             }
         };
         fetchData();
@@ -167,6 +181,7 @@ const ServiceProvider = ({ children }) => {
 
 
     const Info = {
+        homeBanner,
         services,
         search,
         setSearch,
