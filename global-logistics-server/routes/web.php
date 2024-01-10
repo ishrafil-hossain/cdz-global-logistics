@@ -19,9 +19,7 @@ use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+
 Route::get('/', [AdminController::class, 'Dashboardindex']);
 Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 

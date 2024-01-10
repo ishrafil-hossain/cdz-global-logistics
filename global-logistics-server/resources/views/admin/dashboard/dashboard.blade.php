@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="col-xl-3 col-md-6">
-                <div class="card bg-warning text-white mb-4">
+                <div class="card bg-warning text-white mb-4" style="background-color: #006AC7 !important;">
                     <div class="card-body">Successful Shipment</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
                         <p class="small text-white"><b>{{ $allStatisticsData->successful_shipment ?? '0' }}+</b></p>
@@ -27,7 +27,7 @@
                 </div>
             </div>
             <div class="col-xl-3 col-md-6">
-                <div class="card bg-success text-white mb-4">
+                <div class="card bg-danger text-white mb-4">
                     <div class="card-body">Total Provider</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
                         <p class="small text-white"><b>{{ $allStatisticsData->total_provider ?? '0'}}+</b></p>
@@ -35,7 +35,7 @@
                 </div>
             </div>
             <div class="col-xl-3 col-md-6">
-                <div class="card bg-danger text-white mb-4">
+                <div class="card bg-danger text-white mb-4" style="background-color: #006AC7 !important;">
                     <div class="card-body">Company Experience</div>
                     <div class="card-footer d-flex align-items-center justify-content-between">
                         <p class="small text-white"><b>{{ $allStatisticsData->company_experience ?? '0'}}+</b></p>
