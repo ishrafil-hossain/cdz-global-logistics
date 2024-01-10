@@ -24,7 +24,6 @@ const GetTouch = ({ contactInfo }) => {
                 <div className="ml-7 ">
                     <p className="text-base md:text-lg font-semibold">Office Address</p>
                     <p className="text-xs md:text-base">{office_address}</p>
-                    {/* <p className="text-xs md:text-base">Dhaka- 1208, Bangladesh</p> */}
                 </div>
             </div>
 
@@ -33,8 +32,8 @@ const GetTouch = ({ contactInfo }) => {
                 <TbPhoneCall className="text-[#DA2128] mt-2 text-2xl md:text-4xl" />
                 <div className="ml-7">
                     <p className="text-base md:text-lg font-semibold">Office Phone Number</p>
-                    <p className="text-xs md:text-base">{office_phone_one}</p>
-                    <p className="text-xs md:text-base">{office_phone_two}</p>
+                    <a href={`tell:${office_phone_one}`} className="text-xs md:text-base"> {office_phone_one}</a> <br />
+                    <a href={`tell:${office_phone_two}`} className="text-xs md:text-base"> {office_phone_two}</a>
                 </div>
             </div>
 
@@ -43,7 +42,7 @@ const GetTouch = ({ contactInfo }) => {
                 <MdOutlineAttachEmail className="text-[#DA2128] mt-2 text-2xl md:text-4xl" />
                 <div className="ml-7 ">
                     <p className="text-base md:text-lg font-semibold">Email Address</p>
-                    <p className="text-xs md:text-base">{office_mail}</p>
+                    <a className="text-xs md:text-base" href={`mailto:${office_mail}`}>Email: {office_mail}</a>
                 </div>
             </div>
 
