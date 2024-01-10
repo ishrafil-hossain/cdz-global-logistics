@@ -7,7 +7,7 @@ import { BsFillCalendarFill } from 'react-icons/bs';
 import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Statistics = () => {
-    const { statistic } = useContext(ServiceContext)
+    const { statistic, loading } = useContext(ServiceContext)
 
     return (
         <div className='' style={{ backgroundImage: `url(${bgMsg})` }}>

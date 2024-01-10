@@ -171,6 +171,7 @@ const ServiceProvider = ({ children }) => {
             try {
                 const response = await axios.get('http://127.0.0.1:8000/api/CompanyStatistics');
                 setStatistic(response.data?.allStatistics);
+                setLoading(false)
             } catch (error) {
                 console.error('Error fetching data:', error.message);
             }
