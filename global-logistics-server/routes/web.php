@@ -93,6 +93,7 @@ Route::middleware([
     Route::get('vision/edit/{id}', [AboutUsController::class, 'visionedit'])->name('vision.edit');
     Route::post('vision/update', [AboutUsController::class, 'visionupdate'])->name('vision.update');
     Route::delete('vision/delete', [AboutUsController::class, 'visiondestroy'])->name('vision.delete');
+
     //Goal
     Route::get('goal/index', [AboutUsController::class, 'goalIndex'])->name('goal.index');
     Route::post('goal/store', [AboutUsController::class, 'goalStore'])->name('goal.store');
@@ -100,21 +101,21 @@ Route::middleware([
     Route::post('goal/update', [AboutUsController::class, 'goalupdate'])->name('goal.update');
     Route::delete('goal/delete', [AboutUsController::class, 'goaldestroy'])->name('goal.delete');
 
-    //    Request a Quote
+    //Request a Quote
     Route::get('requestquote/index', [AboutUsController::class, 'requestquoteIndex'])->name('requestquote.index');
     Route::post('requestquote/store', [AboutUsController::class, 'requestquoteStore'])->name('requestquote.store');
     Route::get('requestquote/edit/{id}', [AboutUsController::class, 'requestquoteedit'])->name('requestquote.edit');
     Route::post('requestquote/update', [AboutUsController::class, 'requestquoteupdate'])->name('requestquote.update');
     Route::delete('requestquote/delete', [AboutUsController::class, 'requestquotedestroy'])->name('requestquote.delete');
 
-    //    Faqs
+    //Faqs
     Route::get('faqs/index', [AboutUsController::class, 'faqsIndex'])->name('faqs.index');
     Route::post('faqs/store', [AboutUsController::class, 'faqsStore'])->name('faqs.store');
     Route::get('faqs/edit/{id}', [AboutUsController::class, 'faqsEdit'])->name('faqs.edit');
     Route::post('faqs/update', [AboutUsController::class, 'faqsUpdate'])->name('faqs.update');
     Route::delete('faqs/delete', [AboutUsController::class, 'faqsDestroy'])->name('faqs.delete');
 
-    // resources and sharing
+    //resources and sharing
     Route::get('resource/index', [AboutUsController::class, 'resourceIndex'])->name('resource.index');
     Route::post('resource/store', [AboutUsController::class, 'resourceStore'])->name('resource.store');
     Route::get('resource/edit/{id}', [AboutUsController::class, 'resourceedit'])->name('resource.edit');
@@ -169,8 +170,6 @@ Route::middleware([
     Route::middleware(['auth'])->group(function () {
         Route::put('/user/update', [UserProfileController::class, 'update'])->name('user.update');
     });
-    
+
     Route::get('service/{service_name}', [AdminController::class, 'serviceByName'])->name('service.idby');
-
-
 });

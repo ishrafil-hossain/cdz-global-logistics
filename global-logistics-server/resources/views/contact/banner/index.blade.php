@@ -77,13 +77,13 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label">Office Phone One<span class="text-danger">*</span></label>
-                                                <input type="number" name="office_phone_one" class="form-control" required>
+                                                <input type="text" name="office_phone_one" class="form-control" required>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <label class="form-label">Office Phone Two<span class="text-danger">*</span></label>
-                                                <input type="number" name="office_phone_two" class="form-control" required>
+                                                <input type="text" name="office_phone_two" class="form-control" required>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label">Office Mail<span class="text-danger">*</span></label>
