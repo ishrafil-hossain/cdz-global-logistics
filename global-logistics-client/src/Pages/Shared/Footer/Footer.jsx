@@ -10,7 +10,7 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 const Footer = () => {
     const { corporateOffice, chattagramOffice, contact } = useContext(ServiceContext)
     const { facebook, linkedin, whatsapp_number, whatsapp_message } = contact ? contact : ''
-    
+
     const scrollToTop = () => {
         window.scrollTo(0, 0)
     }
@@ -39,23 +39,27 @@ const Footer = () => {
                             <FaLinkedin className="mr-5" />
                         </Link>
                         <ReactWhatsapp
-                            number={whatsapp_number? whatsapp_number : ''}
-                            message={whatsapp_message? whatsapp_message :''}>
+                            number={whatsapp_number ? whatsapp_number : ''}
+                            message={whatsapp_message ? whatsapp_message : ''}>
                             <FaSquareWhatsapp />
                         </ReactWhatsapp>
                     </div>
                 </div>
 
                 {/* corporate office section  */}
-                <div className="md:mt-[104px] mb-7 md:mb-0 flex flex-col">
+                <div className="md:mt-[104px] mb-7 md:mb-0 ">
                     <h4 className="text-xl font-semibold mb-1">Corporate Office</h4>
                     <hr className="w-[35%] mb-2 md:mb-4" />
-                    <p>{corporateOffice?.location}</p>
-                    <a href={`tell:${corporateOffice?.phone}`} className="my-1"> {corporateOffice?.phone}</a>
-                    <a href={`tell:${corporateOffice?.phone_two}`} className="my-1">{corporateOffice?.phone_two}</a>
-                    <a href={`tell:${corporateOffice?.movile_one}`}>{corporateOffice?.movile_one}</a>
-                    <a href={`tell:${corporateOffice?.movile_two}`} className="my-1"> {corporateOffice?.movile_two}</a>
-                    <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
+                    {corporateOffice &&
+                        <div className="text-sm">
+                            <p>{corporateOffice?.location}</p>
+                            <a href={`tell:${corporateOffice?.phone}`} className="my-1"> {corporateOffice?.phone}</a> <br />
+                            <a href={`tell:${corporateOffice?.phone_two}`} className="my-1">{corporateOffice?.phone_two}</a> <br />
+                            <a href={`tell:${corporateOffice?.movile_one}`}>{corporateOffice?.movile_one}</a> <br />
+                            <a href={`tell:${corporateOffice?.movile_two}`} className="my-1"> {corporateOffice?.movile_two}</a> <br />
+                            <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
+                        </div>
+                    }
                 </div>
 
                 {/* Chattagram office section  */}
@@ -63,20 +67,25 @@ const Footer = () => {
                     <div className="text-white mb-5 md:mb-14">
                         <p className="text-xs">Do you want to connect with us? Please mail</p>
                         <hr className="w-[50%] mt-1" />
-                        <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
-                        
+                        {corporateOffice &&
+                            <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
+                        }
                     </div>
                     <h4 className="text-xl font-semibold mb-1">Chattagram Office</h4>
                     <hr className="w-[35%] mb-2 md:mb-4" />
-                    <p>{chattagramOffice?.location}</p>
-                    <a href={`tell:${chattagramOffice?.phone}`} className="my-1"> {chattagramOffice?.phone}</a>
-                    <a href={`tell:${chattagramOffice?.phone_two}`} className="my-1">{chattagramOffice?.phone_two}</a>
-                    <a href={`tell:${chattagramOffice?.movile_one}`}>{chattagramOffice?.movile_one}</a>
-                    <a href={`tell:${chattagramOffice?.movile_two}`} className="my-1"> {chattagramOffice?.movile_two}</a>
-                    <a href={`mailto:${chattagramOffice?.email}`}>Email: {chattagramOffice?.email}</a>
-                    <div className="mt-3 md:mt-10">
-                        <img src={PartnersLogo} alt="" />
-                    </div>
+                    {chattagramOffice &&
+                        <div className="text-sm">
+                            <p>{chattagramOffice?.location}</p>
+                            <a href={`tell:${chattagramOffice?.phone}`} className="my-2"> {chattagramOffice?.phone}</a>
+                            <a href={`tell:${chattagramOffice?.phone_two}`} className="my-2">{chattagramOffice?.phone_two}</a>
+                            <a href={`tell:${chattagramOffice?.movile_one}`}>{chattagramOffice?.movile_one}</a>
+                            <a href={`tell:${chattagramOffice?.movile_two}`} className="my-2"> {chattagramOffice?.movile_two}</a>
+                            <a href={`mailto:${chattagramOffice?.email}`}>Email: {chattagramOffice?.email}</a>
+                            <div className="mt-3 md:mt-10">
+                                <img src={PartnersLogo} alt="" />
+                            </div>
+                        </div>
+                    }
                 </div>
             </div>
 
