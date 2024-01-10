@@ -35,10 +35,10 @@ const WorkFlow = () => {
                         <div className='loader absolute top-20 md:left-36 lg:-right-20 hidden md:block'></div>
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>1</span>
                         <div className='flex justify-between items-center relative'>
-                            <p className='text-sm mt-3'>Global Supplier</p>
+                            <p className='text-sm mt-3 ml-4 md:ml-0'>Global Supplier</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
-                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded"></hr>
+                        <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded ml-7 md:ml-2"></hr>
                     </div>
 
                     {/* 2. Destination Port */}
