@@ -96,7 +96,7 @@
                                                 <input type="text" name="facebook" class="form-control">
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label">Linkedin Link</label>
+                                                <label class="form-label">LinkedIn Link</label>
                                                 <input type="text" name="linkedin" class="form-control">
                                             </div>
                                         </div>
