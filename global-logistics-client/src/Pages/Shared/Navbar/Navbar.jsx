@@ -37,15 +37,15 @@ const Navbar = () => {
 
                         <Link
                             to="/"
-                            className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14"
+                            className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 hover:border-b-2 border-[#DA2128D9]"
                             onClick={() => setOpen(false)}>
                             HOME
                         </Link>
 
                         {/* about us with dropdown  */}
                         <span className='group'>
-                            <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 text-start">ABOUT US
-                                <div className="absolute -ml-32 md:-ml-6 p-5 w-44 rounded-lg shadow-lg text-white hidden group-hover:block" onClick={() => setOpen(false)}>
+                            <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 text-start hover:border-b-2 border-[#DA2128D9]">ABOUT US
+                                <div className="absolute -ml-32 md:-ml-6 p-5 w-44 rounded-lg text-white hidden group-hover:block" onClick={() => setOpen(false)}>
                                     <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/about-us" >About Us</Link>
 
                                     <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/request-quote" >Request Quote</Link>
@@ -57,8 +57,8 @@ const Navbar = () => {
 
                         {/* services with dropdown  */}
                         <span className='group'>
-                            <button className='block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14'>SERVICES
-                                <div className="absolute -ml-48 md:-ml-6 p-5 w-60 rounded-lg shadow-lg text-white text-md text-start hidden group-hover:block">
+                            <button className='block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 hover:border-b-2 border-[#DA2128D9]'>SERVICES
+                                <div className="absolute -ml-48 md:-ml-6 p-5 w-60 rounded-lg text-white text-md text-start hidden group-hover:block">
                                     {
                                         services?.map((service, index) => <Link key={index}
                                             className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]'
@@ -73,7 +73,7 @@ const Navbar = () => {
 
                         <Link
                             to="/contact"
-                            className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5"
+                            className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 hover:border-b-2 border-[#DA2128D9]"
                             onClick={() => setOpen(false)}>
                             CONTACT
                         </Link>
