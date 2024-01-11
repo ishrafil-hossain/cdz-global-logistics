@@ -236,7 +236,6 @@ const ServiceProvider = ({ children }) => {
     }, []);
 
 
-
     const Info = {
         homeBanner,
         services,

@@ -8,6 +8,7 @@ import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Statistics = () => {
     const { statistic, loading } = useContext(ServiceContext)
+    
 
     return (
         <div className='' style={{ backgroundImage: `url(${bgMsg})` }}>
@@ -21,9 +22,9 @@ const Statistics = () => {
                             <p>Client Satisfaction</p>
                             <h2 className='text-5xl mt-2'>
                                 <CountUp
-                                    duration={6}
                                     start={0}
-                                    end={statistic?.client_satisfaction}
+                                    end={statistic?.client_satisfaction || 0}
+                                    duration={6}
                                     enableScrollSpy={true}
                                     scrollSpyOnce={true}>
                                 </CountUp>%
@@ -36,9 +37,9 @@ const Statistics = () => {
                             <p>Number of Shipment</p>
                             <h2 className='text-5xl mt-2'>
                                 <CountUp
-                                    duration={6}
                                     start={0}
-                                    end={statistic?.successful_shipment}
+                                    end={statistic?.successful_shipment || 0}
+                                    duration={6}
                                     enableScrollSpy={true}
                                     scrollSpyOnce={true}>
                                 </CountUp>+</h2>
@@ -50,9 +51,9 @@ const Statistics = () => {
                             <p>Total Provider</p>
                             <h2 className='text-5xl mt-2'>
                                 <CountUp
-                                    duration={7}
                                     start={0}
-                                    end={statistic?.total_provider} enableScrollSpy={true}
+                                    end={statistic?.total_provider || 0} enableScrollSpy={true}
+                                    duration={7}
                                     scrollSpyOnce={true}>
                                 </CountUp>+</h2>
                         </div>
@@ -63,9 +64,10 @@ const Statistics = () => {
                             <p>Years of Experinece</p>
                             <h2 className='text-5xl mt-2'>
                                 <CountUp
-                                    duration={10}
                                     start={0}
-                                    end={statistic?.company_experience} enableScrollSpy={true}
+                                    end={statistic?.company_experience || 0}
+                                    enableScrollSpy={true}
+                                    duration={10}
                                     scrollSpyOnce={true}>
                                 </CountUp>+</h2>
                         </div>
