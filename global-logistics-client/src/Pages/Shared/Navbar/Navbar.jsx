@@ -14,7 +14,7 @@ const Navbar = () => {
             <div className='flex items-center'>
                 <div className='flex'>
                     {/* logo  */}
-                    <div className="text-white ms-2 md:ms-0 w-20 h-8 md:w-36 md:h-16">
+                    <div className="text-white ms-2 md:ms-0 w-20 h-8 md:w-36 md:h-16 flex items-center">
                         <Link to="/">
                             <img src={logo} alt="cdd_global_logistics_logo" />
                         </Link>
