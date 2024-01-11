@@ -1,56 +1,9 @@
-import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import { BsCheck } from "react-icons/bs";
-
-const activities = [
-    {
-        id: 1,
-        icon: BsCheck,
-        desc: 'Licensed freight forwarder – air, ocean & road freight.'
-    },
-    {
-        id: 2,
-        icon: BsCheck,
-        desc: 'Licensed IOR/EOR service provider.'
-    },
-    {
-        id: 3,
-        icon: BsCheck,
-        desc: 'Licensed customs broker - in all major ports in Bangladesh.'
-    },
-    {
-        id: 4,
-        icon: BsCheck,
-        desc: 'Supply chain management, warehousing and distribution.'
-    },
-    {
-        id: 5,
-        icon: BsCheck,
-        desc: 'Licensed BTRC vendor - for handling radio, telecommunication and networking equipment.'
-    },
-    {
-        id: 6,
-        icon: BsCheck,
-        desc: 'Project logistics - planning, feasibility studies, route survey & tariff consultancy etc'
-    },
-]
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Activities = () => {
-    const [activities, setActivities] = useState({})
-   
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get('http://127.0.0.1:8000/api/companyActivities');
-                setActivities(response.data?.ActivitieslData);
-            } catch (error) {
-                console.error('Error fetching data:', error.message);
-            }
-        };
-        fetchData();
-    }, []);
-
-    // console.log(activities)
+    const { activities } = useContext(ServiceContext)
 
     return (
         <div className="px-5 md:px-20 my-5 md:my-12 container mx-auto">
@@ -72,18 +25,6 @@ const Activities = () => {
 
             {/* list of Activities  */}
             <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
-                {/* {
-                    activities.map((item, index) => <div key={index}>
-                        <div className='flex'>
-                            <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>
-                                <item.icon size={20}></item.icon>
-                            </div>
-                            <p className='text-sm font-bold'>{item.desc}</p>
-                        </div>
-                    </div>)
-                } */}
-
-
                 {/* info-1  */}
                 <div className='flex'>
                     <div className='bg-[#FF2929] rounded-full w-5 h-5 flex items-center justify-center text-white font-bold mr-2'>

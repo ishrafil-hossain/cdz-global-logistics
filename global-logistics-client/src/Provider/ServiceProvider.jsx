@@ -7,10 +7,14 @@ const ServiceProvider = ({ children }) => {
     const [services, setServices] = useState([]);
     const [search, setSearch] = useState('');
     const [aboutBanner, setAboutBanner] = useState({})
+    const [activities, setActivities] = useState({})
     const [mission, setMission] = useState({});
     const [vision, setVision] = useState({})
     const [goal, setGoal] = useState({})
+    const [chairman, setChairman] = useState({});
+    const [director, setDirector] = useState({});
     const [quote, setQuote] = useState({})
+    const [faq, setFaq] = useState({});
     const [resources, setResources] = useState({})
     const [contact, setContact] = useState({})
     const [corporateOffice, SetCorporateOffice] = useState({})
@@ -31,7 +35,7 @@ const ServiceProvider = ({ children }) => {
         };
         fetchData();
     }, []);
-   
+
     // Load services data 
     useEffect(() => {
         const fetchData = async () => {
@@ -54,6 +58,19 @@ const ServiceProvider = ({ children }) => {
             try {
                 const response = await axios.get('http://127.0.0.1:8000/api/aboutUsBanner');
                 setAboutBanner(response.data?.aboutUsBannerlData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
+
+    // Load About Us Activities Data 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/companyActivities');
+                setActivities(response.data?.ActivitieslData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
             }
@@ -100,6 +117,32 @@ const ServiceProvider = ({ children }) => {
         fetchData();
     }, []);
 
+    // Load Chairman Message data 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/chairmanMessage');
+                setChairman(response.data?.ChairmanData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
+
+    // Load Director Message data 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/authorityMessage');
+                setDirector(response.data?.AuthorityData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
+
     // Load Request Quote data
     useEffect(() => {
         const fetchData = async () => {
@@ -112,7 +155,20 @@ const ServiceProvider = ({ children }) => {
         };
         fetchData();
     }, []);
-    
+
+    // Load FAQ Data 
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get('http://127.0.0.1:8000/api/faqs');
+                setFaq(response.data?.faqsData);
+            } catch (error) {
+                console.error('Error fetching data:', error.message);
+            }
+        };
+        fetchData();
+    }, []);
+
     // Load Resources data
     useEffect(() => {
         const fetchData = async () => {
@@ -125,7 +181,7 @@ const ServiceProvider = ({ children }) => {
         };
         fetchData();
     }, []);
-    
+
     // Load Contact Banner data
     useEffect(() => {
         const fetchData = async () => {
@@ -178,7 +234,7 @@ const ServiceProvider = ({ children }) => {
         };
         fetchData();
     }, []);
-    
+
 
 
     const Info = {
@@ -187,10 +243,14 @@ const ServiceProvider = ({ children }) => {
         search,
         setSearch,
         aboutBanner,
+        activities,
         mission,
         vision,
         goal,
+        chairman,
+        director,
         quote,
+        faq,
         resources,
         contact,
         corporateOffice,

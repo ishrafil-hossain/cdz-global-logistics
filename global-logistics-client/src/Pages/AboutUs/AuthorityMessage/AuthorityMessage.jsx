@@ -1,35 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import bgMsg from '../../../assets/images/about-us/bg-msg.png'
 import quote from '../../../assets/images/about-us/quote.png'
-import axios from 'axios';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const AuthorityMessage = () => {
-    const [chairman, setChairman] = useState({});
-    const [director, setDirector] = useState({});
-
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get('http://127.0.0.1:8000/api/chairmanMessage');
-                setChairman(response.data?.ChairmanData);
-            } catch (error) {
-                console.error('Error fetching data:', error.message);
-            }
-        };
-        fetchData();
-    }, []);
-
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get('http://127.0.0.1:8000/api/authorityMessage');
-                setDirector(response.data?.AuthorityData);
-            } catch (error) {
-                console.error('Error fetching data:', error.message);
-            }
-        };
-        fetchData();
-    }, []);
+    const { director, chairman } = useContext(ServiceContext)
 
     return (
         <div className='relative mt-5 md:mt-20'>
