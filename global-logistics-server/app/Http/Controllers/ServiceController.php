@@ -124,7 +124,7 @@ class ServiceController extends Controller
         if ($request->hasFile('icon')) {
             $updateData['icon'] = time() . '.' . $request->icon->getClientOriginalExtension();
 
-            $request->icon->move(public_path('images/icom'), $updateData['icon']);
+            $request->icon->move(public_path('images/icon'), $updateData['icon']);
         }
     
         if ($request->hasFile('image')) {
