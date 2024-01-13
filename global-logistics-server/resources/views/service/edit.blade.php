@@ -71,7 +71,7 @@
                         <div class="col-6">
                             <label class="form-label">Image <span class="text-danger">*</span></label>
                             <input type="file" name="image" class="form-control" value="{{ $EditServiceValues->image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/service_image')}}/{{ $EditServiceValues->image }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('images/service_image')}}/{{ $EditServiceValues->image }}" alt="image">
 
                         </div>
                     </div>
@@ -81,14 +81,14 @@
                         <div class="col-6">
                             <label class="form-label">Icon <span class="text-danger">*</span></label>
                             <input type="file" name="icon" class="form-control" value="{{ $EditServiceValues->icon }}" value="{{ $EditServiceValues->icon }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/icon')}}/{{ $EditServiceValues->icon }}" alt="icon">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('images/icon')}}/{{ $EditServiceValues->icon }}" alt="icon">
 
                         </div>
 
                         <div class="col-6">
                             <label class="form-label">Banner <span class="text-danger">*</span></label>
                             <input type="file" name="banner" class="form-control" value="{{ $EditServiceValues->sub_title }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/service_banner')}}/{{ $EditServiceValues->banner }}" alt="banner">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('images/service_banner')}}/{{ $EditServiceValues->banner }}" alt="banner">
 
                         </div>
                     </div>

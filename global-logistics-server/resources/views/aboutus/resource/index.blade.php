@@ -124,15 +124,15 @@
                                 <td>{{ $resource->title }}</td>
                                 <td>{{ $resource->sub_title }}</td>
                                 <td>
-                                    <img src="{{ asset('storage/images/ResourceBanner/' . $resource->banner) }}" alt="Banner" style="width: 90px; height: 50px;">
+                                    <img src="{{ asset('images/ResourceBanner/' . $resource->banner) }}" alt="Banner" style="width: 90px; height: 50px;">
                                 </td>
                                 <td>{{ $resource->company_profile_title }}</td>
                                 <td>
-                                    <a href="{{ asset('storage/pdf/profilepdf/' . $resource->company_profile_pdf) }}" download class="btn btn-group btn-success"><i class="fa fa-download"></i></a>
+                                    <a href="{{ asset('pdf/profilepdf/' . $resource->company_profile_pdf) }}" download class="btn btn-group btn-success"><i class="fa fa-download"></i></a>
                                 </td>
                                 <td>{{ $resource->company_brochure_title }}</td>
                                 <td>
-                                    <a href="{{ asset('storage/pdf/brochurepdf/' . $resource->company_brochure_pdf) }}" download class="btn btn-group btn-success"><i class="fa fa-download"></i></a>
+                                    <a href="{{ asset('pdf/brochurepdf/' . $resource->company_brochure_pdf) }}" download class="btn btn-group btn-success"><i class="fa fa-download"></i></a>
                                 </td>
                                 <td class="d-flex">
                                     <a class="btn btn-primary me-1" href="{{ route('resource.edit', encrypt($resource->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">

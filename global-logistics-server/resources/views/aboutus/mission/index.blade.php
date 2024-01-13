@@ -92,7 +92,7 @@
                                 <td>{{ $data->short_des }}</td>
                                
                                 <td>
-                                    <img src="{{ asset('storage/images/aboutus/mission/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                    <img src="{{ asset('images/aboutus/mission/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
                                 </td>
                                 <td class="d-flex">
                                     <a class="btn btn-primary me-1" href="{{ route('mission.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">

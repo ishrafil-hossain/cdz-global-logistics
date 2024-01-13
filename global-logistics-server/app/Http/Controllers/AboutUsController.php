@@ -32,7 +32,7 @@ class AboutUsController extends Controller
 
             'title' => 'required',
             'short_des' => 'required',
-           
+
             'image' => 'required',
 
         ]);
@@ -40,7 +40,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/aboutus/mission', $fileNameimage);
+            $request->image->move(public_path('images/aboutus/mission'), $fileNameimage);
         } else {
             $fileNameimage = null;
         }
@@ -49,7 +49,7 @@ class AboutUsController extends Controller
 
             'title' => $request->title,
             'short_des' => $request->short_des,
-          
+
             'image' => $fileNameimage,
 
         ]);
@@ -71,16 +71,17 @@ class AboutUsController extends Controller
         $updateData = [
             'title' => $request->title,
             'short_des' => $request->short_des,
-          
+
 
         ];
 
         // Check if an image is provided for 'banner'
+
+
+
         if ($request->hasFile('image')) {
-            $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/aboutus/vision', $fileNameimage);
-        } else {
-            $fileNameimage = null;
+            $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->move(public_path('images/aboutus/mission'), $updateData['image']);
         }
 
         $missionpdate->update($updateData);
@@ -122,7 +123,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/aboutus/vision', $fileNameimage);
+            $request->image->move(public_path('images/aboutus/vision'), $fileNameimage);
         } else {
             $fileNameimage = null;
         }
@@ -158,12 +159,13 @@ class AboutUsController extends Controller
 
 
         // Check if an image is provided for 'banner'
+
+
         if ($request->hasFile('image')) {
-            $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/aboutus/vision', $fileNameimage);
-        } else {
-            $fileNameimage = null;
+            $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->move(public_path('images/aboutus/vision'), $updateData['image']);
         }
+
 
         $visionpdate->update($updateData);
 
@@ -200,7 +202,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/aboutus/goal', $fileNameimage);
+            $request->image->move(public_path('images/aboutus/goal'), $fileNameimage);
         } else {
             $fileNameimage = null;
         }
@@ -209,7 +211,7 @@ class AboutUsController extends Controller
 
             'title' => $request->title,
             'short_des' => $request->short_des,
-          
+
             'image' => $fileNameimage,
 
 
@@ -231,17 +233,16 @@ class AboutUsController extends Controller
         $updateData = [
             'title' => $request->title,
             'short_des' => $request->short_des,
-          
+
 
         ];
 
 
         // Check if an image is provided for 'banner'
+
         if ($request->hasFile('image')) {
-            $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/aboutus/goal', $fileNameimage);
-        } else {
-            $fileNameimage = null;
+            $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
+            $request->image->move(public_path('images/aboutus/goal'), $updateData['image']);
         }
 
         $goalUpdate->update($updateData);
@@ -282,7 +283,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/aboutusBanner', $fileNamebanner);
+            $request->banner->move(public_path('images/aboutusBanner'), $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -331,7 +332,7 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/aboutusBanner', $updateData['banner']);
+            $request->banner->move(public_path('images/aboutusBanner'), $updateData['banner']);
         }
 
         $aboutUSUpdate->update($updateData);
@@ -465,10 +466,11 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNamedirector_image = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/md', $fileNamedirector_image);
+            $request->image->move(public_path('images/md'), $fileNamedirector_image);
         } else {
             $fileNamedirector_image = null;
         }
+
 
 
 
@@ -509,7 +511,8 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/md', $updateData['image']);
+            $request->image->move(public_path('images/md'), $updateData['image']);
+
         }
 
         $AuthorityUpdate->update($updateData);
@@ -551,7 +554,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNamedirector_image = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/chair', $fileNamedirector_image);
+            $request->image->move(public_path('images/chair'), $fileNamedirector_image);
         } else {
             $fileNamedirector_image = null;
         }
@@ -591,7 +594,7 @@ class AboutUsController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/chair', $updateData['image']);
+            $request->image->move(public_path('images/chair'), $updateData['image']);
         }
 
         $chairmanUpdate->update($updateData);
@@ -634,20 +637,25 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/ResourceBanner', $fileNamebanner);
+   
+            $request->banner->move(public_path('images/ResourceBanner'), $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
 
         if ($request->hasFile('company_profile_pdf')) {
             $companyprofilepdf = time() . '.' . $request->company_profile_pdf->getClientOriginalExtension();
-            $request->company_profile_pdf->storeAs('public/pdf/profilepdf', $companyprofilepdf);
+        
+
+            $request->company_profile_pdf->move(public_path('pdf/profilepdf'), $companyprofilepdf);
+            
         } else {
             $companyprofilepdf = null;
         }
         if ($request->hasFile('company_brochure_pdf')) {
             $companybrochurepdf = time() . '.' . $request->company_brochure_pdf->getClientOriginalExtension();
-            $request->company_brochure_pdf->storeAs('public/pdf/brochurepdf', $companybrochurepdf);
+         
+            $request->company_brochure_pdf->move(public_path('pdf/brochurepdf'), $companybrochurepdf);
         } else {
             $companybrochurepdf = null;
         }
@@ -693,16 +701,19 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/ResourceBanner', $updateData['banner']);
+          
+            $request->banner->move(public_path('images/ResourceBanner'), $updateData['banner']);
         }
 
         if ($request->hasFile('company_profile_pdf')) {
             $updateData['company_profile_pdf'] = time() . '.' . $request->company_profile_pdf->getClientOriginalExtension();
-            $request->company_profile_pdf->storeAs('public/pdf/profilepdf', $updateData['company_profile_pdf']);
+           
+            $request->company_profile_pdf->move(public_path('pdf/profilepdf'), $updateData['company_profile_pdf']);
         }
         if ($request->hasFile('company_brochure_pdf')) {
             $updateData['company_brochure_pdf'] = time() . '.' . $request->company_brochure_pdf->getClientOriginalExtension();
-            $request->company_brochure_pdf->storeAs('public/pdf/brochurepdf', $updateData['company_brochure_pdf']);
+           
+            $request->company_brochure_pdf->move(public_path('pdf/brochurepdf'), $updateData['company_brochure_pdf']);
         }
 
 
@@ -743,7 +754,8 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $requestNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/RequestQuoteBanner', $requestNamebanner);
+
+            $request->banner->move(public_path('images/RequestQuoteBanner'), $requestNamebanner);
         } else {
             $requestNamebanner = null;
         }
@@ -784,7 +796,8 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/RequestQuoteBanner', $updateData['banner']);
+
+            $request->banner->move(public_path('images/RequestQuoteBanner'), $updateData['banner']);
         }
         $requestquoteUpdate->update($updateData);
 
@@ -822,7 +835,7 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/faqsBanner', $fileNamebanner);
+            $request->banner->move(public_path('images/faqsBanner'), $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -857,7 +870,8 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/faqsBanner', $updateData['banner']);
+
+            $request->banner->move(public_path('images/faqsBanner'), $updateData['banner']);
         }
         $faqsUpdate->update($updateData);
 

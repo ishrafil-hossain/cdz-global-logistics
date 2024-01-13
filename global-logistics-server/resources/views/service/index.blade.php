@@ -156,13 +156,13 @@
                                     <td>{{ $data->hover_description }}</td>
                                     <td>{{ $data->main_title }}</td>
                                     <td>
-                                        <img src="{{ asset('storage/images/icon/' . $data->icon) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                        <img src="{{ asset('images/icon/' . $data->icon) }}" alt="Icon" style="width: 90px; height: 50px;">
                                     </td>
                                     <td>
-                                        <img src="{{ asset('storage/images/service_image/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                        <img src="{{ asset('images/service_image/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
                                     </td>
                                     <td>
-                                        <img src="{{ asset('storage/images/service_banner/' . $data->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                        <img src="{{ asset('images/service_banner/' . $data->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
                                     </td>
                                     {{-- <td>{{ $data->metaKeywords }}</td> --}}
                                     <td class="d-flex">

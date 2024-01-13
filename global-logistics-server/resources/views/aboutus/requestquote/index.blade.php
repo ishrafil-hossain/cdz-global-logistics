@@ -105,7 +105,7 @@
                             <td>{{ $requestquote->title }}</td>
                             <td>{{ $requestquote->sub_title }}</td>
                             <td>
-                                <img src="{{ asset('storage/images/RequestQuoteBanner/' . $requestquote->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                <img src="{{ asset('images/RequestQuoteBanner/' . $requestquote->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
                             </td>
                             <td>{{ $requestquote->phone }}</td>
                             <td>{{ $requestquote->email }}</td>

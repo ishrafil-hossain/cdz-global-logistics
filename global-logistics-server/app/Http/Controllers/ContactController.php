@@ -43,7 +43,8 @@ class ContactController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/contactBanner', $fileNamebanner);
+     
+            $request->banner->move(public_path('images/contactBanner'), $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -109,7 +110,9 @@ class ContactController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/contactBanner', $updateData['banner']);
+      
+            $request->banner->move(public_path('images/contactBanner'), $updateData['banner']);
+
         }
 
         $bannerUpdate->update($updateData);

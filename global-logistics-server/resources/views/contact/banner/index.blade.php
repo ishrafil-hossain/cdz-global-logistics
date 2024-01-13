@@ -172,7 +172,7 @@
                                     <td>{{ $data->title }}</td>
                                     <td>{{ $data->sub_title }}</td>
                                     <td>
-                                        <img src="{{ asset('storage/images/contactBanner/' . $data->banner) }}" alt="Banner"
+                                        <img src="{{ asset('images/contactBanner/' . $data->banner) }}" alt="Banner"
                                             style="width: 90px; height: 50px;">
                                     </td>
                                     <td>{{ $data->office_address }}</td>

@@ -96,7 +96,8 @@
                                 <td>{{ $data->name }}</td>
                                 <td>{{ $data->designation }}</td>
                                 <td>
-                                    <img src="{{ asset('storage/images/chair/' . $data->image) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                <img src="{{ asset('images/chair/' . $data->image) }}" alt="Image" style="width: 90px; height: 50px;">
+
                                 </td>
                                 <td>{{ $data->message }}</td>
                                 <td class="d-flex">

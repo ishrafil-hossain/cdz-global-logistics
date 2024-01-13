@@ -45,7 +45,7 @@ class ServiceController extends Controller
             
             $fileNameicon = time() . '.' . $request->icon->getClientOriginalExtension();
            
-            $request->icon->storeAs('public/images/icon', $fileNameicon);
+            $request->icon->move(public_path('images/icon'), $fileNameicon);
         } else {
             // If no image is provided, set $fileNameicon to null
             $fileNameicon = null;
@@ -56,14 +56,16 @@ class ServiceController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('image')) {
             $fileNameimage = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/service_image', $fileNameimage);
+            $request->image->move(public_path('images/service_image'), $fileNameimage);
+
         } else {
             $fileNameimage = null;
         }
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/service_banner', $fileNamebanner);
+            $request->banner->move(public_path('images/service_banner'), $fileNamebanner);
+
         } else {
             $fileNamebanner = null;
         }
@@ -121,17 +123,21 @@ class ServiceController extends Controller
     
         if ($request->hasFile('icon')) {
             $updateData['icon'] = time() . '.' . $request->icon->getClientOriginalExtension();
-            $request->icon->storeAs('public/images/icon', $updateData['icon']);
+
+            $request->icon->move(public_path('images/icom'), $updateData['icon']);
         }
     
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
-            $request->image->storeAs('public/images/service_image', $updateData['image']);
+
+            $request->image->move(public_path('images/service_image'), $updateData['image']);
+
         }
     
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images/service_banner', $updateData['banner']);
+            $request->banner->move(public_path('images/service_banner'), $updateData['banner']);
+
         }
     
         $valueUpdate->update($updateData);

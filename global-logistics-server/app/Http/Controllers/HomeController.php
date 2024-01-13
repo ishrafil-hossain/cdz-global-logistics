@@ -29,7 +29,7 @@ class HomeController extends Controller
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $fileNamebanner);
+            $request->banner->move(public_path('images'), $fileNamebanner);
         } else {
             $fileNamebanner = null;
         }
@@ -81,7 +81,8 @@ class HomeController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-            $request->banner->storeAs('public/images', $updateData['banner']);
+
+            $request->banner->move(public_path('images'), $updateData['banner']);
         }
 
         $valueUpdate->update($updateData);

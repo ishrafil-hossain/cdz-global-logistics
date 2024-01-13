@@ -64,7 +64,7 @@
                     <div class="col-12">
                         <label class="form-label">RequestQuote Banner<span class="text-danger">*</span></label>
                         <input type="file" name="banner" class="form-control" value="{{ $EditRequestQuoteValues->banner }}">
-                        <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/RequestQuoteBanner')}}/{{ $EditRequestQuoteValues->banner }}" alt="image">
+                        <img width="105px" height="55px" id="showImage" src="{{asset('images/RequestQuoteBanner')}}/{{ $EditRequestQuoteValues->banner }}" alt="image">
 
                     </div>
 

@@ -68,7 +68,7 @@
                         <div class="col-12">
                             <label class="form-label">Image <span class="text-danger">*</span></label>
                             <input type="file" name="image" class="form-control" value="{{ $EditGoalValues->image }}">
-                            <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/aboutus/goal')}}/{{ $EditGoalValues->image }}" alt="image">
+                            <img width="105px" height="55px" id="showImage" src="{{asset('images/aboutus/goal')}}/{{ $EditGoalValues->image }}" alt="image">
 
                         </div>
 

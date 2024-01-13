@@ -64,7 +64,7 @@
                     <div class="col-12">
                         <label class="form-label">Resource Banner<span class="text-danger">*</span></label>
                         <input type="file" name="banner" class="form-control" value="{{ $EditResourceValues->banner }}">
-                        <img width="105px" height="55px" id="showImage" src="{{asset('storage/images/ResourceBanner')}}/{{ $EditResourceValues->banner }}" alt="image">
+                        <img width="105px" height="55px" id="showImage" src="{{asset('images/ResourceBanner')}}/{{ $EditResourceValues->banner }}" alt="image">
 
                     </div>
 

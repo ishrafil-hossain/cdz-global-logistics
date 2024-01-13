@@ -92,7 +92,7 @@
                             <td>{{ $data->title }}</td>
                             <td>{{ $data->sub_title }}</td>
                             <td>
-                                <img src="{{ asset('storage/images/faqsBanner/' . $data->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
+                                <img src="{{ asset('images/faqsBanner/' . $data->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
                             </td>
                             <td class="d-flex">
                                 <a class="btn btn-primary me-1" href="{{ route('faqs.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
