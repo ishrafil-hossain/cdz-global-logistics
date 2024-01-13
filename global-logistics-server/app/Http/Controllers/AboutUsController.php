@@ -512,7 +512,6 @@ class AboutUsController extends Controller
         if ($request->hasFile('image')) {
             $updateData['image'] = time() . '.' . $request->image->getClientOriginalExtension();
             $request->image->move(public_path('images/md'), $updateData['image']);
-
         }
 
         $AuthorityUpdate->update($updateData);
@@ -637,7 +636,7 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
-   
+
             $request->banner->move(public_path('images/ResourceBanner'), $fileNamebanner);
         } else {
             $fileNamebanner = null;
@@ -645,21 +644,19 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('company_profile_pdf')) {
             $companyprofilepdf = time() . '.' . $request->company_profile_pdf->getClientOriginalExtension();
-        
+
 
             $request->company_profile_pdf->move(public_path('pdf/profilepdf'), $companyprofilepdf);
-            
         } else {
             $companyprofilepdf = null;
         }
         if ($request->hasFile('company_brochure_pdf')) {
             $companybrochurepdf = time() . '.' . $request->company_brochure_pdf->getClientOriginalExtension();
-         
+
             $request->company_brochure_pdf->move(public_path('pdf/brochurepdf'), $companybrochurepdf);
         } else {
             $companybrochurepdf = null;
         }
-
 
         Resource::create([
 
@@ -672,7 +669,6 @@ class AboutUsController extends Controller
             'company_brochure_title'        => $request->company_brochure_title,
             'company_brochure_description'  => $request->company_brochure_description,
             'company_brochure_pdf'          => $companybrochurepdf,
-
 
         ]);
 
@@ -701,18 +697,18 @@ class AboutUsController extends Controller
 
         if ($request->hasFile('banner')) {
             $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
-          
+
             $request->banner->move(public_path('images/ResourceBanner'), $updateData['banner']);
         }
 
         if ($request->hasFile('company_profile_pdf')) {
             $updateData['company_profile_pdf'] = time() . '.' . $request->company_profile_pdf->getClientOriginalExtension();
-           
+
             $request->company_profile_pdf->move(public_path('pdf/profilepdf'), $updateData['company_profile_pdf']);
         }
         if ($request->hasFile('company_brochure_pdf')) {
             $updateData['company_brochure_pdf'] = time() . '.' . $request->company_brochure_pdf->getClientOriginalExtension();
-           
+
             $request->company_brochure_pdf->move(public_path('pdf/brochurepdf'), $updateData['company_brochure_pdf']);
         }
 
