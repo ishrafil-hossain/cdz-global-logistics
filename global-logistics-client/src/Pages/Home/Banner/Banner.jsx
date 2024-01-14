@@ -19,7 +19,7 @@ const Banner = () => {
     const { homeBanner} = useContext(ServiceContext)
 
     return (
-        <div className='container mx-auto'>
+        <div className='mx-auto'>
             <Swiper
                 loop={true}
                 cssMode={true}
