@@ -5,7 +5,7 @@ import cdzWarehouse from '../../../assets/images/work-flow/cdz_warehouse.png'
 import customerDoor from '../../../assets/images/work-flow/customer_door.png'
 import arrow from '../../../assets/images/work-flow/arrow.png'
 import './WorkFlow.css'
-import curve from '../../../assets/images/about-us/curve-line.svg'
+import curve from '../../../assets/images/work-flow/curve-line.svg'
 
 const WorkFlow = () => {
     return (

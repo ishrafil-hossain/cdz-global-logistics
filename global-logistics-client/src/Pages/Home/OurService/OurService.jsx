@@ -1,21 +1,21 @@
-import bg from '../../../assets/images/services/air-freight.png'
 import { NavLink } from "react-router-dom";
+
 const OurService = (props) => {
-    const { icon,image, title,short_description,hover_description } = props.service
-    // console.log(props.service)
+    const { icon,image, title,short_description,hover_description } = props?.service
+   
     const scrollToTop = () => {
         window.scrollTo(0, 0)
     }
 
     return (
         <div className='mx-4 md:mx-0'>
-            <div style={{ backgroundImage: `url(http://127.0.0.1:8000/storage/images/service_image/${image})` }} className=" bg-no-repeat rounded-2xl bg-cover">
+            <div style={{ backgroundImage: `url(http://127.0.0.1:8000/images/service_image/${image})` }} className=" bg-no-repeat rounded-2xl bg-cover">
                 <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[335px] px-5 rounded-2xl relative group">
 
                     {/* top left icon with background design  */}
                     <div className="w-[46px] h-[70px] bg-white flex items-center justify-center rounded-bl-3xl absolute top-0 group-hover:opacity-0 transition ease-in-out duration-500">
                         <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
-                            <img loading='lazy' className="w-6 h-6" src={`http://127.0.0.1:8000/storage/images/icon/${icon}`} alt="" />
+                            <img loading='lazy' className="w-6 h-6" src={`http://127.0.0.1:8000/images/icon/${icon}`} alt="" />
                         </div>
                     </div>
 

@@ -1,6 +1,5 @@
 import React from 'react';
-import { Link, useLoaderData } from 'react-router-dom';
-import productivity from '../../../assets/images/services/productivity.png'
+import { Link } from 'react-router-dom';
 import ServiceInfo from '../ServiceInfo/ServiceInfo';
 
 const ServiceDetails = ({ services }) => {
@@ -42,11 +41,9 @@ const ServiceDetails = ({ services }) => {
                 </div>
 
                 {/* image section  */}
-                {/* <div className='md:h-2/3'>
-                    <img className='w-full h-full' src={`http://127.0.0.1:8000/storage/images/service_image/${services.image}`} alt="" />
-                </div> */}
+                
                 <div className='h-[500px]'>
-                    <img className='w-full h-full' src={`http://127.0.0.1:8000/storage/images/service_image/${services.image}`} alt="" />
+                    <img className='w-full h-full' src={`http://127.0.0.1:8000/images/service_image/${services?.image}`} alt="" />
                 </div>
             </div>
         </div>

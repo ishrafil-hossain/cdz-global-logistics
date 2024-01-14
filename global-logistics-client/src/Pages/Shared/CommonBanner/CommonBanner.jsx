@@ -2,7 +2,7 @@
 const CommonBanner = ({ name, path }) => {
     const { title, sub_title, banner } = name || '';
     const imageUrl = path && banner
-    ? `http://127.0.0.1:8000/storage/images/${path}/${banner}`
+    ? `http://127.0.0.1:8000/images/${path}/${banner}`
     : 'Please wait';
 
     if (!imageUrl) {

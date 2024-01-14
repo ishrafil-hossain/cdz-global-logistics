@@ -1,6 +1,6 @@
 import React from 'react';
 import FAQAccordion from '../FAQAccordion/FAQAccordion';
-import accordion from '../../../assets/images/faq/accordion.png'
+import accordion from '../../../assets/images/accordion.png'
 
 const Question = () => {
     return (
