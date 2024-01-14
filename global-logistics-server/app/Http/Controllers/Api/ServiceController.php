@@ -66,16 +66,7 @@ class ServiceController extends Controller
             'servicetitle' => $service,
         ]);
     }
-    // //home banner
-    // public function homeIndex()
-    // {
-    //     $allData = HomeSection::latest()->first();
-    //     return response()->json([
-    //         'success' => true,
-    //         'allData' => $allData,
-    //     ]);
-    // }
-
+ 
     public function homeIndex()
     {
         $allData = HomeSection::orderBy('id', 'desc')->take(3)->get();
