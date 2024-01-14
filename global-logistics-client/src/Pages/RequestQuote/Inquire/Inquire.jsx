@@ -12,10 +12,10 @@ const Inquire = ({ quote }) => {
     const handleSubmit = async (event) => {
         setLoader(true)
         event.preventDefault();
-       
+
         const formData = new FormData(event.target);
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/mail', {
+            const response = await fetch('https://cdzadmin.constructionaidltd.com/api/mail', {
                 method: 'POST',
                 body: formData,
             });

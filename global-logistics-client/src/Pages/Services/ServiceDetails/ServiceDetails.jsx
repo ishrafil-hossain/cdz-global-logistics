@@ -41,9 +41,9 @@ const ServiceDetails = ({ services }) => {
                 </div>
 
                 {/* image section  */}
-                
+
                 <div className='h-[500px]'>
-                    <img className='w-full h-full' src={`http://127.0.0.1:8000/images/service_image/${services?.image}`} alt="" />
+                    <img className='w-full h-full' src={`https://cdzadmin.constructionaidltd.com/images/service_image/${services?.image}`} alt="" />
                 </div>
             </div>
         </div>

@@ -27,7 +27,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/home');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/home');
                 setHomeBanner(response.data?.allData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -40,7 +40,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/service');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/service');
                 setServices(response.data?.service);
                 setLoading(false)
             } catch (error) {
@@ -56,7 +56,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/aboutUsBanner');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/aboutUsBanner');
                 setAboutBanner(response.data?.aboutUsBannerlData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -69,7 +69,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/companyActivities');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/companyActivities');
                 setActivities(response.data?.ActivitieslData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -82,7 +82,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/companyMission');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/companyMission');
                 setMission(response.data?.missionData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -95,7 +95,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/companyVision');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/companyVision');
                 setVision(response.data?.visionData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -108,7 +108,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/companyGoal');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/companyGoal');
                 setGoal(response.data?.goalData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -121,7 +121,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/chairmanMessage');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/chairmanMessage');
                 setChairman(response.data?.ChairmanData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -134,7 +134,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/authorityMessage');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/authorityMessage');
                 setDirector(response.data?.AuthorityData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -147,7 +147,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/requestquote');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/requestquote');
                 setQuote(response.data?.requestquoteData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -160,7 +160,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/faqs');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/faqs');
                 setFaq(response.data?.faqsData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -173,7 +173,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/resource');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/resource');
                 setResources(response.data?.resourceData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -186,7 +186,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/contactUsBanner');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/contactUsBanner');
                 setContact(response.data?.bannerData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -199,7 +199,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/corporateAddress');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/corporateAddress');
                 SetCorporateOffice(response.data?.corporateOfficeData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -212,7 +212,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/chattogramAddress');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/chattogramAddress');
                 SetChattagramOffice(response.data?.chattagramData);
             } catch (error) {
                 console.error('Error fetching data:', error.message);
@@ -225,7 +225,7 @@ const ServiceProvider = ({ children }) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get('http://127.0.0.1:8000/api/CompanyStatistics');
+                const response = await axios.get('https://cdzadmin.constructionaidltd.com/api/CompanyStatistics');
                 setStatistic(response.data?.allStatistics);
                 setLoading(false)
             } catch (error) {

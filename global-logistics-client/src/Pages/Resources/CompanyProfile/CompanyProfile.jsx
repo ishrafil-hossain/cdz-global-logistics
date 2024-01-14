@@ -8,10 +8,10 @@ const CompanyProfile = () => {
     return (
         <div>
             <h4 className='text-xl font-bold mb-2'>{resources?.company_profile_title}</h4>
-            <hr className='border border-black mb-5'/>
+            <hr className='border border-black mb-5' />
             <p className='text-base text-justify'>{resources?.company_profile_description}</p>
 
-            <Link to={`http://127.0.0.1:8000/pdf/profilepdf/${resources?.company_profile_pdf}`}   rel='noreferrer noopener' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_profile_title} PDF</Link>
+            <Link to={`https://cdzadmin.constructionaidltd.com/pdf/profilepdf/${resources?.company_profile_pdf}`} rel='noreferrer noopener' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_profile_title} PDF</Link>
         </div>
     );
 };
