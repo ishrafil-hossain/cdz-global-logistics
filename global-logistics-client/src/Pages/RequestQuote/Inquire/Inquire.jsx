@@ -18,10 +18,6 @@ const Inquire = ({ quote }) => {
             const response = await fetch('https://cdzadmin.constructionaidltd.com/api/mail', {
                 method: 'POST',
                 body: formData,
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                    // Add any other headers if required
-                },
             });
             if (response.ok) {
                 // Handle success
@@ -33,11 +29,13 @@ const Inquire = ({ quote }) => {
                 console.error('Error sending mail', response.statusText);
                 toast.error('Error sending mail'); // Show error toast
                 setLoader(false)
+                event.target.reset();
             }
         } catch (error) {
             console.error('Error:', error);
             toast.error('Error: ' + error.message);
             setLoader(false)
+            event.target.reset();
         }
     };
 
