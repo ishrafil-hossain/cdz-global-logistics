@@ -22,17 +22,22 @@ class ContactUs extends Mailable
 
     public function build()
     {
-         return $this->view('emails.contact')
-        ->subject('Contact Form Clients')
-        ->with([
-            'data' => $this->formData,
-        ])
-        ->attach(
-            $this->attachment->getRealPath(),
-            [
-                'as' => $this->attachment->getClientOriginalName(),
-                'mime' => $this->attachment->getClientMimeType(),
-            ]
-        );
+        $mail = $this->view('emails.contact')
+            ->subject('Contact Form Clients')
+            ->with([
+                'data' => $this->formData,
+            ]);
+
+        if ($this->attachment) {
+            $mail->attach(
+                $this->attachment->getRealPath(),
+                [
+                    'as' => $this->attachment->getClientOriginalName(),
+                    'mime' => $this->attachment->getClientMimeType(),
+                ]
+            );
+        }
+
+        return $mail;
     }
 }
