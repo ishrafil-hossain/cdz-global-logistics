@@ -50,8 +50,8 @@ const OurServices = () => {
                 <div className="flex justify-center">
                     <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>What We Do</span>
                 </div>
-                <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">Complete Cargo & Logistics Solutions Services</h1>
-                <Link to="/request-quote" onClick={scrollToTop}>Are you grab the services? <span className="text-lg text-red-500 font-bold">Get Quote</span></Link>
+                <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">Complete Logistics Solution</h1>
+                
                 {
                     loading && <div className="flex justify-center mt-2 md:mt-10">
                         <RotatingLines
