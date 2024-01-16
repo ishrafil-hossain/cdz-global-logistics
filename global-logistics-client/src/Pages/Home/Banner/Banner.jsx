@@ -43,9 +43,9 @@ const Banner = () => {
                                 <div className='flex justify-center px-5 sm:px-10 md:px-0 mt-3'>
                                     <p className='text-xs md:text-base  2xl:text-lg break-all md:w-2/3'>{item?.sub_title}</p>
                                 </div>
-                                <Link to="/about-us" className="flex items-center justify-center mt-5 md:mt-10">
-                                    <CommonButton name={'Read More'}></CommonButton>
-                                </Link>
+                                <div className="flex items-center justify-center mt-5 md:mt-10">
+                                    <CommonButton name={'Read More'} path={'/about-us'}></CommonButton>
+                                </div>
                             </div>
                         </SwiperSlide>
                     ))
