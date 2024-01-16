@@ -13,20 +13,20 @@ const ServiceDetails = ({ services }) => {
         <div className='mt-5 md:mt-10 container mx-auto'>
             {/* service title  */}
             <div className='mb-5 md:mb-20 px-5 md:px-24'>
-                <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>{main_title}</h2>
+                <h2 className='text-base md:text-3xl font-bold text-center lg:px-40'>{main_title}</h2>
                 <hr className='w-[50%] mx-auto mt-4 border border-[#DA2128]' />
             </div>
 
             {/* service body  */}
             <div className='grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-10'>
                 {/* service info section  */}
-                <div className='px-5 md:px-20'>
+                <div className='px-5 md:px-0 ml-0 md:ml-20'>
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
                         <p className='mb-3'>{short_description}</p>
-                        <p className=''>{hover_description}</p>
+                        <p>{hover_description}</p>
                     </div>
 
-                    <div className=''>
+                    <div>
                         <h2 className='text-lg font-semibold mb-2 md:mb-5'>Service Includes</h2>
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                             {
@@ -35,15 +35,17 @@ const ServiceDetails = ({ services }) => {
                             }
                         </div>
                         <Link to="/request-quote" onClick={scrollToTop}>
-                            <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm mt-5 px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white hover:border-2 hover:border-[#D80032]  flex items-center group">Get Quote</button>
+                            <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm mt-5 px-2 md:px-6 py-2 mb-3 md:mb-10 transition ease-in-out delay-75 duration-300 hover:bg-white hover:border-2 hover:border-[#D80032]  flex items-center group">Get Quote</button>
                         </Link>
                     </div>
                 </div>
 
                 {/* image section  */}
-
-                <div className='h-fit'>
-                    <img className='w-full ' src={`https://cdzadmin.constructionaidltd.com/images/service_image/${services?.image}`} alt="" />
+                <div className='h-[200px] md:h-[400px] lg:h-auto' style={{ 
+                    backgroundImage: `url('https://cdzadmin.constructionaidltd.com/images/service_image/${services?.image}')`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundRepeat: 'no-repeat'}}>
                 </div>
             </div>
         </div>
