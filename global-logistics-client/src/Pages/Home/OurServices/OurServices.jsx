@@ -67,7 +67,6 @@ const OurServices = () => {
                         />
                     </div>
                 }
-
             </div>
 
             <Swiper
@@ -80,7 +79,9 @@ const OurServices = () => {
                 loop={true}
                 navigation={true}
                 modules={[Autoplay, Navigation]}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-20 px-5 md:px-0">
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-20 px-5 md:px-0"
+                style={{ '--swiper-navigation-color': '#FF0000'}}
+            >
                 {
                     services
                         ?.filter((item) => {
