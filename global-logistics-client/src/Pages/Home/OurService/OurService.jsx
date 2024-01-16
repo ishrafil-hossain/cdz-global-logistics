@@ -21,7 +21,6 @@ const OurService = (props) => {
 
                     {/* before hover text  */}
                     <div className="group-hover:opacity-0 transition ease-in-out duration-500 absolute top-44  2xl:top-36 left-3 right-2">
-                        <p className='text-xs 2xl:text-base'>FEATURED STORIES</p>
                         <h2 className='text-lg md:text-xl 2xl:text-3xl font-bold mb-3'>{title}</h2>
                         <p className='text-xs xl:text-sm 2xl:text-lg'>{short_description?.slice(0, 123)}...</p>
                     </div>
