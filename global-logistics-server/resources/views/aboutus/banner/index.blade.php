@@ -56,15 +56,12 @@
         
                                     <div class="border p-3 rounded">
                                         <div class="row">
-                                            <div class="col-md-6">
+                                            <div class="col-md-12">
                                                 <label class="form-label">Title<span class="text-danger">*</span></label>
                                                 <input type="text" name="title" class="form-control" placeholder="About US" required>
                                             </div>
         
-                                            <div class="col-md-6">
-                                                <label class="form-label">Sub Title<span class="text-danger">*</span></label>
-                                                <textarea class="form-control" name="sub_title" cols="30" rows="4" required></textarea>
-                                            </div>
+                                           
                                         </div>
                                         <div class="row">
                                             <div class="col-12">
@@ -114,7 +111,7 @@
                             <tr class="text-capitalize">
                                 <th>SL</th>
                                 <th>Title</th>
-                                <th>Sub Title</th>
+                             
                                 <th>Banner</th>
                                 <th>Page Title</th>
                                 <th>Meta Description</th>
@@ -127,7 +124,7 @@
                             <tr>
                                 <td>{{ $key + 1 }}</td>
                                 <td>{{ $data->title }}</td>
-                                <td>{{ $data->sub_title }}</td>
+                             
                                 <td>
                                     <img src="{{ asset('images/aboutusBanner/' . $data->banner) }}" alt="Banner"
                                         style="width: 90px; height: 50px;">

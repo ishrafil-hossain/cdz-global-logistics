@@ -44,14 +44,11 @@
                             </div>
                             <div class="border p-3 rounded">
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-12">
                                         <label class="form-label">Title<span class="text-danger">*</span></label>
                                         <input type="text" name="title" class="form-control" required>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label">Sub Title<span class="text-danger">*</span></label>
-                                        <input type="text" name="sub_title" class="form-control" required>
-                                    </div>
+                                   
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
@@ -91,7 +88,7 @@
                     <tr class="text-capitalize">
                         <th>SL</th>
                         <th>Title</th>
-                        <th>Sub_title</th>
+                     
                         <th>Banner</th>
                         <th>Phone </th>
                         <th>Email</th>
@@ -103,7 +100,7 @@
                         <tr>
                             <td>{{ $key + 1 }}</td>
                             <td>{{ $requestquote->title }}</td>
-                            <td>{{ $requestquote->sub_title }}</td>
+                           
                             <td>
                                 <img src="{{ asset('images/RequestQuoteBanner/' . $requestquote->banner) }}" alt="Icon" style="width: 90px; height: 50px;">
                             </td>

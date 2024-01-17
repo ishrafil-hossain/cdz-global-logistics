@@ -15,18 +15,19 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string("title");
-            $table->string("sub_title");
+            $table->text("title");
+            $table->text("sub_title");
             $table->text("short_description");
             $table->text("hover_description");
-            $table->string("main_title");
+            $table->text("main_title");
+            $table->text("service_list_title");
             $table->string("icon");
             $table->string("image");
             $table->string("banner");
-            $table->string('pageTitle')->nullable();
-            $table->string('metaDescription')->nullable();
-            $table->string('metaKeywords')->nullable();
-            $table->string('metaAuthor')->nullable();
+            $table->text('pageTitle')->nullable();
+            $table->text('metaDescription')->nullable();
+            $table->text('metaKeywords')->nullable();
+            $table->text('metaAuthor')->nullable();
 
             $table->timestamps();
         });

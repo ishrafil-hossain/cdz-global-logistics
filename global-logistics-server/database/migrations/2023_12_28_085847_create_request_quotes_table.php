@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('request_quotes', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('sub_title');
             $table->string('banner');
             $table->string('phone');
             $table->string('email');

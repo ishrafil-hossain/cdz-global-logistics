@@ -34,6 +34,7 @@ class ServiceController extends Controller
             'icon' => 'required',
             'image' => 'required',
             'banner' => 'required',
+            'service_list_title' => 'required',
 
         ]);
 
@@ -78,6 +79,7 @@ class ServiceController extends Controller
             'short_description' => $request->short_description,
             'hover_description' => $request->hover_description,
             'main_title' => $request->main_title,
+            'service_list_title' => $request->service_list_title,
 
             'icon' => $fileNameicon,
             'image' => $fileNameimage,
@@ -112,6 +114,7 @@ class ServiceController extends Controller
             'short_description' => $request->short_description,
             'hover_description' => $request->hover_description,
             'main_title' => $request->main_title,
+            'service_list_title' => $request->service_list_title,
             
            //for seo
            'pageTitle' => $request->pageTitle,

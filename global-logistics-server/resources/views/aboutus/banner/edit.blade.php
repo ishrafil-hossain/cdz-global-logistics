@@ -47,17 +47,13 @@
 
                     <div class="row">
 
-                        <div class="col-6">
+                        <div class="col-12">
                             <label class="form-label">Title<span class="text-danger">*</span></label>
                             <input type="text" name="title" class="form-control" placeholder="About US" required value="{{ $EditAboutUsbanner->title }}">
 
                         </div>
 
-                        <div class="col-6">
-                            <label class="form-label">Sub Title<span class="text-danger">*</span></label>
-                            <input type="text" name="sub_title" class="form-control" placeholder="About US" required value="{{ $EditAboutUsbanner->sub_title }}">
-
-                        </div>
+                       
                     </div>
                     <div class="row">
 
@@ -67,7 +63,6 @@
                             <img width="105px" height="55px" id="showImage" src="{{asset('images/aboutusBanner')}}/{{ $EditAboutUsbanner->banner }}" alt="image">
 
                         </div>
-
 
 
                     </div>

@@ -195,31 +195,38 @@ class ServiceController extends Controller
     }
 
     //api for mail
+   
     public function send(Request $request)
     {
-        $formData = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:20',
-            'dropdown' => 'required|string',
-            'pdf_file' => 'nullable|mimes:pdf|max:2048',
-            'message' => 'required|max:255',
-        ]);
-    
-        if ($request->hasFile('pdf_file') && $request->file('pdf_file')->isValid()) {
-            $pdfFile = $request->file('pdf_file');
-        } else {
-            $pdfFile = null;
+        try {
+            $formData = $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+                'phone' => 'required|string|max:20',
+                'dropdown' => 'required|string',
+                'pdf_file' => 'nullable|mimetypes:application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation|max:2048',
+                'message' => 'required|max:255',
+            ]);
+
+            if ($request->hasFile('pdf_file')) {
+                mail::to('taposh8499@gmail.com')
+                    ->send(new ContactUs($formData, $request->file('pdf_file')));
+            } else {
+                mail::to('taposh8499@gmail.com')
+                    ->send(new ContactUs($formData));
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Form submitted successfully!',
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to submit form. ' . $e->getMessage(),
+            ], 500);
         }
-    
-        Mail::to('taposh8499@gmail.com')->send(new ContactUs($formData, $pdfFile));
-    
-        return response()->json([
-            'success' => true,
-            'message' => 'Email sent successfully!',
-        ]);
     }
-    
     
     
 

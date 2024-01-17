@@ -275,7 +275,7 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title' => 'required',
-            'sub_title' => 'required',
+          
             'banner' => 'required',
         ]);
         // Check if an image is provided for 'banner'
@@ -289,15 +289,13 @@ class AboutUsController extends Controller
         AboutUsbanner::create([
 
             'title' => $request->title,
-            'sub_title' => $request->sub_title,
+          
             'banner' => $fileNamebanner,
 
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
             'metaKeywords' => $request->metaKeywords,
             'metaAuthor' => $request->metaAuthor,
-
-
 
         ]);
 
@@ -316,7 +314,7 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title' => $request->title,
-            'sub_title' => $request->sub_title,
+          
             //for seo
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
@@ -619,7 +617,6 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title'                        => 'required',
-            'sub_title'                    => 'required',
             'banner'                       => 'required',
             'company_profile_title'        => 'required',
             'company_profile_description'  => 'required',
@@ -657,7 +654,6 @@ class AboutUsController extends Controller
         Resource::create([
 
             'title'                         => $request->title,
-            'sub_title'                     => $request->sub_title,
             'banner'                        => $fileNamebanner,
             'company_profile_title'         => $request->company_profile_title,
             'company_profile_description'   => $request->company_profile_description,
@@ -683,7 +679,6 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title'                         => $request->title,
-            'sub_title'                     => $request->sub_title,
             'company_profile_title'         => $request->company_profile_title,
             'company_profile_description'   => $request->company_profile_description,
             'company_brochure_title'        => $request->company_brochure_title,
@@ -737,7 +732,7 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title'         => 'required',
-            'sub_title'     => 'required',
+          
             'banner'        => 'required',
             'phone'         => 'required',
             'email'         => 'required',
@@ -757,7 +752,7 @@ class AboutUsController extends Controller
         RequestQuote::create([
 
             'title'         => $request->title,
-            'sub_title'     => $request->sub_title,
+          
             'banner'        => $requestNamebanner,
             'phone'         => $request->phone,
             'email'         => $request->email,
@@ -781,7 +776,7 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title'         => $request->title,
-            'sub_title'     => $request->sub_title,
+          
             'phone'         => $request->phone,
             'email'         => $request->email,
         ];
@@ -819,7 +814,7 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title'                        => 'required',
-            'sub_title'                    => 'required',
+   
             'banner'                       => 'required',
 
 
@@ -837,7 +832,7 @@ class AboutUsController extends Controller
         Faqs::create([
 
             'title'                         => $request->title,
-            'sub_title'                     => $request->sub_title,
+           
             'banner'                        => $fileNamebanner,
 
         ]);
@@ -856,7 +851,7 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title'         => $request->title,
-            'sub_title'     => $request->sub_title,
+          
 
         ];
 
