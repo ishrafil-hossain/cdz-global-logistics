@@ -44,9 +44,11 @@ const Inquire = ({ quote }) => {
 
             {/* Inquire Title  */}
             <div className='px-5 md:px-0 mb-2 md:mb-10'>
-                <p className='text-xl font-bold'>Do you need support?</p>
-                <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>{quote.phone} </h4>
-                <p className='text-base'>Or write to us: {quote.email}</p>
+                <p className='text-xl font-bold mb-2 md:mb-5'>Do you need support?</p>
+                {/* <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>{quote.phone} </h4> */}
+                <a href={`tell:${quote?.phone}`} className="text-xl md:text-4xl text-[#DA2128] font-bold"> {quote?.phone}</a>
+                <p className='text-xs md:text-base md:mt-3'>Or write to us: <a href={`mailto:${quote?.email}`}>Email: {quote?.email}</a></p>
+                
             </div>
 
             {/* Inquire Body  */}
@@ -54,8 +56,7 @@ const Inquire = ({ quote }) => {
 
                 {/* Inquire Text section */}
                 <div className='col-span-1 bg-no-repeat bg-left-bottom mb-2 md:mb-0 bg-hidden' style={{ backgroundImage: `url(${bgInquire})` }}>
-                    <h2 className='text-lg md:text-2xl font-semibold md:mb-1 mt-2 md:mt-0'><span className="text-[#DA2128]">Inquire</span> now for Grabbing faster services</h2>
-                    <p className='text-sm mt-1 md:mt-8 text-justify'>CDZ Global Logistics Ltd. is a growing provider of freight forwarding and logistics services in Bangladesh. Since its humble beginning in 2014, it quickly became one of the most well-known companies in the country.</p>
+                    <h2 className='text-lg md:text-2xl font-semibold md:mb-1 mt-2 md:mt-0'><span className="text-[#DA2128]">Inquire</span> now for grabbing faster services</h2>
                 </div>
 
                 {/* Inquire Form Section */}
@@ -65,7 +66,7 @@ const Inquire = ({ quote }) => {
                             {/* Name  */}
                             <div className=" border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    Name
+                                    Name <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <input
                                     className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2" type="text"
@@ -77,7 +78,7 @@ const Inquire = ({ quote }) => {
                             {/* E-mail  */}
                             <div className=" border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    E-mail
+                                    E-mail <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <input
                                     className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2"
@@ -90,7 +91,7 @@ const Inquire = ({ quote }) => {
                             {/* Phone  */}
                             <div className=" border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    Phone
+                                    Phone <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <input
                                     className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2 leading-tight"
@@ -103,7 +104,7 @@ const Inquire = ({ quote }) => {
                             {/* Service Type  */}
                             <div className="border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    Service Type
+                                    Service Type <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <div className="relative">
                                     <select
@@ -118,6 +119,7 @@ const Inquire = ({ quote }) => {
                                                 {service?.title}
                                             </option>
                                         ))}
+                                        <option>Others</option>
                                     </select>
                                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
                                         <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
@@ -133,13 +135,12 @@ const Inquire = ({ quote }) => {
                                 type="file"
                                 className=" w-full border border-black "
                                 name='pdf_file'
-                                required
                             /> <br />
                         </div>
 
                         {/* Message (Text area)  */}
                         <div>
-                            <label className=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2">Message</label>
+                            <label className=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2">Message <span className='text-[#D80032]'>*</span></label>
                             <textarea
                                 className='w-full p-2 mt-1 bg-transparent border border-black' name="message"
                                 id=""

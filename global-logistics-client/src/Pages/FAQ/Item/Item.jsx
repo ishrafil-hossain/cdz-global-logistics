@@ -1,16 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AccordionItem, AccordionItemButton, AccordionItemHeading, AccordionItemPanel } from 'react-accessible-accordion';
 
-const Item = ({ item }) => {
+const Item = ({ item, index }) => {
+    const [isActive, setIsActive] = useState("");
+
+    const toggleAccordion = (value) => {
+
+        if (isActive === value) {
+            setIsActive("")
+        }
+        else {
+            setIsActive(value)
+        }
+    };
+
     return (
         <AccordionItem>
-            <AccordionItemHeading>
-                <AccordionItemButton>
-                    {item.question}
+            <AccordionItemHeading onClick={() => toggleAccordion(index)}>
+                <AccordionItemButton className='accordion__button flex items-center text-sm md:text-base'>
+                    <p className={isActive === index && 'text-red-700'}>   {item.question}
+                    </p>
                 </AccordionItemButton>
             </AccordionItemHeading>
             <AccordionItemPanel>
-                <p>
+                <p className='text-xs md:text-sm ml-5'>
                     {item.ans}
                 </p>
             </AccordionItemPanel>

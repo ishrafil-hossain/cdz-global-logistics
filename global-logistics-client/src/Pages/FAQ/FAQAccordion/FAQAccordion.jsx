@@ -59,9 +59,9 @@ const items = [
 const FAQAccordion = () => {
     return (
         <div>
-            <Accordion>
+            <Accordion allowMultipleExpanded={true} allowZeroExpanded ={true}>
                 {
-                    items.map((item, index) => <Item key={index} item={item}></Item>)
+                    items.map((item, index) => <Item key={index} item={item} index={index}></Item>)
                 }
             </Accordion>
         </div>

@@ -48,9 +48,9 @@ const IorEorService = () => {
                     </div>
 
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
-                        <p className='mb-3'>The Importer of Record (IoR) & Exporter of Record (EoR) services has been established to meet the needs & overcome the challenges of international traders by providing a unique source for trading support with its powerhouse of experiences and expertise to fulfil all their Import and Export requirements.</p>
-                        <p className='mb-3'>At CDZ, we know the necessity of smooth export & import process for client which enables their business to maintain the flow of the supply chain. Our logistics & regulatory expert team can review your supply chain to help enhance customs clearance activities, identify potential risk areas, optimize internal controls and procedures to maximize internal compliance in the most efficient manner.</p>
-                        <p className=''>This allows companies to easily expand into new markets without the burden and exposures of establishing new legal entities in each country.</p>
+                        <p className='mb-3'>We began to provide Importer of Record (IOR) and Exporter of Record (EOR) services to meet the needs and overcome the challenges of international traders by providing a unique source for trading support with its powerhouse of experiences and expertise to fulﬁl all their Import and Export requirements.</p>
+                        <p className='mb-3'>At CDZ, we know the necessity of smooth export and import processes for our clients, which ensures their businesses to maintain the flow of the supply chain. Our logistics and regulatory team has expertise in reviewing your supply chain to improve customs clearance activities, identify potential risk areas, and optimize internal controls and procedures to optimize internal compliance in the most efficient way</p>
+                      
                     </div>
                 </div>
                 <div>
@@ -61,7 +61,7 @@ const IorEorService = () => {
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
                         <p className='mb-3'>As IOR, CDZ plays an important role in controlling the import of banned substances and materials as well as in the payment of the correct customs duties - following the right tariff, and other fees to the government. As a result, IOR is accountable for importing and paying all related duties and fees on behalf of their clients.</p>
 
-                        <p className=''>An IOR obtains the necessary documentation from the exporter to import and clear the goods in the destination country.</p>
+                        <p className=''>As an IOR, CDZ obtains the necessary documentation from the exporter to import and clear the goods in the destination country.</p>
                     </div>
                 </div>
 

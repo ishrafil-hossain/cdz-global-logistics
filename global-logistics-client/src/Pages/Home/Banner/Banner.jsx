@@ -16,7 +16,7 @@ import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 
 const Banner = () => {
-    const { homeBanner} = useContext(ServiceContext)
+    const { homeBanner } = useContext(ServiceContext)
 
     return (
         <div className='mx-auto'>
@@ -32,21 +32,31 @@ const Banner = () => {
             >
                 {
                     homeBanner.map((item) => (
-                        <SwiperSlide key={item?.id} className='relative'>
+                        <SwiperSlide key={item?.id}>
                             <div className="w-full h-[250px] sm:h-[300px] md:h-[500px] bg-black absolute opacity-50"></div>
                             <div>
                                 <img className="w-full h-[250px] sm:h-[300px] md:h-[500px]" src={`https://cdzadmin.constructionaidltd.com/images/${item?.banner}`} alt="" />
                             </div>
-                            <div className='text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center container mx-auto'>
-                                <h1 className='text-sm sm:text-lg md:text-6xl md:mb-5 font-extrabold'>{item?.title}</h1>
 
-                                <div className='flex justify-center px-5 sm:px-10 md:px-0 mt-3'>
-                                    <p className='text-xs md:text-base  2xl:text-lg break-all md:w-2/3'>{item?.sub_title}</p>
-                                </div>
-                                <div className="flex items-center justify-center mt-5 md:mt-10">
-                                    <CommonButton name={'Read More'} path={'/about-us'}></CommonButton>
+                            <div className='container mx-auto relative'>
+                                <div className='absolute bottom-10 md:bottom-28 left-5 md:left-20 md:space-y-8'>
+                                    <div className='text-white md:flex items-center gap-10 lg:gap-24'>
+                                        <div className='md:space-y-5'>
+                                            <h1 className='text-sm sm:text-lg md:text-6xl font-extrabold'>{item?.title.slice(0, 4)}</h1>
+                                            <h1 className='text-sm sm:text-lg md:text-6xl font-extrabold'>{item?.title.slice(5, 10)}</h1>
+                                            <h1 className='text-sm sm:text-lg md:text-6xl font-extrabold'>{item?.title.slice(11, 20)}</h1>
+                                        </div>
+
+                                        <div className='mt-3'>
+                                            <p className='text-xs text-justify md:text-lg break-all w-[90%] md:w-2/3'>{item?.sub_title}</p>
+                                        </div>
+                                    </div>
+                                    <div className="inline-block mt-5">
+                                        <CommonButton name={'Read More'} path={'/about-us'}></CommonButton>
+                                    </div>
                                 </div>
                             </div>
+
                         </SwiperSlide>
                     ))
                 }
