@@ -65,7 +65,7 @@ const Inquire = ({ quote }) => {
                             {/* Name  */}
                             <div className=" border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    Name
+                                    Name <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <input
                                     className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2" type="text"
@@ -77,7 +77,7 @@ const Inquire = ({ quote }) => {
                             {/* E-mail  */}
                             <div className=" border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    E-mail
+                                    E-mail <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <input
                                     className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2"
@@ -90,7 +90,7 @@ const Inquire = ({ quote }) => {
                             {/* Phone  */}
                             <div className=" border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    Phone
+                                    Phone <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <input
                                     className="appearance-none bg-transparent border border-black w-full text-gray-700 mr-3 p-2 leading-tight"
@@ -103,7 +103,7 @@ const Inquire = ({ quote }) => {
                             {/* Service Type  */}
                             <div className="border-gray-500 py-2">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
-                                    Service Type
+                                    Service Type <span className='text-[#D80032]'>*</span>
                                 </label>
                                 <div className="relative">
                                     <select
@@ -133,13 +133,12 @@ const Inquire = ({ quote }) => {
                                 type="file"
                                 className=" w-full border border-black "
                                 name='pdf_file'
-                                required
                             /> <br />
                         </div>
 
                         {/* Message (Text area)  */}
                         <div>
-                            <label className=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2">Message</label>
+                            <label className=" uppercase tracking-wide text-gray-700 text-xs font-bold mt-2">Message <span className='text-[#D80032]'>*</span></label>
                             <textarea
                                 className='w-full p-2 mt-1 bg-transparent border border-black' name="message"
                                 id=""

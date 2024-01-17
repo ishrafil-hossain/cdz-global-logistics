@@ -20,30 +20,6 @@ const AuthorityMessage = () => {
                 {/* Authority Body  */}
                 <div className=' md:px-20 grid grid-cols-1 md:grid-cols-2  md:relative md:-bottom-10'>
 
-                    {/* Managing Director Section  */}
-                    <div className="bg-[#C6C6C6] text-black p-5 md:p-8 lg:p-16">
-                        <div className=' flex justify-between'>
-                            <div className='flex items-center gap-3'>
-                                {/* Managing Image  */}
-                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/md/${director?.image}`} alt="" />
-
-                                {/* Managing Name and Designation */}
-                                <div>
-                                    <h4 className='text-base md:text-xl font-extrabold'>{director?.name}</h4>
-                                    <p className='text-sm md:text-base'>{director?.designation}, CDZ Logistics</p>
-                                </div>
-                            </div>
-
-                            {/* Quote image  */}
-                            <div className='bg-red-700 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center'>
-                                <img src={quote} alt="" />
-                            </div>
-                        </div>
-
-                        {/* Authority Message  */}
-                        <p className='text-sm md:text-base text-justify italic mt-3 md:mt-6 lg:mt-10'>{director?.message}</p>
-                    </div>
-
                     {/* Chairman Section  */}
                     <div className="bg-[#DA2128] text-white p-5 md:p-8 lg:p-16">
                         <div className=' flex justify-between'>
@@ -54,7 +30,8 @@ const AuthorityMessage = () => {
                                 {/* Chairman Name and Designation */}
                                 <div>
                                     <h4 className='text-base md:text-xl font-extrabold'>{chairman?.name}</h4>
-                                    <p className='text-sm md:text-base'>{chairman?.designation}, CDZ Logistics</p>
+                                    <p className='text-sm md:text-base'>{chairman?.designation}</p>
+                                    <p className='text-sm'>CDZ Global Logistics Ltd.</p>
                                 </div>
                             </div>
 
@@ -66,6 +43,31 @@ const AuthorityMessage = () => {
 
                         {/* Authority Message  */}
                         <p className='text-sm md:text-base text-justify italic mt-3 md:mt-6 lg:mt-10'>{chairman?.message}</p>
+                    </div>
+
+                    {/* Managing Director Section  */}
+                    <div className="bg-[#E8E9EB] text-black p-5 md:p-8 lg:p-16">
+                        <div className=' flex justify-between'>
+                            <div className='flex items-center gap-3'>
+                                {/* Managing Image  */}
+                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/md/${director?.image}`} alt="" />
+
+                                {/* Managing Name and Designation */}
+                                <div>
+                                    <h4 className='text-base md:text-xl font-extrabold'>{director?.name}</h4>
+                                    <p className='text-sm md:text-base'>{director?.designation}</p>
+                                    <p className='text-sm'>CDZ Global Logistics Ltd.</p>
+                                </div>
+                            </div>
+
+                            {/* Quote image  */}
+                            <div className='bg-red-700 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center'>
+                                <img src={quote} alt="" />
+                            </div>
+                        </div>
+
+                        {/* Authority Message  */}
+                        <p className='text-sm md:text-base text-justify italic mt-3 md:mt-6 lg:mt-10'>{director?.message}</p>
                     </div>
                 </div>
             </div>
