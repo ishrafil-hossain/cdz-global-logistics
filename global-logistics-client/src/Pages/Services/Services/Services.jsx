@@ -13,7 +13,7 @@ const Services = () => {
         <div>
             <CommonBanner name={services ? services : ''} path="service_banner"></CommonBanner>
             {
-                title === 'IOR-EOR' ? <IorEorService></IorEorService> :
+                title === 'IOR & EOR' ? <IorEorService></IorEorService> :
                     <ServiceDetails services ={services ? services : ''}></ServiceDetails>
             }
 

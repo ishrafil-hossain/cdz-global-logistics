@@ -27,25 +27,29 @@ const ServiceDetails = ({ services }) => {
                     </div>
 
                     <div>
-                        <h2 className='text-lg font-semibold mb-2 md:mb-5'>Service Includes</h2>
+                        <h2 className='text-lg font-semibold mb-2 md:mb-5'>{
+                            main_title === 'Customers clearance solutions' ? <p className='text-bold text-sm'>We are successfully handling the types of commodities listed below, reducing the complexity of customs procedures.</p> :
+                                'Service Includes'
+                        }</h2>
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                             {
                                 serviceInfo?.map((info, index) => <ServiceInfo key={index} info={info}>
                                 </ServiceInfo>)
                             }
                         </div>
-                        <Link to="/request-quote" onClick={scrollToTop}>
-                            <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm mt-5 px-2 md:px-6 py-2 mb-3 md:mb-10 transition ease-in-out delay-75 duration-300 hover:bg-white hover:border-2 hover:border-[#D80032]  flex items-center group">Get Quote</button>
-                        </Link>
+
+                        <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm mt-5 px-2 md:px-6 py-2 mb-3 md:mb-10 transition ease-in-out delay-75 duration-300 border-2 border-transparent  hover:bg-white hover:border-[#D80032]  flex items-center group"> <Link to="/request-quote" onClick={scrollToTop}>Get Quote </Link></button>
+
                     </div>
                 </div>
 
                 {/* image section  */}
-                <div className='h-[200px] md:h-[400px] lg:h-auto' style={{ 
+                <div className='h-[200px] md:h-[400px] lg:h-auto' style={{
                     backgroundImage: `url('https://cdzadmin.constructionaidltd.com/images/service_image/${services?.image}')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat'}}>
+                    backgroundRepeat: 'no-repeat'
+                }}>
                 </div>
             </div>
         </div>
