@@ -277,8 +277,6 @@ class AboutUsController extends Controller
             'title' => 'required',
             'sub_title' => 'required',
             'banner' => 'required',
-
-
         ]);
         // Check if an image is provided for 'banner'
         if ($request->hasFile('banner')) {
@@ -287,8 +285,6 @@ class AboutUsController extends Controller
         } else {
             $fileNamebanner = null;
         }
-
-
 
         AboutUsbanner::create([
 
