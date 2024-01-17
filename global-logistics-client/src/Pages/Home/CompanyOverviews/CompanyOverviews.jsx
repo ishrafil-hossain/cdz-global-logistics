@@ -21,12 +21,11 @@ const CompanyOverviews = () => {
 
                     {/* text section  */}
                     <div>
-                        <h2 className='text-lg lg:text-3xl font-bold mt-10 md:mt-3'>We provide full range of global logistics solution</h2>
-                        <p className='my-3 lg:my-7 lg:text-base'>CDZ Global Logistics Ltd. is one of the leading forwarder and logistics service providers in Bangladesh. At CDZ, we have a group of highly trained and skilled resources with trade expertise, knowledge, good management practice and operational excellence in the logistics & freight forwarding industry.</p>
+                        <h2 className='text-lg lg:text-3xl font-bold mt-10 md:mt-3'>We provide full range of global logistics solutions</h2>
+                        <p className='my-3 lg:my-7 lg:text-base'>CDZ Global Logistics Ltd. is one of the leading forwarder and logistics service provider in Bangladesh. At CDZ, we have a group of highly trained and skilled resources with trade expertise, good management practice and operational excellence in the logistics & freight forwarding industry.</p>
 
-                        <Link to="/request-quote" onClick={scrollToTop}>
-                            <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group">Get Started</button>
-                        </Link>
+                        <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group"><Link to="/request-quote" onClick={scrollToTop}>Get Started</Link></button>
+
                     </div>
                 </div>
             </div>
