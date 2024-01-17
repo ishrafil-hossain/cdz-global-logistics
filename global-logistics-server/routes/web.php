@@ -49,7 +49,7 @@ Route::middleware([
     //About us
 
     //about us banner
-    Route::get('aboutUsbanner./index', [AboutUsController::class, 'aboutUsbannerIndex'])->name('aboutUsbanner.index');
+    Route::get('aboutUsbanner/index', [AboutUsController::class, 'aboutUsbannerIndex'])->name('aboutUsbanner.index');
     Route::post('aboutUsbanner/store', [AboutUsController::class, 'aboutUsbannerStore'])->name('aboutUsbanner.store');
     Route::get('aboutUsbanner/edit/{id}', [AboutUsController::class, 'aboutUsbanneredit'])->name('aboutUsbanner.edit');
     Route::post('aboutUsbanner/update', [AboutUsController::class, 'aboutUsbannerupdate'])->name('aboutUsbanner.update');

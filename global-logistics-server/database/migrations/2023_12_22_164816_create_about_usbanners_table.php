@@ -15,13 +15,12 @@ return new class extends Migration
     {
         Schema::create('about_usbanners', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('sub_title');
+            $table->text('title');
             $table->string('banner');
-            $table->string('pageTitle')->nullable();
-            $table->string('metaDescription')->nullable();
-            $table->string('metaKeywords')->nullable();
-            $table->string('metaAuthor')->nullable();
+            $table->text('pageTitle')->nullable();
+            $table->text('metaDescription')->nullable();
+            $table->text('metaKeywords')->nullable();
+            $table->text('metaAuthor')->nullable();
 
             $table->timestamps();
         });

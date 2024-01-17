@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('resources', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->text('sub_title');
             $table->string('banner');
             $table->string('company_profile_title');
             $table->text('company_profile_description');

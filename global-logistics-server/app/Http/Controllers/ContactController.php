@@ -25,7 +25,6 @@ class ContactController extends Controller
         $request->validate([
 
             'title' => 'required',
-            'sub_title' => 'required',
             'banner' => 'required',
 
             'office_address' => 'required',
@@ -53,7 +52,6 @@ class ContactController extends Controller
         Banner::create([
 
             'title' => $request->title,
-            'sub_title' => $request->sub_title,
             'office_address' => $request->office_address,
             'office_phone_one' => $request->office_phone_one,
             'office_phone_two' => $request->office_phone_two,
@@ -88,7 +86,6 @@ class ContactController extends Controller
 
         $updateData = [
             'title' => $request->title,
-            'sub_title' => $request->sub_title,
             'office_address' => $request->office_address,
             'office_phone_one' => $request->office_phone_one,
             'office_phone_two' => $request->office_phone_two,
@@ -193,7 +190,10 @@ class ContactController extends Controller
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
-
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
 
         ];
 

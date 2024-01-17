@@ -50,7 +50,7 @@ Route::get('corporateAddress', [ServiceController::class, 'corporateIndex']);
 
 Route::get('chattogramAddress', [ServiceController::class, 'chattogramIndex']);
 
-Route::post('/mail', [ServiceController::class, 'send']);
+Route::post('mail', [ServiceController::class, 'send']);
 
 
 

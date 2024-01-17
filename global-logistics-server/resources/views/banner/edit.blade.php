@@ -36,14 +36,11 @@
 
                     <div class="row">
 
-                        <div class="col-6">
+                        <div class="col-12">
                             <label class="form-label">Title<span class="text-danger">*</span></label>
                             <input type="text" name="title" class="form-control" value="{{ $EditBannerValues->title }}" required>
                         </div>
-                        <div class="col-6">
-                            <label class="form-label">Sub Title<span class="text-danger">*</span></label>
-                            <input type="text" name="sub_title" class="form-control" value="{{ $EditBannerValues->sub_title }}" required>
-                        </div>
+                       
                     </div>
                     <div class="row">
 
