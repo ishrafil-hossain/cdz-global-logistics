@@ -197,8 +197,6 @@ class ServiceController extends Controller
     //api for mail
     public function send(Request $request)
     {
-
-
         $formData = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',

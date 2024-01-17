@@ -193,7 +193,10 @@ class ContactController extends Controller
             'movile_one' => $request->movile_one,
             'movile_two' => $request->movile_two,
             'email' => $request->email,
-
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
 
         ];
 
