@@ -17,8 +17,8 @@ const Item = ({ item, index }) => {
     return (
         <AccordionItem>
             <AccordionItemHeading onClick={() => toggleAccordion(index)}>
-                <AccordionItemButton className='accordion__button flex items-center text-sm md:text-base'>
-                    <p className={isActive === index && 'text-red-700'}>   {item.question}
+                <AccordionItemButton className={`accordion__button flex items-center text-sm md:text-base bg-black ${isActive === index && '!bg-white accordion__button:before !text-[#DA2128]'}`}>
+                    <p className={isActive === index && 'text-[#DA2128]'}>   {item.question}
                     </p>
                 </AccordionItemButton>
             </AccordionItemHeading>
