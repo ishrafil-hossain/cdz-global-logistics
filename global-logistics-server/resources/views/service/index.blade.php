@@ -162,7 +162,7 @@
                                 <th>Icon</th>
                                 <th>Image</th>
                                 <th>Banner</th>
-                                {{-- <th>Meta Keywords</th> --}}
+                                <th>Meta Keywords</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -188,7 +188,7 @@
                                         <img src="{{ asset('images/service_banner/' . $data->banner) }}" alt="Icon"
                                             style="width: 90px; height: 50px;">
                                     </td>
-                                    {{-- <td>{{ $data->metaKeywords }}</td> --}}
+                                    <td>{{ $data->metaKeywords }}</td>
                                     <td class="d-flex">
                                         <a class="btn btn-primary me-1"
                                             href="{{ route('service.edit', encrypt($data->id)) }}"
