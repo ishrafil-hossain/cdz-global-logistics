@@ -36,7 +36,7 @@ class ServiceController extends Controller
     }
 
 
-    // http://127.0.0.1:8000/api/search?search=dolorum
+    // https://cdzadmin.constructionaidltd.com/api/search?search=dolorum
 
     public function search(Request $request)
     {

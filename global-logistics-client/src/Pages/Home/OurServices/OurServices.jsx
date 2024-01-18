@@ -1,48 +1,17 @@
-import { Link } from "react-router-dom";
 import OurService from "../OurService/OurService";
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 import { RotatingLines } from 'react-loader-spinner'
 
-import { Autoplay, Navigation } from 'swiper/modules';
+import { Autoplay,Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
+
+import { AiOutlineArrowLeft, AiOutlineArrowRight } from "react-icons/ai";
 
 
 const OurServices = () => {
     const { search, services, loading } = useContext(ServiceContext)
-    const [slidesPerView, setSlidesPerView] = useState(3);
-    const [spaceBetween, setSpaceBetween] = useState(100);
-    const scrollToTop = () => {
-        window.scrollTo(0, 0)
-    }
-
-    const handleResize = () => {
-        // Adjust slidesPerView based on window width
-        if (window.innerWidth <= 600) {
-            setSlidesPerView(1);
-            setSpaceBetween(30)
-        }
-        else if (window.innerWidth <= 1024) {
-            setSlidesPerView(2);
-            setSpaceBetween(50)
-          }
-        else {
-            setSlidesPerView(3);
-            setSpaceBetween(100)
-        }
-      };
-    
-      // Add event listener for window resize
-      useEffect(() => {
-        window.addEventListener('resize', handleResize);
-        handleResize(); // Call the function once to set initial value
-        return () => {
-          window.removeEventListener('resize', handleResize);
-        };
-      }, []);
 
     return (
         <div className="mb-5 md:px-20 pt-10 md:pt-20 container mx-auto">
@@ -51,7 +20,7 @@ const OurServices = () => {
                     <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>What We Do</span>
                 </div>
                 <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">Complete Logistics Solution</h1>
-                
+
                 {
                     loading && <div className="flex justify-center mt-2 md:mt-10">
                         <RotatingLines
@@ -63,46 +32,74 @@ const OurServices = () => {
                             animationDuration="0.75"
                             ariaLabel="rotating-lines-loading"
                             wrapperStyle={{}}
-                            wrapperClass=""
-                        />
+                            wrapperClass=""/>
                     </div>
                 }
             </div>
 
-            <Swiper
-                slidesPerView={slidesPerView}
-                spaceBetween={spaceBetween}
-                autoplay={{
-                    delay: 1000,
-                    disableOnInteraction: false,
-                }}
-                loop={true}
-                navigation={true}
-                modules={[Autoplay, Navigation]}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-20 px-5 md:px-0"
-                style={{ '--swiper-navigation-color': '#FF0000'}}
-            >
-                {
-                    services
-                        ?.filter((item) => {
-                            return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search)
-                        }).
-                        map((service, index) => (
-                            <SwiperSlide key={index}>
-                                <OurService
-                                    service={service}
-                                ></OurService>
-                            </SwiperSlide>
-                        ))
-                }
-                {
-                    services && services.length > 0 && services.filter((item) => {
-                        return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search);
-                    }).length === 0 && (
-                        <p className=" text-red-500 text-lg text-center">Your targeted service is not found</p>
-                    )
-                }
-            </Swiper>
+            <div className="relative">
+                <button
+                    className='absolute !left-5 md:!-left-14 swiper-button-prev !text-[#DA2128] rounded-full !text-7xl p-1'
+                >
+                    <AiOutlineArrowLeft />
+                </button>
+                <button
+                    className='absolute !right-5 md:!-right-14 swiper-button-next !text-[#DA2128] rounded-full !text-7xl p-1'
+                >
+                    <AiOutlineArrowRight />
+                </button>
+
+                <div>
+                    <Swiper
+                        loop={true}
+                        slidesPerView={3}
+                        spaceBetween={80}
+                        autoplay={{
+                            delay: 1000,
+                            disableOnInteraction: false,
+                        }}
+                        breakpoints={{
+                            0: {
+                                slidesPerView: 1,
+                            },
+                            668: {
+                                slidesPerView: 2,
+                            },
+                            1024: {
+                                slidesPerView: 3,
+                            },
+                        }}
+                        pagination={true}
+                        navigation={{
+                            nextEl: '.swiper-button-next',
+                            prevEl: '.swiper-button-prev',
+                        }}
+                        modules={[Navigation, Autoplay]}
+                        className="mySwiper"
+                    >
+                        {
+                            services
+                                ?.filter((item) => {
+                                    return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search)
+                                }).
+                                map((service, index) => (
+                                    <SwiperSlide key={index}>
+                                        <OurService
+                                            service={service}
+                                        ></OurService>
+                                    </SwiperSlide>
+                                ))
+                        }
+                        {
+                            services && services.length > 0 && services.filter((item) => {
+                                return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search);
+                            }).length === 0 && (
+                                <p className=" text-red-500 text-lg text-center">Your targeted service is not found. Try again</p>
+                            )
+                        }
+                    </Swiper>
+                </div>
+            </div>
         </div>
     );
 };
