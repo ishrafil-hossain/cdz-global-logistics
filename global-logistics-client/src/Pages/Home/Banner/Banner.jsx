@@ -27,7 +27,12 @@ const Banner = () => {
                 pagination={false}
                 mousewheel={true}
                 keyboard={true}
-                autoplay={true}
+                autoplay={
+                    {
+                        delay: 2500,
+                        pauseOnMouseEnter: true
+                    }
+                }
                 modules={[Autoplay, Navigation, Pagination, Mousewheel, Keyboard]}
             >
                 {
@@ -48,7 +53,7 @@ const Banner = () => {
                                         </div>
 
                                         <div className='mt-3'>
-                                            <p className='text-xs text-justify md:text-lg break-all w-[90%] md:w-2/3'>{item?.sub_title}</p>
+                                            <p className='text-xs text-justify md:text-lg  w-[90%] md:w-[70%]'>{item?.sub_title}</p>
                                         </div>
                                     </div>
                                     <div className="inline-block mt-5">
