@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import ServiceInfo from '../ServiceInfo/ServiceInfo';
 
 const ServiceDetails = ({ services }) => {
-    const { main_title, short_description, hover_description } = services
+    const { main_title, sub_title, service_list_title, image } = services
     const serviceInfo = services?.parent_servicemodel;
     const scrollToTop = () => {
         window.scrollTo(0, 0)
@@ -22,15 +22,12 @@ const ServiceDetails = ({ services }) => {
                 {/* service info section  */}
                 <div className='px-5 md:px-0 ml-0 md:ml-20'>
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
-                        <p className='mb-3'>{short_description}</p>
-                        <p>{hover_description}</p>
+                        <p className='mb-3'>{sub_title}</p>
                     </div>
 
                     <div>
-                        <h2 className='text-lg font-semibold mb-2 md:mb-5'>{
-                            main_title === 'Customers clearance solutions' ? <p className='text-bold text-sm'>We are successfully handling the types of commodities listed below, reducing the complexity of customs procedures.</p> :
-                                'Service Includes'
-                        }</h2>
+                        <h2 className='text-base font-semibold mb-2 md:mb-5'>{service_list_title}</h2>
+
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                             {
                                 serviceInfo?.map((info, index) => <ServiceInfo key={index} info={info}>
@@ -45,7 +42,7 @@ const ServiceDetails = ({ services }) => {
 
                 {/* image section  */}
                 <div className='h-[200px] md:h-[400px] lg:h-auto' style={{
-                    backgroundImage: `url('https://cdzadmin.constructionaidltd.com/images/service_image/${services?.image}')`,
+                    backgroundImage: `url('https://cdzadmin.constructionaidltd.com/images/service_image/${image}')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat'

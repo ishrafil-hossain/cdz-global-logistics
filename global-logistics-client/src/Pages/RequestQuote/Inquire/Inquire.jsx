@@ -48,7 +48,7 @@ const Inquire = ({ quote }) => {
                 {/* <h4 className='text-xl md:text-4xl text-[#DA2128] font-extrabold mt-2 md:mt-5'>{quote.phone} </h4> */}
                 <a href={`tell:${quote?.phone}`} className="text-xl md:text-4xl text-[#DA2128] font-bold"> {quote?.phone}</a>
                 <p className='text-xs md:text-base md:mt-3'>Or write to us: <a href={`mailto:${quote?.email}`}>Email: {quote?.email}</a></p>
-                
+
             </div>
 
             {/* Inquire Body  */}
