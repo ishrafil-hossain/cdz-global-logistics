@@ -66,7 +66,7 @@ class ServiceController extends Controller
             'servicetitle' => $service,
         ]);
     }
- 
+
     public function homeIndex()
     {
         $allData = HomeSection::orderBy('id', 'desc')->take(3)->get();
@@ -195,7 +195,7 @@ class ServiceController extends Controller
     }
 
     //api for mail
-   
+
     public function send(Request $request)
     {
         try {
@@ -227,8 +227,8 @@ class ServiceController extends Controller
             ], 500);
         }
     }
-    
-    
+
+
 
 
 
