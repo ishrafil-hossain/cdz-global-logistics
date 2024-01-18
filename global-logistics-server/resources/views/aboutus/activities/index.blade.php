@@ -86,12 +86,22 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6">
-                                                <label class="form-label">Information Five<span class="text-danger">*</span></label>
-                                                <input type="text" name="info_five" class="form-control" required>
+                                                <label class="form-label">Information Five</label>
+                                                <input type="text" name="info_five" class="form-control">
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label">Information Six<span class="text-danger">*</span></label>
-                                                <input type="text" name="info_six" class="form-control" required>
+                                                <label class="form-label">Information Six</label>
+                                                <input type="text" name="info_six" class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Information seven</label>
+                                                <input type="text" name="info_seven" class="form-control">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Information Eight</label>
+                                                <input type="text" name="info_eight" class="form-control">
                                             </div>
                                         </div>
                                         <br>
@@ -143,6 +153,8 @@
                                 <th>Info Four</th>
                                 <th>Info Five</th>
                                 <th>Info Six</th>
+                                <th>Info Seven</th>
+                                <th>Info Eight</th>
                                 <th>Meta Keywords</th>
                                 <th>Action</th>
                             </tr>
@@ -159,6 +171,8 @@
                                 <td>{{ $data->info_four }}</td>
                                 <td>{{ $data->info_five }}</td>
                                 <td>{{ $data->info_six }}</td>
+                                <td>{{ $data->info_seven }}</td>
+                                <td>{{ $data->info_eight }}</td>
                                 <td>{{ $data->metaKeywords }}</td>
                                 <td class="d-flex">
                                     <a class="btn btn-primary me-1" href="{{ route('activities.edit', encrypt($data->id)) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">

@@ -363,8 +363,7 @@ class AboutUsController extends Controller
             'info_two' => 'required',
             'info_three' => 'required',
             'info_four' => 'required',
-            'info_five' => 'required',
-            'info_six' => 'required',
+          
 
         ]);
 
@@ -379,6 +378,9 @@ class AboutUsController extends Controller
             'info_four' => $request->info_four,
             'info_five' => $request->info_five,
             'info_six' => $request->info_six,
+            'info_seven' => $request->info_seven,
+            'info_eight' => $request->info_eight,
+          
 
             //for seo
             'pageTitle' => $request->pageTitle,
@@ -412,6 +414,9 @@ class AboutUsController extends Controller
             'info_four' => $request->info_four,
             'info_five' => $request->info_five,
             'info_six' => $request->info_six,
+            'info_seven' => $request->info_seven,
+            'info_eight' => $request->info_eight,
+          
 
             //for seo
             'pageTitle' => $request->pageTitle,

@@ -62,39 +62,53 @@
 
                         <div class="col-6">
                             <label class="form-label">Information One<span class="text-danger">*</span></label>
-                            <input type="text" name="info_one" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditActivities->info_one }}">
+                            <input type="text" name="info_one" class="form-control"  required value="{{ $EditActivities->info_one }}">
 
                         </div>
 
                         <div class="col-6">
                             <label class="form-label">Information Two<span class="text-danger">*</span></label>
-                            <input type="text" name="info_two" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditActivities->info_two }}">
+                            <input type="text" name="info_two" class="form-control" required value="{{ $EditActivities->info_two }}">
                         </div>
                     </div>
                     <div class="row">
 
                         <div class="col-6">
                             <label class="form-label">Information Three<span class="text-danger">*</span></label>
-                            <input type="text" name="info_three" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditActivities->info_three }}">
+                            <input type="text" name="info_three" class="form-control" required value="{{ $EditActivities->info_three }}">
 
                         </div>
 
                         <div class="col-6">
                             <label class="form-label">Information Four<span class="text-danger">*</span></label>
-                            <input type="text" name="info_four" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditActivities->info_four }}">
+                            <input type="text" name="info_four" class="form-control" required value="{{ $EditActivities->info_four }}">
                         </div>
                     </div>
                     <div class="row">
 
                         <div class="col-6">
-                            <label class="form-label">Information Five<span class="text-danger">*</span></label>
-                            <input type="text" name="info_five" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditActivities->info_five }}">
+                            <label class="form-label">Information Five</label>
+                            <input type="text" name="info_five" class="form-control"  value="{{ $EditActivities->info_five }}">
 
                         </div>
 
                         <div class="col-6">
-                            <label class="form-label">Information Six<span class="text-danger">*</span></label>
-                            <input type="text" name="info_six" class="form-control" placeholder="Prvide internation Standred services" required value="{{ $EditActivities->info_six }}">
+                            <label class="form-label">Information Six</label>
+                            <input type="text" name="info_six" class="form-control" value="{{ $EditActivities->info_six }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-6">
+                            <label class="form-label">Information Seven</label>
+                            <input type="text" name="info_seven" class="form-control" value="{{ $EditActivities->info_seven }}">
+
+                        </div>
+
+                        <div class="col-6">
+                            <label class="form-label">Information Eight</label>
+                            <input type="text" name="info_eight" class="form-control" value="{{ $EditActivities->info_eight }}">
                         </div>
                     </div>
 

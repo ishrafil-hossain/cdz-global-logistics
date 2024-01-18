@@ -72,7 +72,7 @@ Route::middleware([
 
 
     //company activities
-    Route::get('activities./index', [AboutUsController::class, 'activitiesIndex'])->name('activities.index');
+    Route::get('activities/index', [AboutUsController::class, 'activitiesIndex'])->name('activities.index');
     Route::post('activities/store', [AboutUsController::class, 'activitiesStore'])->name('activities.store');
     Route::get('activities/edit/{id}', [AboutUsController::class, 'activitiesedit'])->name('activities.edit');
     Route::post('activities/update', [AboutUsController::class, 'activitiesupdate'])->name('activities.update');

@@ -21,8 +21,11 @@ return new class extends Migration
             $table->string('info_two');
             $table->string('info_three');
             $table->string('info_four');
-            $table->string('info_five');
-            $table->string('info_six');
+            $table->string('info_five')->nullable();
+            $table->string('info_six')->nullable();
+            $table->string('info_seven')->nullable();
+            $table->string('info_eight')->nullable();
+            
             $table->string('pageTitle')->nullable();
             $table->string('metaDescription')->nullable();
             $table->string('metaKeywords')->nullable();
