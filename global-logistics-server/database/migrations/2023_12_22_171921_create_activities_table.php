@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('activities', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('short_des');
+            $table->text('short_des');
             $table->string('info_one');
             $table->string('info_two');
             $table->string('info_three');
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('info_six')->nullable();
             $table->string('info_seven')->nullable();
             $table->string('info_eight')->nullable();
-            
+
             $table->string('pageTitle')->nullable();
             $table->string('metaDescription')->nullable();
             $table->string('metaKeywords')->nullable();
