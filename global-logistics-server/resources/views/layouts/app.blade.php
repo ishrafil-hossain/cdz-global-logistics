@@ -21,7 +21,7 @@
 <div id="layoutSidenav">
 @include('layouts.sidebar')
     <div id="layoutSidenav_content">
-        <main class="" style="background-color: #EDEBFE">
+        <main>
           @yield('content')
         </main>
      @include('layouts.footer')
