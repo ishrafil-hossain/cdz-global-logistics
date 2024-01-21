@@ -25,7 +25,7 @@ const Footer = () => {
                         <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} alt="cdd_global_logistics_logo" />
                     </Link>
                     <h2 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h2>
-                    <p className="mt-3">Ensure Consistece, Compliance Trade Activities.</p>
+                    <p className="mt-3">Ensure Consistence, Compliance Trade Activities.</p>
                     <div className="flex items-center mt-5 md:mt-10">
                         <CommonButton name={'Get Quote'} path="/request-quote"></CommonButton>
                     </div>

@@ -14,9 +14,9 @@ const WorkFlow = () => {
             {/*Start Work Flow Title section */}
             <div className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">
                 <div className="flex justify-center">
-                    <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>How We Work</span>
+                    <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-lg font-bold'>How We Care</span>
                 </div>
-                <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">CDZ Logistics Work Flow Process</h1>
+                <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">CDZ Logistics Work Flow</h1>
             </div>
             {/*End Work Flow Title section */}
 
@@ -32,10 +32,9 @@ const WorkFlow = () => {
                     {/* 1. Global Supplier  */}
                     <div className='mx-auto relative h-48 bg-gradient-to-r from-white from-50%'>
                         <img className='h-[140px]' src={warehouse} alt="" />
-                        <div className='loader absolute top-20 md:left-36 lg:-right-20 hidden md:block'></div>
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>1</span>
                         <div className='flex justify-between items-center relative'>
-                            <p className='text-sm mt-3 ml-4 md:ml-0'>Global Supplier</p>
+                            <p className='text-sm mt-3 ml-4 md:ml-0 whitespace-nowrap'>Global Supplier</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded ml-7 md:ml-2"></hr>
@@ -44,10 +43,9 @@ const WorkFlow = () => {
                     {/* 2. Destination Port */}
                     <div className='mx-auto relative h-48'>
                         <img className='h-[140px]' src={destinationPort} alt="" />
-                        <div className='loader absolute top-20 md:left-[134px] lg:-right-20 hidden md:block'></div>
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>2</span>
                         <div className='flex justify-between items-center relative'>
-                            <p className='text-sm mt-3 ml-7'>Destination Port</p>
+                            <p className='text-sm mt-3 ml-7 whitespace-nowrap'>Destination Port</p>
                             <img className='mt-3 absolute -right-12 hidden lg:block' src={arrow} alt="" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
@@ -56,10 +54,9 @@ const WorkFlow = () => {
                     {/* 3. Custom Clearance */}
                     <div className='mx-auto relative h-48'>
                         <img className='h-[140px]' src={customClearance} alt="" />
-                        <div className='loader absolute top-20 md:left-[152px] lg:-right-20 hidden md:block'></div>
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold ml-4 md:ml-0'>3</span>
                         <div className='flex justify-between items-center relative'>
-                            <p className='text-sm mt-3 ml-7'>Custom Clearance</p>
+                            <p className='text-sm mt-3 ml-7 whitespace-nowrap'>Customs Clearance</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
@@ -68,24 +65,22 @@ const WorkFlow = () => {
                     {/* 4. CDZ Warehouse */}
                     <div className='mx-auto relative h-48'>
                         <img className='h-[140px]' src={cdzWarehouse} alt="" />
-                        <div className='loader absolute top-20 md:left-[152px] lg:-right-20 hidden md:block'></div>
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>4</span>
                         <div className='flex justify-between items-center relative'>
-                            <p className='text-sm mt-3 ml-7'>CDZ Warehouse</p>
+                            <p className='text-sm mt-3 ml-7 whitespace-nowrap'>CDZ Warehouse</p>
                             <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
-                    {/* 5. Customer Door */}
+                    {/* 5. Delivery At Your Doorsteps */}
                     <div className='mx-auto relative h-48'>
-                        <img className='h-[140px]' src={customerDoor} alt="" />
+                        <img className='h-[140px] md:ml-3' src={customerDoor} alt="" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>5</span>
                         <div>
-                            <p className='text-sm mt-3 text-center'>Customer Door</p>
+                            <p className='text-sm mt-3 text-center whitespace-nowrap'>Delivery At Your Doorsteps</p>
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
-
                     </div>
                 </div>
             </div>

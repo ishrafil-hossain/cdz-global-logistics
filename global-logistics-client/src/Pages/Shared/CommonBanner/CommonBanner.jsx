@@ -10,7 +10,7 @@ const CommonBanner = ({ name, path }) => {
     }
 
     return (
-        <div className='bg-no-repeat bg-cover' style={{ backgroundImage: `url(${imageUrl})` }}>
+        <div className='bg-no-repeat bg-center' style={{ backgroundImage: `url(${imageUrl})` }}>
             <div className='bg-black/50 text-white'>
                 <div className="px-5 md:px-20 py-14 container mx-auto">
                     <h2 className='text-lg md:text-4xl 2xl:text-5xl md:mb-5 font-semibold'>{title}</h2>
