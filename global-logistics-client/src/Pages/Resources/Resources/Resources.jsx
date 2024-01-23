@@ -1,7 +1,6 @@
 import React, { useContext, useState } from 'react';
 import CommonBanner from '../../Shared/CommonBanner/CommonBanner';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import './Resources.css';
+import { Link, Outlet } from 'react-router-dom';
 import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const Resources = () => {
@@ -19,8 +18,6 @@ const Resources = () => {
         setProfile(false)
     }
 
-    const pr = profile ? "active" : "inactive";
-    const br = brochure ? "active" : "inactive";
     return (
         <div>
             <CommonBanner name={resources} path="ResourceBanner"></CommonBanner>
@@ -51,7 +48,4 @@ const Resources = () => {
 };
 
 export default Resources;
-
-
-// https://api.npoint.io/03263f8cd373019f4904
 

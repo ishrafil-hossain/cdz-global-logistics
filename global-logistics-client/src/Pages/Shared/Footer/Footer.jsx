@@ -33,15 +33,15 @@ const Footer = () => {
                     {/* social contact section  */}
                     <div className="flex text-3xl mt-4 md:mt-10">
                         <Link to={facebook}>
-                            <FaSquareFacebook className="mr-5" />
+                            <FaSquareFacebook className="mr-5 hover:text-[#DA2128]" />
                         </Link>
                         <Link to={linkedin}>
-                            <FaLinkedin className="mr-5" />
+                            <FaLinkedin className="mr-5 hover:text-[#DA2128]" />
                         </Link>
                         <ReactWhatsapp
                             number={whatsapp_number ? whatsapp_number : ''}
                             message={whatsapp_message ? whatsapp_message : ''}>
-                            <FaSquareWhatsapp />
+                            <FaSquareWhatsapp className="hover:text-[#DA2128]"/>
                         </ReactWhatsapp>
                     </div>
                 </div>

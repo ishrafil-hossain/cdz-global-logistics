@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 
 const GetTouch = ({ contactInfo }) => {
     const { office_address, office_phone_one, office_phone_two, office_mail, facebook, linkedin, whatsapp_number, whatsapp_message } = contactInfo
-    // console.log(contactInfo)
+    
     return (
         <div className="Get-Touch">
             {/* Get In Touch */}
@@ -20,7 +20,7 @@ const GetTouch = ({ contactInfo }) => {
 
             {/*Corporate Office Address  */}
             <div className="flex border-b border-stone-300 py-3 md:py-6">
-                <FaLocationDot className="text-[#DA2128] mt-2 text-2xl md:text-5xl" />
+                <FaLocationDot className="text-[#DA2128] mt-2 text-4xl md:text-5xl" />
                 <div className="ml-7 ">
                     <p className="text-base md:text-lg font-semibold">Corporate Office Address</p>
                     <p className="text-xs md:text-base">{office_address}</p>
@@ -51,10 +51,10 @@ const GetTouch = ({ contactInfo }) => {
                 <p className="text-lg font-semibold">Follow Us</p>
                 <div className="py-2 md:py-3 flex gap-2 text-4xl">
                     <Link to={facebook}>
-                        <FiFacebook className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
+                        <FiFacebook className="bg-[#EFEFEF] hover:bg-[#DA2128] hover:text-white p-2 rounded-full" />
                     </Link>
 
-                    <Link to={linkedin} className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full">
+                    <Link to={linkedin} className="bg-[#EFEFEF] hover:bg-[#DA2128] hover:text-white p-2 rounded-full">
                         <SlSocialLinkedin  className="text-lg"/>
                     </Link>
 
@@ -65,7 +65,7 @@ const GetTouch = ({ contactInfo }) => {
                         <ReactWhatsapp
                             number={whatsapp_number}
                             message={whatsapp_message}>
-                            <PiWhatsappLogo className="bg-[#EFEFEF] hover:bg-[#DA2128] p-2 rounded-full" />
+                            <PiWhatsappLogo className="bg-[#EFEFEF]  hover:bg-[#DA2128] hover:text-white p-2 rounded-full" />
                         </ReactWhatsapp>
                     }
                 </div>
