@@ -10,7 +10,7 @@ const Navbar = () => {
     const [open, setOpen] = useState(false);
 
     return (
-        <nav className="flex items-center md:justify-between flex-wrap px-5 md:px-20 py-4 md:py-2 container mx-auto">
+        <nav className="flex items-center md:justify-between flex-wrap px-5 lg:px-20 py-4 md:py-2 container mx-auto">
             <div className='flex items-center'>
                 <div className='flex'>
                     {/* logo  */}

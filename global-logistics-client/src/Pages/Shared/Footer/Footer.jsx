@@ -71,7 +71,7 @@ const Footer = () => {
                             <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
                         }
                     </div>
-                    <h4 className="text-xl font-semibold mb-1">Chattagram Office</h4>
+                    <h4 className="text-xl font-semibold mb-1">Chittagong Office</h4>
                     <hr className="w-[35%] mb-2 md:mb-4" />
                     {chattagramOffice &&
                         <div className="text-sm">
