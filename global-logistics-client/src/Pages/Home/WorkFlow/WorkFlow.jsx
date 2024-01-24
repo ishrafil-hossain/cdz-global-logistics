@@ -9,7 +9,7 @@ import curve from '../../../assets/images/work-flow/curve-line.svg'
 
 const WorkFlow = () => {
     return (
-        <div className="mb-5 px-5 md:px-20  md:py-20 text-xs md:text-lg relative container mx-auto">
+        <div className="mb-5 px-5 md:px-20 py-5 md:py-20 text-xs md:text-lg relative container mx-auto">
 
             {/*Start Work Flow Title section */}
             <div className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">

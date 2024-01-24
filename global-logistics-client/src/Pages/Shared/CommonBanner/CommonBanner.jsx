@@ -15,7 +15,7 @@ const CommonBanner = ({ name, path }) => {
 
             <img className="w-full h-40 md:h-72" src={imageUrl} alt="" />
 
-            <div className="container mx-auto px-20">
+            <div className="container mx-auto px-5 md:px-20">
                 <h2 className='absolute transform -translate-y-1/2 top-1/2 text-lg md:text-4xl 2xl:text-5xl text-white md:mb-5 font-semibold'>{title}</h2>
             </div>
         </div>
