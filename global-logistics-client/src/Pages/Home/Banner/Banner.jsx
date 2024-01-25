@@ -1,6 +1,7 @@
 import CommonButton from "../../Shared/CommonButton/CommonButton";
 import { useContext} from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import './Banner.css'
 
 // Import Swiper styles
 import 'swiper/css';
@@ -22,7 +23,7 @@ const Banner = () => {
                 loop={true}
                 cssMode={true}
                 navigation={false}
-                pagination={false}
+                pagination={true}
                 mousewheel={true}
                 keyboard={true}
                 autoplay={
