@@ -40,7 +40,7 @@ const Banner = () => {
                         <SwiperSlide key={item?.id}>
                             <div className="w-full h-[250px] sm:h-[300px] md:h-[500px] bg-black absolute opacity-50"></div>
                             <div>
-                                <img className="w-full h-[250px] sm:h-[300px] md:h-[500px]" src={`https://cdzadmin.constructionaidltd.com/images/${item?.banner}`} alt="" />
+                                <img className="w-full h-[250px] sm:h-[300px] md:h-[500px]" src={`http://127.0.0.1:8000/images/${item?.banner}`} alt="" />
                             </div>
 
                             <div className='container mx-auto relative'>

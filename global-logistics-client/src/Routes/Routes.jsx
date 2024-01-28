@@ -55,7 +55,7 @@ export const router = createBrowserRouter([
       {
         path: '/service/:title',
         element: <Services></Services>,
-        loader: ({ params }) => fetch(`https://cdzadmin.constructionaidltd.com/api/service/${params.title}`)
+        loader: ({ params }) => fetch(`http://127.0.0.1:8000/api/service/${params.title}`)
       },
 
       {

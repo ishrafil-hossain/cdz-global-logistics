@@ -25,7 +25,7 @@ const AuthorityMessage = () => {
                         <div className=' flex justify-between'>
                             <div className='flex items-center gap-3'>
                                 {/* Chairman Image  */}
-                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/chair/${chairman?.image}`} alt="" />
+                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`http://127.0.0.1:8000/images/chair/${chairman?.image}`} alt="" />
 
                                 {/* Chairman Name and Designation */}
                                 <div>
@@ -50,7 +50,7 @@ const AuthorityMessage = () => {
                         <div className=' flex justify-between'>
                             <div className='flex items-center gap-3'>
                                 {/* Managing Image  */}
-                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/md/${director?.image}`} alt="" />
+                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`http://127.0.0.1:8000/images/md/${director?.image}`} alt="" />
 
                                 {/* Managing Name and Designation */}
                                 <div>

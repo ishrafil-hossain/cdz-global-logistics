@@ -8,7 +8,7 @@ const CommonCard = ({ value, reverse, path }) => {
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-10 `}>
 
                 {/* img section*/}
-                <img className='w-full' src={`https://cdzadmin.constructionaidltd.com/images/aboutus/${path}/${image}`} alt="" />
+                <img className='w-full' src={`http://127.0.0.1:8000/images/aboutus/${path}/${image}`} alt="" />
 
                 {/* info section */}
                 <div className={`${reverse}`}>
