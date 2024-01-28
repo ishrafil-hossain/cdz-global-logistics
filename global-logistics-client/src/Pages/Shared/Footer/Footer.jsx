@@ -25,7 +25,7 @@ const Footer = () => {
                         <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} alt="cdd_global_logistics_logo" />
                     </Link>
                     <h2 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h2>
-                    <p className="mt-3">Ensure Consistence, Compliance Trade Activities.</p>
+                    <p className="mt-3">Ensure Consistency & Compliance Trade Activities.</p>
                     <div className="flex items-center mt-5 md:mt-10">
                         <CommonButton name={'Get Quote'} path="/request-quote"></CommonButton>
                     </div>
@@ -33,15 +33,15 @@ const Footer = () => {
                     {/* social contact section  */}
                     <div className="flex text-3xl mt-4 md:mt-10">
                         <Link to={facebook}>
-                            <FaSquareFacebook className="mr-5" />
+                            <FaSquareFacebook className="mr-5 hover:text-[#DA2128]" />
                         </Link>
                         <Link to={linkedin}>
-                            <FaLinkedin className="mr-5" />
+                            <FaLinkedin className="mr-5 hover:text-[#DA2128]" />
                         </Link>
                         <ReactWhatsapp
                             number={whatsapp_number ? whatsapp_number : ''}
                             message={whatsapp_message ? whatsapp_message : ''}>
-                            <FaSquareWhatsapp />
+                            <FaSquareWhatsapp className="hover:text-[#DA2128]"/>
                         </ReactWhatsapp>
                     </div>
                 </div>
@@ -62,7 +62,7 @@ const Footer = () => {
                     }
                 </div>
 
-                {/* Chattagram office section  */}
+                {/* Chattogram office section  */}
                 <div>
                     <div className="text-white mb-5 md:mb-14">
                         <p className="text-xs">Do you want to connect with us? Please mail</p>
@@ -71,7 +71,7 @@ const Footer = () => {
                             <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
                         }
                     </div>
-                    <h4 className="text-xl font-semibold mb-1">Chattagram Office</h4>
+                    <h4 className="text-xl font-semibold mb-1">Chattogram Office</h4>
                     <hr className="w-[35%] mb-2 md:mb-4" />
                     {chattagramOffice &&
                         <div className="text-sm">

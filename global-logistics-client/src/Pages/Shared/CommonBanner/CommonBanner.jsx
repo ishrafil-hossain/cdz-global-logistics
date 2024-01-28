@@ -1,4 +1,3 @@
-
 const CommonBanner = ({ name, path }) => {
     const { title, banner } = name || '';
     const imageUrl = path && banner
@@ -10,11 +9,14 @@ const CommonBanner = ({ name, path }) => {
     }
 
     return (
-        <div className='bg-no-repeat bg-center' style={{ backgroundImage: `url(${imageUrl})` }}>
-            <div className='bg-black/50 text-white'>
-                <div className="px-5 md:px-20 py-14 container mx-auto">
-                    <h2 className='text-lg md:text-4xl 2xl:text-5xl md:mb-5 font-semibold'>{title}</h2>
-                </div>
+
+        <div className='relative'>
+            <div className="w-full h-40 md:h-72 bg-black/50 absolute"></div>
+
+            <img className="w-full h-40 md:h-72" src={imageUrl} alt="" />
+
+            <div className="container mx-auto px-5 md:px-20">
+                <h2 className='absolute transform -translate-y-1/2 top-1/2 text-lg md:text-4xl 2xl:text-5xl text-white md:mb-5 font-semibold'>{title}</h2>
             </div>
         </div>
     );

@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom';
-import axios from 'axios';
 import CommonButton from "../../Shared/CommonButton/CommonButton";
-import { useContext, useEffect, useState } from 'react';
+import { useContext} from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import './Banner.css'
 
 // Import Swiper styles
 import 'swiper/css';
@@ -24,7 +23,7 @@ const Banner = () => {
                 loop={true}
                 cssMode={true}
                 navigation={false}
-                pagination={false}
+                pagination={true}
                 mousewheel={true}
                 keyboard={true}
                 autoplay={

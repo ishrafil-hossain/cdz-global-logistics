@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('designation');
             $table->string('image');
-            $table->string('message');
+            $table->text('message');
             $table->timestamps();
         });
     }

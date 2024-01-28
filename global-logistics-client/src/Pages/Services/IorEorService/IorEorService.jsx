@@ -45,6 +45,7 @@ const IorEorService = () => {
                 <div>
                     <div className='mb-5'>
                         <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>IOR/EOR Solutions</h2>
+                        <hr className='w-[30%] mx-auto mt-4 border border-[#DA2128]' />
                     </div>
 
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
@@ -56,12 +57,13 @@ const IorEorService = () => {
                 <div>
                     <div className='mb-5'>
                         <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>Role of an Importer of Record</h2>
+                        <hr className='w-[45%] mx-auto mt-4 border border-[#DA2128]' />
                     </div>
 
                     <div className='mb-5 md:mb-10 text-sm text-justify'>
-                        <p className='mb-3'>As IOR, CDZ plays an important role in controlling the import of banned substances and materials as well as in the payment of the correct customs duties - following the right tariff, and other fees to the government. As a result, IOR is accountable for importing and paying all related duties and fees on behalf of their clients.</p>
+                        <p className='mb-3'>As an IOR & EOR, CDZ plays an important role in controlling the import of banned substances and materials as well as in the payment of the correct customs duties - following the right tariff, and other fees to the government. As a result, IOR is accountable for importing and paying all related duties and fees on behalf of their clients.</p>
 
-                        <p className=''>As an IOR, CDZ obtains the necessary documentation from the exporter to import and clear the goods in the destination country.</p>
+                        <p className=''>As an IOR & EOR, CDZ obtains the necessary documentation from the exporter to import and clear the goods in the destination country.</p>
                     </div>
                 </div>
 
@@ -73,7 +75,7 @@ const IorEorService = () => {
                         <img className='w-[400px]' src={IORObjective} alt="" />
                     </div>
                     <h2 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h2>
-                    <hr className='w-[50%] border mt-1 mb-5 border-[#DA2128]' />
+                    <hr className='w-[58%] border mt-1 mb-5 border-[#DA2128]' />
                     <p className='mb-5 md:w-3/4'>CDZ Global Logistics Ltd. assists companies that do not have a corporate presence in Bangladesh, via the use of CDZ entity.</p>
                     <div>
                         {

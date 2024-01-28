@@ -109,7 +109,7 @@
         <!-- table -->
         <div class="card-body">
             <div class="table-responsive">
-                <table id="datatablesSimple" class="table table-bordered">
+                <table id="datatablesSimple" class="table table-striped table-bordered">
                     <thead>
                         <tr class="text-capitalize">
                             <th>SL</th>

@@ -9,7 +9,7 @@ const Activities = () => {
         <div className="px-5 md:px-20 my-5 md:my-12 container mx-auto">
 
             {/* Activities Title  */}
-            <div className="pb-5 md:pb-12 ms-5 md:ms-0 text-center">
+            <div className="pb-3 md:pb-10 ms-5 md:ms-0 text-center">
                 <div className="flex justify-center">
                     <span className='px-5 py-1 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-[#FF2929] text-xs md:text-sm font-bold'>What We Do</span>
                 </div>
@@ -18,8 +18,7 @@ const Activities = () => {
 
             {/* Activities body  */}
             <div>
-                <h4 className='text-base md:text-xl font-bold'>COMPANY ACTIVITIES </h4>
-                <p className='text-base mt-3 mb-3 text-justify'>{activities?.short_des?.slice(0, 513)}</p>
+                <p className='text-base mb-3 text-justify'>{activities?.short_des?.slice(0, 513)}</p>
 
                 <p className='text-base mt-3 mb-10 text-justify'>{activities?.short_des?.slice(513, 764)}</p>
 

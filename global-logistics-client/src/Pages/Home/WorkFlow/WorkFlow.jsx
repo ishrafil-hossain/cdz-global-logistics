@@ -9,12 +9,12 @@ import curve from '../../../assets/images/work-flow/curve-line.svg'
 
 const WorkFlow = () => {
     return (
-        <div className="mb-5 px-5 md:px-20  md:py-20 text-xs md:text-lg relative container mx-auto">
+        <div className="mb-5 px-5 md:px-20 py-5 md:py-20 text-xs md:text-lg relative container mx-auto">
 
             {/*Start Work Flow Title section */}
             <div className="pb-7 md:pb-12 ms-5 md:ms-0 text-center">
                 <div className="flex justify-center">
-                    <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-lg font-bold'>How We Care</span>
+                    <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>How We Care</span>
                 </div>
                 <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">CDZ Logistics Work Flow</h1>
             </div>
@@ -73,12 +73,12 @@ const WorkFlow = () => {
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
-                    {/* 5. Delivery At Your Doorsteps */}
+                    {/* 5. Delivery At Your Doorstep */}
                     <div className='mx-auto relative h-48'>
                         <img className='h-[140px] md:ml-3' src={customerDoor} alt="" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>5</span>
                         <div>
-                            <p className='text-sm mt-3 text-center whitespace-nowrap'>Delivery At Your Doorsteps</p>
+                            <p className='text-sm mt-3 text-center whitespace-nowrap'>Delivery at Your Doorstep</p>
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
