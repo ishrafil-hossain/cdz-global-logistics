@@ -6,6 +6,7 @@ use App\Models\AboutUsbanner;
 use App\Models\Activities;
 use App\Models\Authority;
 use App\Models\Chairman;
+use App\Models\ExcellenceCdz;
 use App\Models\Faqs;
 use App\Models\Goal;
 use App\Models\Mission;
@@ -275,7 +276,7 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title' => 'required',
-          
+
             'banner' => 'required',
         ]);
         // Check if an image is provided for 'banner'
@@ -289,7 +290,7 @@ class AboutUsController extends Controller
         AboutUsbanner::create([
 
             'title' => $request->title,
-          
+
             'banner' => $fileNamebanner,
 
             'pageTitle' => $request->pageTitle,
@@ -314,7 +315,7 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title' => $request->title,
-          
+
             //for seo
             'pageTitle' => $request->pageTitle,
             'metaDescription' => $request->metaDescription,
@@ -363,7 +364,7 @@ class AboutUsController extends Controller
             'info_two' => 'required',
             'info_three' => 'required',
             'info_four' => 'required',
-          
+
 
         ]);
 
@@ -380,7 +381,7 @@ class AboutUsController extends Controller
             'info_six' => $request->info_six,
             'info_seven' => $request->info_seven,
             'info_eight' => $request->info_eight,
-          
+
 
             //for seo
             'pageTitle' => $request->pageTitle,
@@ -416,7 +417,7 @@ class AboutUsController extends Controller
             'info_six' => $request->info_six,
             'info_seven' => $request->info_seven,
             'info_eight' => $request->info_eight,
-          
+
 
             //for seo
             'pageTitle' => $request->pageTitle,
@@ -737,7 +738,7 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title'         => 'required',
-          
+
             'banner'        => 'required',
             'phone'         => 'required',
             'email'         => 'required',
@@ -757,7 +758,7 @@ class AboutUsController extends Controller
         RequestQuote::create([
 
             'title'         => $request->title,
-          
+
             'banner'        => $requestNamebanner,
             'phone'         => $request->phone,
             'email'         => $request->email,
@@ -781,7 +782,7 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title'         => $request->title,
-          
+
             'phone'         => $request->phone,
             'email'         => $request->email,
         ];
@@ -819,7 +820,7 @@ class AboutUsController extends Controller
         $request->validate([
 
             'title'                        => 'required',
-   
+
             'banner'                       => 'required',
 
 
@@ -837,7 +838,7 @@ class AboutUsController extends Controller
         Faqs::create([
 
             'title'                         => $request->title,
-           
+
             'banner'                        => $fileNamebanner,
 
         ]);
@@ -856,7 +857,7 @@ class AboutUsController extends Controller
 
         $updateData = [
             'title'         => $request->title,
-          
+
 
         ];
 
@@ -874,6 +875,135 @@ class AboutUsController extends Controller
     public function faqsDestroy(Request $request)
     {
         Faqs::destroy($request->faqs_delete_id);
+
+        return back()->with('success', 'Deleted successfully');
+    }
+
+
+    // Excellence at cdz
+
+    public function excellenceIndex()
+    {
+        $excellenceData = ExcellenceCdz::latest()->get();
+        return view("aboutus.excellence.index", [
+            'excellenceData' => $excellenceData,
+        ]);
+    }
+
+    public function excellenceStore(Request $request)
+    {
+        $request->validate([
+
+            'title' => 'required',
+            'banner' => 'required',
+            'banner_title' => 'required',
+            'top_image' => 'required',
+            'info_one' => 'required',
+            'info_two' => 'required',
+            'info_three' => 'required',
+            'info_four' => 'required',
+            'info_five' => 'required',
+
+        ]);
+
+        // banner
+        if ($request->hasFile('banner')) {
+            $fileNamebanner = time() . '.' . $request->banner->getClientOriginalExtension();
+            $request->banner->move(public_path('images/excellenceBanner'), $fileNamebanner);
+        } else {
+            $fileNamebanner = null;
+        }
+        // top image
+        if ($request->hasFile('top_image')) {
+            $fileNametop = time() . '.' . $request->top_image->getClientOriginalExtension();
+            $request->top_image->move(public_path('images/excellenceTopimage'), $fileNametop);
+        } else {
+            $fileNametop = null;
+        }
+
+        ExcellenceCdz::create([
+
+            'title'  => $request->title,
+            'banner_title'  => $request->banner_title,
+            'banner' => $fileNamebanner,
+            'top_image' => $fileNametop,
+
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+            'info_three' => $request->info_three,
+            'info_four' => $request->info_four,
+            'info_five' => $request->info_five,
+            'info_six' => $request->info_six,
+            'info_seven' => $request->info_seven,
+            'info_eight' => $request->info_eight,
+            'info_nine' => $request->info_nine,
+            'info_ten' => $request->info_ten,
+
+
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
+
+
+        ]);
+
+        return back()->with('success', 'Data created successfully');
+    }
+
+    public function excellenceedit($id)
+    {
+        $EditexcellenceValues = ExcellenceCdz::findOrFail(decrypt($id));
+        return view('aboutus.excellence.edit', compact('EditexcellenceValues'));
+    }
+
+    public function excellenceupdate(Request $request)
+    {
+        $excellenceUpdate = ExcellenceCdz::find($request->excellence_update_id);
+
+        $updateData = [
+            'title'         => $request->title,
+            'banner_title'         => $request->banner_title,
+            'info_one' => $request->info_one,
+            'info_two' => $request->info_two,
+            'info_three' => $request->info_three,
+            'info_four' => $request->info_four,
+            'info_five' => $request->info_five,
+            'info_six' => $request->info_six,
+            'info_seven' => $request->info_seven,
+            'info_eight' => $request->info_eight,
+            'info_nine' => $request->info_nine,
+            'info_ten' => $request->info_ten,
+
+
+            //for seo
+            'pageTitle' => $request->pageTitle,
+            'metaDescription' => $request->metaDescription,
+            'metaKeywords' => $request->metaKeywords,
+            'metaAuthor' => $request->metaAuthor,
+
+
+        ];
+
+        if ($request->hasFile('banner')) {
+            $updateData['banner'] = time() . '.' . $request->banner->getClientOriginalExtension();
+
+            $request->banner->move(public_path('images/excellenceBanner'), $updateData['banner']);
+        }
+        
+        if ($request->hasFile('top_image')) {
+            $updateData['top_image'] = time() . '.' . $request->top_image->getClientOriginalExtension();
+
+            $request->top_image->move(public_path('images/excellenceTopimage'), $updateData['top_image']);
+        }
+        $excellenceUpdate->update($updateData);
+
+        return back()->with('success', 'Update successfully');
+    }
+    public function excellencedestroy(Request $request)
+    {
+        ExcellenceCdz::destroy($request->excellence_delete_id);
 
         return back()->with('success', 'Deleted successfully');
     }

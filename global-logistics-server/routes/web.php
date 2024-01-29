@@ -24,7 +24,6 @@ Route::get('/', [AdminController::class, 'Dashboardindex']);
 Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
 
-
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
@@ -99,6 +98,13 @@ Route::middleware([
     Route::post('goal/update', [AboutUsController::class, 'goalupdate'])->name('goal.update');
     Route::delete('goal/delete', [AboutUsController::class, 'goaldestroy'])->name('goal.delete');
 
+    //excellence CDZ
+    Route::get('excellence/index', [AboutUsController::class, 'excellenceIndex'])->name('excellence.index');
+    Route::post('excellence/store', [AboutUsController::class, 'excellenceStore'])->name('excellence.store');
+    Route::get('excellence/edit/{id}', [AboutUsController::class, 'excellenceedit'])->name('excellence.edit');
+    Route::post('excellence/update', [AboutUsController::class, 'excellenceupdate'])->name('excellence.update');
+    Route::delete('excellence/delete', [AboutUsController::class, 'excellencedestroy'])->name('excellence.delete');
+
     //Request a Quote
     Route::get('requestquote/index', [AboutUsController::class, 'requestquoteIndex'])->name('requestquote.index');
     Route::post('requestquote/store', [AboutUsController::class, 'requestquoteStore'])->name('requestquote.store');
@@ -158,10 +164,6 @@ Route::middleware([
     Route::get('chattogram/edit/{id}', [ContactController::class, 'chattogramedit'])->name('chattogram.edit');
     Route::post('chattogram/update', [ContactController::class, 'chattogramupdate'])->name('chattogram.update');
     Route::delete('chattogram/delete', [ContactController::class, 'chattogramdestroy'])->name('chattogram.delete');
-
-
-
-
 
     //profile seeting
     Route::get('profile/index', [UserProfileController::class, 'show'])->name('profile.index');

@@ -46,6 +46,7 @@
                         <a class="nav-link" href="{{ route('mission.index') }}">Our Mission</a>
                         <a class="nav-link" href="{{ route('vision.index') }}">Our Vision</a>
                         <a class="nav-link" href="{{ route('goal.index') }}">Our Goal</a>
+                        <a class="nav-link" href="{{ route('excellence.index') }}">Excellence CDZ</a>
                         <a class="nav-link" href="{{ route('requestquote.index') }}">Request A Quote</a>
                         <a class="nav-link" href="{{ route('faqs.index') }}">FAQ'S</a>
 

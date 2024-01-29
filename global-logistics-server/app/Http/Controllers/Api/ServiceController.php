@@ -21,6 +21,7 @@ use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactUs;
+use App\Models\ExcellenceCdz;
 use App\Models\Faqs;
 
 class ServiceController extends Controller
@@ -263,4 +264,17 @@ class ServiceController extends Controller
             'faqsData' => $faqsData,
         ]);
     }
+
+    public function excellenceIndex()
+    {
+
+        $excellenceData = ExcellenceCdz::latest()->first();
+
+        return response()->json([
+            'success' => true,
+            'excellenceData' => $excellenceData,
+        ]);
+    }
+
+
 }

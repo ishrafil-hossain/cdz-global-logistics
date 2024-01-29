@@ -121,7 +121,6 @@ class ServiceController extends Controller
            'metaDescription' => $request->metaDescription,
            'metaKeywords' => $request->metaKeywords,
            'metaAuthor' => $request->metaAuthor,
-
         ];
     
         if ($request->hasFile('icon')) {
