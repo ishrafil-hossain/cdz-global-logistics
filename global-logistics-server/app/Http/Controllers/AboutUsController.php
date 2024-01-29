@@ -896,6 +896,7 @@ class AboutUsController extends Controller
 
             'title' => 'required',
             'banner' => 'required',
+            'main_title' => 'required',
             'banner_title' => 'required',
             'top_image' => 'required',
             'info_one' => 'required',
@@ -925,6 +926,7 @@ class AboutUsController extends Controller
 
             'title'  => $request->title,
             'banner_title'  => $request->banner_title,
+            'main_title'  => $request->main_title,
             'banner' => $fileNamebanner,
             'top_image' => $fileNametop,
 
@@ -965,6 +967,7 @@ class AboutUsController extends Controller
         $updateData = [
             'title'         => $request->title,
             'banner_title'         => $request->banner_title,
+            'main_title'         => $request->main_title,
             'info_one' => $request->info_one,
             'info_two' => $request->info_two,
             'info_three' => $request->info_three,

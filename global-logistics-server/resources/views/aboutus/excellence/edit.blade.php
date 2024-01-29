@@ -74,6 +74,15 @@
                     </div>
                     <div class="row">
 
+                        <div class="col-12">
+                            <label class="form-label">Main Title<span class="text-danger">*</span></label>
+                            <input type="text" name="main_title" class="form-control"  required value="{{ $EditexcellenceValues->main_title }}">
+
+                        </div>
+
+                    </div>
+                    <div class="row">
+
                         <div class="col-6">
                             <label class="form-label">Info One<span class="text-danger">*</span></label>
                             <input type="text" name="info_one" class="form-control"  required value="{{ $EditexcellenceValues->info_one }}">

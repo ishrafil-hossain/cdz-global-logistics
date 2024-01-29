@@ -79,6 +79,16 @@
                                             </div>
 
                                         </div>
+
+                                        <div class="row">
+
+                                            <div class="col-12">
+                                                <label class="form-label">Main Title<span class="text-danger">*</span></label>
+                                                <input type="text" name="main_title" class="form-control"  required>
+                    
+                                            </div>
+                    
+                                        </div>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <label class="form-label">Info One<span class="text-danger">*</span></label>
@@ -177,7 +187,9 @@
                                 <th>Title</th>
                                 <th>Banner</th>
                                 <th>Banner Title</th>
+                          
                                 <th>Top Image</th>
+                                <th>Main Title</th>
                                 <th>Info One</th>
                                 <th>Info Two</th>
                                 <th>Info Three</th>
@@ -202,6 +214,7 @@
                                     <td> <img src="{{ asset('images/excellenceTopimage/' . $data->top_image) }}" alt="top_image"
                                             style="width: 90px; height: 50px;">
                                     </td>
+                                    <td>{{ $data->main_title }}</td>
                                     <td>{{ $data->info_one }}</td>
                                     <td>{{ $data->info_two }}</td>
                                     <td>{{ $data->info_three }}</td>

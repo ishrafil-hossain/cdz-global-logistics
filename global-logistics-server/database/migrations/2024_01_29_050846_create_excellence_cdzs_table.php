@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('banner');
             $table->string('banner_title');
             $table->string('top_image');
+            $table->text('main_title');
             
             $table->string('info_one');
             $table->string('info_two');
