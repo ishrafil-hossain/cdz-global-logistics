@@ -25,7 +25,7 @@ const AuthorityMessage = () => {
                         <div className='flex justify-between'>
                             <div className='xl:flex items-center gap-3'>
                                 {/* Chairman Image  */}
-                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/chair/${chairman?.image}`} alt="chairman image" />
+                                <img className='w-10 lg:w-24 h-10 lg:h-24 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/chair/${chairman?.image}`} alt="chairman image" />
 
                                 {/* Chairman Name and Designation */}
                                 <div className='mt-2 xl:mt-0'>
@@ -36,7 +36,7 @@ const AuthorityMessage = () => {
                             </div>
 
                             {/* Quote image  */}
-                            <div className='bg-red-700 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center'>
+                            <div className='bg-blue-950 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center'>
                                 <img src={quote} alt="" />
                             </div>
                         </div>
@@ -47,15 +47,15 @@ const AuthorityMessage = () => {
 
                     {/* Managing Director Section  */}
                     <div className="bg-[#E8E9EB] text-black p-5 md:p-8 lg:p-16">
-                        <div className=' flex justify-between'>
+                        <div className='flex justify-between'>
                             <div className='xl:flex items-center gap-3'>
                                 {/* Managing Image  */}
-                                <img className='w-10 lg:w-16 h-10 lg:h-16 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/md/${director?.image}`} alt="" />
+                                <img className='w-10 lg:w-24 h-10 lg:h-24 rounded-full' src={`https://cdzadmin.constructionaidltd.com/images/md/${director?.image}`} alt="" />
 
                                 {/* Managing Name and Designation */}
                                 <div className='mt-2 xl:mt-0'>
                                     <h4 className='text-base md:text-xl font-extrabold'>{director?.name}</h4>
-                                    <p className='text-sm md:text-base'>{director?.designation}</p>
+                                    <p className='text-sm md:text-base mt-1'>{director?.designation}</p>
                                     <p className='text-sm'>CDZ Global Logistics Ltd.</p>
                                 </div>
                             </div>

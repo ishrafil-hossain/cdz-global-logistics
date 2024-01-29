@@ -1,5 +1,5 @@
 import CommonButton from "../../Shared/CommonButton/CommonButton";
-import { useContext} from 'react';
+import { useContext } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import './Banner.css'
 
@@ -20,6 +20,7 @@ const Banner = () => {
     return (
         <div className='mx-auto'>
             <Swiper
+                // className="swiper-pagination-bullet !bg-white"
                 loop={true}
                 cssMode={true}
                 navigation={false}
@@ -39,7 +40,7 @@ const Banner = () => {
                         <SwiperSlide key={item?.id}>
                             <div className="w-full h-[250px] sm:h-[300px] md:h-[500px] bg-black absolute opacity-50"></div>
                             <div>
-                                <img className="w-full h-[250px] sm:h-[300px] md:h-[500px]" src={`http://127.0.0.1:8000/images/${item?.banner}`} alt="" />
+                                <img className="w-full h-[250px] sm:h-[300px] md:h-[500px]" src={`https://cdzadmin.constructionaidltd.com/images/${item?.banner}`} alt="" />
                             </div>
 
                             <div className='container mx-auto relative'>

@@ -11,7 +11,7 @@ const CompanyProfile = () => {
             <hr className='border border-black mb-5' />
             <p className='text-base text-justify mb-2 md:mb-5'>{resources?.company_profile_description}</p>
 
-            <Link to={`http://127.0.0.1:8000/pdf/profilepdf/${resources?.company_profile_pdf}`} rel='noreferrer noopener' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_profile_title} PDF</Link>
+            <Link to={`https://cdzadmin.constructionaidltd.com/pdf/profilepdf/${resources?.company_profile_pdf}`} rel='noreferrer noopener' target='_blank' className='text-[#DA2128]'>CDZ Global Logistics {resources?.company_profile_title} PDF</Link>
         </div>
     );
 };

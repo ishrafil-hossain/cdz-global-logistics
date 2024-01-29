@@ -48,6 +48,8 @@ const Navbar = () => {
                                 <div className="absolute -ml-32 md:-ml-6 p-5 w-44 rounded-lg text-white hidden group-hover:block" onClick={() => setOpen(false)}>
                                     <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/about-us" >About Us</Link>
 
+                                    <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/excellence" >Excellence at CDZ</Link>
+
                                     <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/request-quote" >Request Quote</Link>
                                     <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/faq" >F.A.Q.</Link>
                                     <Link className='mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]' to="/resources/" >Resources</Link>

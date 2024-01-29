@@ -10,6 +10,7 @@ import Services from "../Pages/Services/Services/Services";
 import Resources from "../Pages/Resources/Resources/Resources";
 import CompanyProfile from "../Pages/Resources/CompanyProfile/CompanyProfile";
 import CompanyBrochure from "../Pages/Resources/CompanyBrochure/CompanyBrochure.JSX";
+import Excellence from "../Pages/Excellence/Excellence/Excellence";
 
 
 export const router = createBrowserRouter([
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
       {
         path: '/about-us',
         element: <AboutUs></AboutUs>
+      },
+      {
+        path: '/excellence',
+        element: <Excellence></Excellence>
       },
       {
         path: '/request-quote',
@@ -55,7 +60,7 @@ export const router = createBrowserRouter([
       {
         path: '/service/:title',
         element: <Services></Services>,
-        loader: ({ params }) => fetch(`http://127.0.0.1:8000/api/service/${params.title}`)
+        loader: ({ params }) => fetch(`https://cdzadmin.constructionaidltd.com/api/service/${params.title}`)
       },
 
       {
