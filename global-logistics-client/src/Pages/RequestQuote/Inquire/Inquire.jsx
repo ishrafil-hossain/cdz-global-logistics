@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react';
-import bgInquire from '../../../assets/images/request-quote/bg-inquire.png'
+import bgInquire from '../../../assets/images/request-quote/bg-inquire.jpg'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { ThreeDots } from 'react-loader-spinner'
@@ -55,12 +55,12 @@ const Inquire = ({ quote }) => {
             <div className='grid md:grid-cols-3 md:gap-10 bg-[#F3F3F3] p-5 md:p-10'>
 
                 {/* Inquire Text section */}
-                <div className='col-span-1 bg-no-repeat bg-left-bottom mb-2 md:mb-0 bg-hidden' style={{ backgroundImage: `url(${bgInquire})` }}>
-                    <h2 className='text-lg md:text-2xl font-semibold md:mb-1 mt-2 md:mt-0'><span className="text-[#DA2128]">Inquire</span> now for grabbing faster services</h2>
+                <div className='md:col-span-1 bg-no-repeat bg-cover p-2 mb-2 md:mb-0 bg-hidden' style={{ backgroundImage: `url(${bgInquire})` }}>
+                    <h2 className='text-lg md:text-2xl font-semibold md:mb-1 mt-2 md:mt-0 text-white'><span className="text-[#DA2128]">Inquire</span> now for grabbing faster services</h2>
                 </div>
 
                 {/* Inquire Form Section */}
-                <div className='col-span-2'>
+                <div className='md:col-span-2'>
                     <form onSubmit={handleSubmit}>
                         <div className="grid md:grid-cols-2 gap-x-10 md:gap-y-5">
                             {/* Name  */}

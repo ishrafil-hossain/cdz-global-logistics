@@ -10,6 +10,8 @@ import photo2 from '../../../assets/images/cdz-photo-gallery/photo-2.jpg'
 import photo3 from '../../../assets/images/cdz-photo-gallery/photo-3.jpg'
 import photo4 from '../../../assets/images/cdz-photo-gallery/photo-4.jpg'
 import photo5 from '../../../assets/images/cdz-photo-gallery/photo-5.jpg'
+import photo6 from '../../../assets/images/cdz-photo-gallery/photo-6.jpg'
+import photo7 from '../../../assets/images/cdz-photo-gallery/photo-7.jpg'
 
 const CompanyPhoto = () => {
     const [slidesPerView, setSlidesPerView] = useState(3);
@@ -61,6 +63,12 @@ const CompanyPhoto = () => {
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
                     <img src={photo5} alt="" />
+                </SwiperSlide>
+                <SwiperSlide  className='w-[361px] h-[240px]'>
+                    <img src={photo6} alt="" />
+                </SwiperSlide>
+                <SwiperSlide  className='w-[361px] h-[240px]'>
+                    <img src={photo7} alt="" />
                 </SwiperSlide>
             </Swiper>
         </div>

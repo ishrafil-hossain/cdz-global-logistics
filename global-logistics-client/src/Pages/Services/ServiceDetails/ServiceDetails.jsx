@@ -41,7 +41,7 @@ const ServiceDetails = ({ services }) => {
                 </div>
 
                 {/* image section  */}
-                <div className='h-[200px] md:h-[400px] lg:h-auto' style={{
+                <div className='h-[400px] lg:h-[600px]' style={{
                     backgroundImage: `url('https://cdzadmin.constructionaidltd.com/images/service_image/${image}')`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
