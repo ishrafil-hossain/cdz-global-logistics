@@ -6,13 +6,13 @@ import ExcellenceList from '../ExcellenceList/ExcellenceList';
 const Excellence = () => {
     const { excellence } = useContext(ServiceContext)
     const { info_one, info_two, info_three, info_four, info_five, info_six, info_seven, info_eight, info_nine, info_ten } = excellence || '';
-    console.log(excellence)
+    // console.log(excellence)
     return (
         <div>
             <CommonBanner name={excellence} path="excellenceBanner"></CommonBanner>
             <div className='px-5 md:px-20 my-5 md:my-12 container mx-auto'>
                 <h1 className="text-lg md:text-3xl text-center font-semibold">{excellence?.banner_title}</h1>
-                <hr className='w-[30%] mx-auto mt-2 md:mb-8 border border-[#899500]' />
+                <hr className='w-[30%] mx-auto mt-2 mb-5 md:mb-8 border border-[#899500]' />
                 <div className=''>
                     <div className='relative flex justify-center'>
                         <img className='w-32 md:w-60 lg:w-80 h-32 md:h-60 lg:h-80'  src={`https://cdzadmin.constructionaidltd.com/images/excellenceTopimage/${excellence?.top_image}`} alt="Excellence Image" />

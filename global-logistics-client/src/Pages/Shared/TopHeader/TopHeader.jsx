@@ -38,7 +38,7 @@ const TopHeader = () => {
 
                 {/* search bar  */}
                 <div className='flex items-center'>
-                    <p className='text-white text-xs md:text-base '>Since | 2014</p>
+                    {/* <p className='text-white text-xs md:text-base '>Since | 2014</p> */}
                     <div className="relative md:ml-10">
                         <input
                             type="text"
