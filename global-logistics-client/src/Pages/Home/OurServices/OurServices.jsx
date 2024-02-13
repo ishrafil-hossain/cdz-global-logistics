@@ -80,7 +80,7 @@ const OurServices = () => {
                         {
                             services
                                 ?.filter((item) => {
-                                    return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search)
+                                    return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search.toLocaleLowerCase())
                                 }).
                                 map((service, index) => (
                                     <SwiperSlide key={index}>
@@ -92,7 +92,7 @@ const OurServices = () => {
                         }
                         {
                             services && services.length > 0 && services.filter((item) => {
-                                return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search);
+                                return search.toLocaleLowerCase() === '' ? item : item.title.toLocaleLowerCase().includes(search.toLocaleLowerCase());
                             }).length === 0 && (
                                 <p className=" text-red-500 text-lg text-center">Your targeted service is not found. Try again</p>
                             )
