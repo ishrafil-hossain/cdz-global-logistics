@@ -26,13 +26,13 @@ const Inquire = ({ quote }) => {
                 event.target.reset();
             } else {
                 // Handle error
-                console.error('Error sending mail', response.statusText);
+                // console.error('Error sending mail', response.statusText);
                 toast.error('Error sending mail'); // Show error toast
                 setLoader(false)
                 event.target.reset();
             }
         } catch (error) {
-            console.error('Error:', error);
+            // console.error('Error:', error);
             toast.error('Error: ' + error.message);
             setLoader(false)
             event.target.reset();

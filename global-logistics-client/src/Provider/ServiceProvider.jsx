@@ -31,7 +31,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/home');
                 setHomeBanner(response.data?.allData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -45,7 +45,7 @@ const ServiceProvider = ({ children }) => {
                 setServices(response.data?.service);
                 setLoading(false)
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
                 // setLoading(false)
             }
         };
@@ -60,7 +60,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/aboutUsBanner');
                 setAboutBanner(response.data?.aboutUsBannerlData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -73,7 +73,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/companyActivities');
                 setActivities(response.data?.ActivitieslData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -86,7 +86,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/companyMission');
                 setMission(response.data?.missionData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -99,7 +99,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/companyVision');
                 setVision(response.data?.visionData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -112,7 +112,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/companyGoal');
                 setGoal(response.data?.goalData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -125,7 +125,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/chairmanMessage');
                 setChairman(response.data?.ChairmanData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -138,7 +138,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/authorityMessage');
                 setDirector(response.data?.AuthorityData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -151,7 +151,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/requestquote');
                 setQuote(response.data?.requestquoteData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -165,7 +165,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/excellenceCdz');
                 setExcellence(response.data?.excellenceData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -178,7 +178,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/faqs');
                 setFaq(response.data?.faqsData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -191,7 +191,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/resource');
                 setResources(response.data?.resourceData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -204,7 +204,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/contactUsBanner');
                 setContact(response.data?.bannerData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -217,7 +217,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/corporateAddress');
                 SetCorporateOffice(response.data?.corporateOfficeData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -230,7 +230,7 @@ const ServiceProvider = ({ children }) => {
                 const response = await axios.get('https://backend.cdzlogistics.com/api/chattogramAddress');
                 SetChattagramOffice(response.data?.chattagramData);
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();
@@ -244,7 +244,7 @@ const ServiceProvider = ({ children }) => {
                 setStatistic(response.data?.allStatistics);
                 setLoading(false)
             } catch (error) {
-                console.error('Error fetching data:', error.message);
+                // console.error('Error fetching data:', error.message);
             }
         };
         fetchData();

@@ -6,7 +6,7 @@ import ExcellenceList from '../ExcellenceList/ExcellenceList';
 const Excellence = () => {
     const { excellence } = useContext(ServiceContext)
     const { info_one, info_two, info_three, info_four, info_five, info_six, info_seven, info_eight, info_nine, info_ten } = excellence || '';
-    // console.log(excellence)
+    
     return (
         <div>
             <CommonBanner name={excellence} path="excellenceBanner"></CommonBanner>
