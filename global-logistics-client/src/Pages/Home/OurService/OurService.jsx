@@ -9,13 +9,13 @@ const OurService = (props) => {
 
     return (
         <div className='mx-4 md:mx-0'>
-            <div style={{ backgroundImage: `url(https://cdzadmin.constructionaidltd.com/images/service_image/${image})` }} className=" bg-no-repeat rounded-2xl bg-cover">
+            <div style={{ backgroundImage: `url(https://backend.cdzlogistics.com/images/service_image/${image})` }} className=" bg-no-repeat rounded-2xl bg-cover">
                 <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[335px] px-5 rounded-2xl relative group">
 
                     {/* top left icon with background design  */}
                     <div className="w-[46px] h-[70px] bg-white flex items-center justify-center rounded-bl-3xl absolute top-0 group-hover:opacity-0 transition ease-in-out duration-500">
                         <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
-                            <img loading='lazy' className="w-6 h-6" src={`https://cdzadmin.constructionaidltd.com/images/icon/${icon}`} alt="" />
+                            <img loading='lazy' className="w-6 h-6" src={`https://backend.cdzlogistics.com/images/icon/${icon}`} alt="" />
                         </div>
                     </div>
 

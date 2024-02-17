@@ -15,7 +15,7 @@ const Excellence = () => {
                 <hr className='w-[30%] mx-auto mt-2 mb-5 md:mb-8 border border-[#899500]' />
                 <div className=''>
                     <div className='relative flex justify-center'>
-                        <img className='w-32 md:w-60 lg:w-80 h-32 md:h-60 lg:h-80'  src={`https://cdzadmin.constructionaidltd.com/images/excellenceTopimage/${excellence?.top_image}`} alt="Excellence Image" />
+                        <img className='w-32 md:w-60 lg:w-80 h-32 md:h-60 lg:h-80' src={`https://backend.cdzlogistics.com/images/excellenceTopimage/${excellence?.top_image}`} alt="Excellence Image" />
                         <div className='absolute transform left-1/2 -translate-x-1/2 -bottom-3 md:-bottom-4 w-12 md:w-24 h-2 md:h-2 bg-[rgb(195,195,195)] shadow-[0px_0px_2px_4px_rgba(195,195,195)] md:shadow-[0px_0px_5px_8px_rgba(195,195,195)] rounded-[300px/30px]'></div>
                     </div>
 

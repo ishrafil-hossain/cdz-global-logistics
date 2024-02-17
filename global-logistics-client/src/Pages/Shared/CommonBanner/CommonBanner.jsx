@@ -1,7 +1,7 @@
 const CommonBanner = ({ name, path }) => {
     const { title, banner } = name || '';
     const imageUrl = path && banner
-        ? `https://cdzadmin.constructionaidltd.com/images/${path}/${banner}`
+        ? `https://backend.cdzlogistics.com/images/${path}/${banner}`
         : 'Please wait';
 
     if (!imageUrl) {

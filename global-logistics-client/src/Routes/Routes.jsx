@@ -60,7 +60,7 @@ export const router = createBrowserRouter([
       {
         path: '/service/:title',
         element: <Services></Services>,
-        loader: ({ params }) => fetch(`https://cdzadmin.constructionaidltd.com/api/service/${params.title}`)
+        loader: ({ params }) => fetch(`https://backend.cdzlogistics.com/api/service/${params.title}`)
       },
 
       {

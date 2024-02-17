@@ -12,6 +12,7 @@ import { AiOutlineArrowLeft, AiOutlineArrowRight } from "react-icons/ai";
 
 const OurServices = () => {
     const { search, services, loading } = useContext(ServiceContext)
+    console.log(services)
 
     return (
         <div className="mb-5 md:px-20 pt-10 md:pt-20 container mx-auto">

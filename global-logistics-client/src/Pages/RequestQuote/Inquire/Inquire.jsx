@@ -15,7 +15,7 @@ const Inquire = ({ quote }) => {
 
         const formData = new FormData(event.target);
         try {
-            const response = await fetch('https://cdzadmin.constructionaidltd.com/api/mail', {
+            const response = await fetch('https://backend.cdzlogistics.com/api/mail', {
                 method: 'POST',
                 body: formData,
             });
