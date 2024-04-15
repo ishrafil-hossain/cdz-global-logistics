@@ -11,6 +11,8 @@ import Resources from "../Pages/Resources/Resources/Resources";
 import CompanyProfile from "../Pages/Resources/CompanyProfile/CompanyProfile";
 import CompanyBrochure from "../Pages/Resources/CompanyBrochure/CompanyBrochure.JSX";
 import Excellence from "../Pages/Excellence/Excellence/Excellence";
+import IorEorService from "../Pages/Services/IorEorService/IorEorService";
+import IorEorServices from "../Pages/Services/IorEorServices/IorEorServices";
 
 
 export const router = createBrowserRouter([
@@ -61,6 +63,12 @@ export const router = createBrowserRouter([
         path: '/service/:title',
         element: <Services></Services>,
         loader: ({ params }) => fetch(`https://backend.cdzlogistics.com/api/service/${params.title}`)
+      },
+
+      // added new code show ior and eor
+      {
+        path: '/ior-eor-service',
+        element: <IorEorServices/>
       },
 
       {
