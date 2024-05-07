@@ -9,7 +9,7 @@ const CompanyOverviews = () => {
     }
 
     return (
-        <div style={{ backgroundImage: `url(${bgOverview})` }} className=" bg-no-repeat rounded-2xl bg-cover">
+        <div style={{ backgroundImage: `url(${bgOverview})` }} className=" bg-no-repeat rounded-2xl bg-center">
             <div className='bg-black/60'>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-5 px-5 md:px-7 lg:px-20 mt-10 md:mt-20 py-5 md:py-16 items-center text-white container mx-auto'>
 
