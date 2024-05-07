@@ -1,27 +1,37 @@
 import { Suspense, lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
-// import Main from "../Layout/Main";
-// import Home from "../Pages/Home/Home/Home";
 const Main = lazy(() => import("../Layout/Main"));
 const Home = lazy(() => import("../Pages/Home/Home/Home"));
-import AboutUs from "../Pages/AboutUs/AboutUs/AboutUs";
-import Contact from "../Pages/Contact/Contact/Contact";
-import NotFound from "../Pages/NotFound/NotFound";
-import RequestQuote from "../Pages/RequestQuote/RequestQuote/RequestQuote";
-import FAQ from "../Pages/FAQ/FAQ/FAQ";
-import Services from "../Pages/Services/Services/Services";
-import Resources from "../Pages/Resources/Resources/Resources";
-import CompanyProfile from "../Pages/Resources/CompanyProfile/CompanyProfile";
-import CompanyBrochure from "../Pages/Resources/CompanyBrochure/CompanyBrochure.JSX";
-import Excellence from "../Pages/Excellence/Excellence/Excellence";
-import IorEorService from "../Pages/Services/IorEorService/IorEorService";
-import IorEorServices from "../Pages/Services/IorEorServices/IorEorServices";
+const AboutUs = lazy(() => import("../Pages/AboutUs/AboutUs/AboutUs"));
+const Contact = lazy(() => import("../Pages/Contact/Contact/Contact"));
+const RequestQuote = lazy(() =>
+  import("../Pages/RequestQuote/RequestQuote/RequestQuote")
+);
+const FAQ = lazy(() => import("../Pages/FAQ/FAQ/FAQ"));
+const Services = lazy(() => import("../Pages/Services/Services/Services"));
+const Resources = lazy(() => import("../Pages/Resources/Resources/Resources"));
+const CompanyProfile = lazy(() =>
+  import("../Pages/Resources/CompanyProfile/CompanyProfile")
+);
+const CompanyBrochure = lazy(() =>
+  import("../Pages/Resources/CompanyBrochure/CompanyBrochure")
+);
+const Excellence = lazy(() =>
+  import("../Pages/Excellence/Excellence/Excellence")
+);
+const IorEorServices = lazy(() =>
+  import("../Pages/Services/IorEorServices/IorEorServices")
+);
+const NotFound = lazy(() =>
+  import("../Pages/NotFound/NotFound")
+);
+
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Suspense fallback={<div>loading...from suspense Home</div>}>
+      <Suspense fallback={<div>loading...</div>}>
         <Main />
       </Suspense>
     ),
@@ -29,7 +39,7 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: (
-          <Suspense fallback={<div>loading...from suspense Home</div>}>
+          <Suspense fallback={<div>loading...</div>}>
             <Home />
           </Suspense>
         ),
@@ -38,31 +48,59 @@ export const router = createBrowserRouter([
       // about route
       {
         path: "/about-us",
-        element: <AboutUs></AboutUs>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <AboutUs />
+          </Suspense>
+        ),
       },
       {
         path: "/excellence",
-        element: <Excellence></Excellence>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <Excellence />
+          </Suspense>
+        ),
       },
       {
         path: "/request-quote",
-        element: <RequestQuote></RequestQuote>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <RequestQuote />
+          </Suspense>
+        ),
       },
       {
         path: "/faq",
-        element: <FAQ></FAQ>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <FAQ />
+          </Suspense>
+        ),
       },
       {
         path: "/resources",
-        element: <Resources></Resources>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <Resources />
+          </Suspense>
+        ),
         children: [
           {
             path: "/resources",
-            element: <CompanyProfile></CompanyProfile>,
+            element: (
+              <Suspense fallback={<div>loading...</div>}>
+                <CompanyProfile />
+              </Suspense>
+            ),
           },
           {
             path: "/resources/brochure",
-            element: <CompanyBrochure></CompanyBrochure>,
+            element: (
+              <Suspense fallback={<div>loading...</div>}>
+                <CompanyBrochure />
+              </Suspense>
+            ),
           },
         ],
       },
@@ -70,7 +108,11 @@ export const router = createBrowserRouter([
       // dynamic service route
       {
         path: "/service/:title",
-        element: <Services></Services>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <Services />
+          </Suspense>
+        ),
         loader: ({ params }) =>
           fetch(`http://127.0.0.1:8000/api/service/${params.title}`),
       },
@@ -78,16 +120,28 @@ export const router = createBrowserRouter([
       // added new code show ior and eor
       {
         path: "/ior-eor-service",
-        element: <IorEorServices />,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <IorEorServices />
+          </Suspense>
+        ),
       },
 
       {
         path: "/contact",
-        element: <Contact></Contact>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <Contact />
+          </Suspense>
+        ),
       },
       {
         path: "*",
-        element: <NotFound></NotFound>,
+        element: (
+          <Suspense fallback={<div>loading...</div>}>
+            <NotFound />
+          </Suspense>
+        ),
       },
     ],
   },
