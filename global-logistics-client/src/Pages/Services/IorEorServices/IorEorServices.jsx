@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 
 const name = {
   title: "IOR & EOR",
-  banner: "1707328379.jpg",
+  banner: "1715083002.jpg",
 };
 // added new component for showing ior and eor banner and details
 const IorEorServices = () => {
