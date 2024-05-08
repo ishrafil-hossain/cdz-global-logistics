@@ -50,25 +50,25 @@ const CompanyPhoto = () => {
                 modules={[Autoplay]}>
                 
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo1} alt="" />
+                    <img src={photo1} alt="Company overview image-1" />
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo2} alt="" />
+                    <img src={photo2} alt="Company overview image-2" />
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo3} alt="" />
+                    <img src={photo3} alt="Company overview image-3" />
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo4} alt="" />
+                    <img src={photo4} alt="Company overview image-4" />
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo5} alt="" />
+                    <img src={photo5} alt="Company overview image-5" />
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo6} alt="" />
+                    <img src={photo6} alt="Company overview image-6" />
                 </SwiperSlide>
                 <SwiperSlide  className='w-[361px] h-[240px]'>
-                    <img src={photo7} alt="" />
+                    <img src={photo7} alt="Company overview image-7" />
                 </SwiperSlide>
             </Swiper>
         </div>

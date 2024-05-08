@@ -4,7 +4,7 @@ const ReadyToJoin = () => {
     return (
         <div className='grid md:grid-cols-5 md:w-[800px]'>
             <div className='md:col-span-2'>
-                <img src={airPlane} alt="" />
+                <img src={airPlane} alt="ready to join image" />
             </div>
             <div className='md:col-span-3 p-5 md:p-10 text-white bg-blue-800'>
                 <h2 className="text-sm md:text-xl font-bold">Ready to join the feature ?</h2>

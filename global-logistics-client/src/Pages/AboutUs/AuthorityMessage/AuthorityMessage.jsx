@@ -31,7 +31,7 @@ const AuthorityMessage = () => {
                 <img
                   className="w-10 lg:w-28 h-10 lg:h-28 rounded-full"
                   src={`http://127.0.0.1:8000/images/chair/${chairman?.image}`}
-                  alt="chairman image"
+                  alt="Chairman's Image"
                 />
 
                 {/* Chairman Name and Designation */}
@@ -48,7 +48,7 @@ const AuthorityMessage = () => {
 
               {/* Quote image  */}
               <div className="bg-blue-950 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center">
-                <img src={quote} alt="" />
+                <img src={quote} alt="Quote image" />
               </div>
             </div>
 
@@ -66,7 +66,7 @@ const AuthorityMessage = () => {
                 <img
                   className="w-10 lg:w-28 h-10 lg:h-28 rounded-full"
                   src={`http://127.0.0.1:8000/images/md/${director?.image}`}
-                  alt=""
+                  alt="Managing Director's Image"
                 />
 
                 {/* Managing Name and Designation */}
@@ -83,7 +83,7 @@ const AuthorityMessage = () => {
 
               {/* Quote image  */}
               <div className="bg-red-700 p-2 w-10 lg:w-16 h-10 lg:h-16 rounded-full flex items-center justify-center">
-                <img src={quote} alt="" />
+                <img src={quote} alt="Quote image" />
               </div>
             </div>
 

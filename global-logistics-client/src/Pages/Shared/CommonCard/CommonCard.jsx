@@ -10,7 +10,7 @@ const CommonCard = ({ value, reverse, path }) => {
         <img
           className="w-full"
           src={`http://127.0.0.1:8000/images/aboutus/${path}/${image}`}
-          alt=""
+          alt={`${title} image`}
         />
 
         {/* info section */}

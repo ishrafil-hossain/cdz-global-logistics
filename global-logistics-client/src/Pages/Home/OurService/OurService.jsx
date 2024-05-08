@@ -24,7 +24,7 @@ const OurService = (props) => {
                 loading="lazy"
                 className="w-6 h-6"
                 src={`http://127.0.0.1:8000/images/icon/${icon}`}
-                alt=""
+                alt="Service Icon"
               />
             </div>
           </div>

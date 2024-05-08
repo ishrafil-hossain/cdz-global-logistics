@@ -82,7 +82,7 @@ const Footer = () => {
                             <a href={`tell:${chattagramOffice?.movile_two}`} className="my-2"> {chattagramOffice?.movile_two}</a>
                             <a href={`mailto:${chattagramOffice?.email}`}>Email: {chattagramOffice?.email}</a>
                             <div className="mt-3 md:mt-10">
-                                <img src={PartnersLogo} alt="" />
+                                <img src={PartnersLogo} alt="cdz_partner_logo" />
                             </div>
                         </div>
                     }

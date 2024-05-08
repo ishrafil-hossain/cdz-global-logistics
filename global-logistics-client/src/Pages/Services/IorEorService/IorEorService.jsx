@@ -72,7 +72,7 @@ const IorEorService = () => {
             <div className='grid md:grid-cols-5 text-white'>
                 <div className='relative col-start-3 bg-black col-span-3 py-7 pl-5 md:pl-20'>
                     <div className='absolute -left-[350px] hidden md:block'>
-                        <img className='w-[400px]' src={IORObjective} alt="" />
+                        <img className='w-[400px]' src={IORObjective} alt="IOR/EOR Objective Image" />
                     </div>
                     <h2 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h2>
                     <hr className='w-[58%] border mt-1 mb-5 border-[#DA2128]' />
