@@ -31,7 +31,7 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Suspense fallback={<div>loading...</div>}>
+      <Suspense fallback={<div className="text-center">loading...</div>}>
         <Main />
       </Suspense>
     ),
@@ -39,7 +39,7 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <Home />
           </Suspense>
         ),
@@ -49,7 +49,7 @@ export const router = createBrowserRouter([
       {
         path: "/about-us",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <AboutUs />
           </Suspense>
         ),
@@ -57,7 +57,7 @@ export const router = createBrowserRouter([
       {
         path: "/excellence",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <Excellence />
           </Suspense>
         ),
@@ -65,7 +65,7 @@ export const router = createBrowserRouter([
       {
         path: "/request-quote",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <RequestQuote />
           </Suspense>
         ),
@@ -73,7 +73,7 @@ export const router = createBrowserRouter([
       {
         path: "/faq",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <FAQ />
           </Suspense>
         ),
@@ -81,7 +81,7 @@ export const router = createBrowserRouter([
       {
         path: "/resources",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <Resources />
           </Suspense>
         ),
@@ -89,7 +89,7 @@ export const router = createBrowserRouter([
           {
             path: "/resources",
             element: (
-              <Suspense fallback={<div>loading...</div>}>
+              <Suspense fallback={<div className="text-center">loading...</div>}>
                 <CompanyProfile />
               </Suspense>
             ),
@@ -97,7 +97,7 @@ export const router = createBrowserRouter([
           {
             path: "/resources/brochure",
             element: (
-              <Suspense fallback={<div>loading...</div>}>
+              <Suspense fallback={<div className="text-center">loading...</div>}>
                 <CompanyBrochure />
               </Suspense>
             ),
@@ -109,7 +109,7 @@ export const router = createBrowserRouter([
       {
         path: "/service/:title",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <Services />
           </Suspense>
         ),
@@ -121,7 +121,7 @@ export const router = createBrowserRouter([
       {
         path: "/ior-eor-service",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <IorEorServices />
           </Suspense>
         ),
@@ -130,7 +130,7 @@ export const router = createBrowserRouter([
       {
         path: "/contact",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <Contact />
           </Suspense>
         ),
@@ -138,7 +138,7 @@ export const router = createBrowserRouter([
       {
         path: "*",
         element: (
-          <Suspense fallback={<div>loading...</div>}>
+          <Suspense fallback={<div className="text-center">loading...</div>}>
             <NotFound />
           </Suspense>
         ),

@@ -45,24 +45,25 @@ const Banner = () => {
               <img
                 className="w-full h-[250px] sm:h-[300px] md:h-[500px]"
                 src={`http://127.0.0.1:8000/images/${item?.banner}`}
-                alt="banner image of home page"
+               
+                title="banner image of home page" alt="banner image of home page"
               />
             </div>
 
             <div className="container mx-auto relative">
               <div className="absolute bottom-10 md:bottom-28 left-5 md:left-20 md:space-y-8">
                 <div className="text-white md:flex items-center gap-10 lg:gap-24">
-                  <div className="md:space-y-5">
-                    <h1 className="text-sm sm:text-lg md:text-6xl font-extrabold">
+                  <p className="md:space-y-5">
+                    <span className="text-sm sm:text-lg md:text-6xl font-extrabold block">
                       {item?.title.slice(0, 4)}
-                    </h1>
-                    <h1 className="text-sm sm:text-lg md:text-6xl font-extrabold">
+                    </span>
+                    <span className="text-sm sm:text-lg md:text-6xl font-extrabold block">
                       {item?.title.slice(5, 10)}
-                    </h1>
-                    <h1 className="text-sm sm:text-lg md:text-6xl font-extrabold">
+                    </span>
+                    <span className="text-sm sm:text-lg md:text-6xl font-extrabold block">
                       {item?.title.slice(11, 20)}
-                    </h1>
-                  </div>
+                    </span>
+                  </p>
 
                   <div className="mt-3">
                     <p className="text-xs text-justify md:text-lg  w-[90%] md:w-[70%]">

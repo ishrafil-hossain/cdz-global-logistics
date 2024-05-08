@@ -10,14 +10,17 @@ const CommonCard = ({ value, reverse, path }) => {
         <img
           className="w-full"
           src={`http://127.0.0.1:8000/images/aboutus/${path}/${image}`}
+          height='auto' width='auto'
+          title={`${title} image`}
           alt={`${title} image`}
+          loading="lazy"
         />
 
         {/* info section */}
         <div className={`${reverse}`}>
-          <h4 className="text-xl md:text-2xl font-bold text-[#FF2929] mt-1 md:mt-0">
+          <h3 className="text-xl md:text-2xl font-bold text-[#FF2929] mt-1 md:mt-0">
             {title}
-          </h4>
+          </h3>
           <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded"></hr>
           <p className="text-base my-2 md:my-5">{short_des}</p>
         </div>

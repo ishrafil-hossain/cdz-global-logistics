@@ -16,7 +16,7 @@ const WorkFlow = () => {
                 <div className="flex justify-center">
                     <span className='px-5 py-1 mt-3 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-red-500 text-xs md:text-sm font-bold'>How We Care</span>
                 </div>
-                <h1 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">CDZ Logistics Work Flow</h1>
+                <h4 className="text-lg md:text-4xl font-semibold mb-2 md:mb-4">CDZ Logistics Work Flow</h4>
             </div>
             {/*End Work Flow Title section */}
 
@@ -25,57 +25,57 @@ const WorkFlow = () => {
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 justify-center items-center relative'>
 
                     <div className='curve absolute bottom-20 w-full left-[54px] -z-10 hidden lg:block'>
-                        <img className='w-screen' src={curve} alt="animation curve image" />
+                        <img className='w-screen' src={curve}  title='animation curve image' alt="animation curve image" />
                         <div className='curve-box'></div>
                     </div>
 
                     {/* 1. Global Supplier  */}
                     <div className='mx-auto relative h-48 bg-gradient-to-r from-white from-50%'>
-                        <img className='h-[140px]' src={warehouse} alt="global supplier image" />
+                        <img className='h-[140px]' src={warehouse}  title='global supplier image' alt="global supplier image" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>1</span>
                         <div className='flex justify-between items-center relative'>
                             <p className='text-sm mt-3 ml-4 md:ml-0 whitespace-nowrap'>Global Supplier</p>
-                            <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="arrow image of global supplier" />
+                            <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} title='arrow image of global supplier' alt="arrow image of global supplier" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded ml-7 md:ml-2"></hr>
                     </div>
 
                     {/* 2. Destination Port */}
                     <div className='mx-auto relative h-48'>
-                        <img className='h-[140px]' src={destinationPort} alt="Destination Port image" />
+                        <img className='h-[140px]' src={destinationPort}  title='Destination Port image' alt="Destination Port image" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>2</span>
                         <div className='flex justify-between items-center relative'>
                             <p className='text-sm mt-3 ml-7 whitespace-nowrap'>Destination Port</p>
-                            <img className='mt-3 absolute -right-12 hidden lg:block' src={arrow} alt="arrow image of Destination Port" />
+                            <img className='mt-3 absolute -right-12 hidden lg:block' src={arrow}  title='arrow image of Destination Port' alt="arrow image of Destination Port" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
                     {/* 3. Custom Clearance */}
                     <div className='mx-auto relative h-48'>
-                        <img className='h-[140px]' src={customClearance} alt="Custom Clearance image" />
+                        <img className='h-[140px]' src={customClearance}  title='Custom Clearance image' alt="Custom Clearance image" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold ml-4 md:ml-0'>3</span>
                         <div className='flex justify-between items-center relative'>
                             <p className='text-sm mt-3 ml-7 whitespace-nowrap'>Customs Clearance</p>
-                            <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="arrow image of customs clearance" />
+                            <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} title='arrow image of customs clearance' alt="arrow image of customs clearance" />
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
                     {/* 4. CDZ Warehouse */}
                     <div className='mx-auto relative h-48'>
-                        <img className='h-[140px]' src={cdzWarehouse} alt="CDZ Warehouse image" />
+                        <img className='h-[140px]' src={cdzWarehouse}  title='CDZ Warehouse image' alt="CDZ Warehouse image" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>4</span>
                         <div className='flex justify-between items-center relative'>
                             <p className='text-sm mt-3 ml-7 whitespace-nowrap'>CDZ Warehouse</p>
-                            <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} alt="arrow image of CDZ Warehouse" />
+                            <img className='mt-3 absolute -right-10 hidden lg:block' src={arrow} title='arrow image of CDZ Warehouse' alt="arrow image of CDZ Warehouse"/>
                         </div>
                         <hr className="w-20 h-1 my-4 bg-red-500 border-0 rounded mx-auto"></hr>
                     </div>
 
                     {/* 5. Delivery At Your Doorstep */}
                     <div className='mx-auto relative h-48'>
-                        <img className='h-[140px] md:ml-3' src={customerDoor} alt="Delivery At Your Doorstep image" />
+                        <img className='h-[140px] md:ml-3' src={customerDoor}  title='Delivery At Your Doorstep image' alt="Delivery At Your Doorstep image" />
                         <span className='w-10 h-10 absolute top-2 bg-white p-1 rounded-full flex items-center justify-center shadow-lg shadow-gray-500 text-red-500 font-bold'>5</span>
                         <div>
                             <p className='text-sm mt-3 text-center whitespace-nowrap'>Delivery at Your Doorstep</p>
@@ -85,13 +85,6 @@ const WorkFlow = () => {
                 </div>
             </div>
             {/* End Work Flow Section  */}
-
-            {/* Start Animation Section  */}
-            {/* <div className='curve absolute top-80 left-48 -z-10 hidden lg:block'>
-                <img className='w-screen' src={curve} alt="" />
-                <div className='curve-box'></div>
-            </div> */}
-            {/* End Animation Section  */}
         </div>
     );
 };
