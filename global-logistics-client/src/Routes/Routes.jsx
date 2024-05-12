@@ -22,10 +22,7 @@ const Excellence = lazy(() =>
 const IorEorServices = lazy(() =>
   import("../Pages/Services/IorEorServices/IorEorServices")
 );
-const NotFound = lazy(() =>
-  import("../Pages/NotFound/NotFound")
-);
-
+const NotFound = lazy(() => import("../Pages/NotFound/NotFound"));
 
 export const router = createBrowserRouter([
   {
@@ -89,7 +86,9 @@ export const router = createBrowserRouter([
           {
             path: "/resources",
             element: (
-              <Suspense fallback={<div className="text-center">loading...</div>}>
+              <Suspense
+                fallback={<div className="text-center">loading...</div>}
+              >
                 <CompanyProfile />
               </Suspense>
             ),
@@ -97,7 +96,9 @@ export const router = createBrowserRouter([
           {
             path: "/resources/brochure",
             element: (
-              <Suspense fallback={<div className="text-center">loading...</div>}>
+              <Suspense
+                fallback={<div className="text-center">loading...</div>}
+              >
                 <CompanyBrochure />
               </Suspense>
             ),
@@ -114,7 +115,7 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
         loader: ({ params }) =>
-          fetch(`http://127.0.0.1:8000/api/service/${params.title}`),
+          fetch(`https://backend.cdzlogistics.com/api/service/${params.title}`),
       },
 
       // added new code show ior and eor
