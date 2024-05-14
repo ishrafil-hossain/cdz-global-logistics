@@ -15,13 +15,10 @@ const Inquire = ({ quote }) => {
 
     const formData = new FormData(event.target);
     try {
-      const response = await fetch(
-        "https://backend.cdzlogistics.com/api/mail",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+      const response = await fetch("http://127.0.0.1:8000/api/mail", {
+        method: "POST",
+        body: formData,
+      });
       if (response.ok) {
         // Handle success
         toast.success("Mail sent successfully"); // Show toast

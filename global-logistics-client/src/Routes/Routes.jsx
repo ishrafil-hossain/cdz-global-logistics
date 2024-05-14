@@ -1,5 +1,7 @@
 import { Suspense, lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
+import Blogs from "../Pages/Blogs/Blogs/Blogs";
+import BlogDetails from "../Pages/Blogs/BlogDetails/BlogDetails";
 const Main = lazy(() => import("../Layout/Main"));
 const Home = lazy(() => import("../Pages/Home/Home/Home"));
 const AboutUs = lazy(() => import("../Pages/AboutUs/AboutUs/AboutUs"));
@@ -115,7 +117,7 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
         loader: ({ params }) =>
-          fetch(`https://backend.cdzlogistics.com/api/service/${params.title}`),
+          fetch(`http://127.0.0.1:8000/api/service/${params.title}`),
       },
 
       // added new code show ior and eor
@@ -128,6 +130,26 @@ export const router = createBrowserRouter([
         ),
       },
 
+      // Blogs
+      {
+        path: "/blog",
+        element: (
+          <Suspense fallback={<div className="text-center">loading...</div>}>
+            <Blogs />
+          </Suspense>
+        ),
+      },
+
+      {
+        path: "/blog/:id",
+        element: (
+          <Suspense fallback={<div className="text-center">loading...</div>}>
+            <BlogDetails />
+          </Suspense>
+        ),
+      },
+
+      // Contact
       {
         path: "/contact",
         element: (

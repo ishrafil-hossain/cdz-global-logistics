@@ -46,7 +46,7 @@ const Navbar = () => {
           <div className="bg-[#99C3ED] md:bg-inherit p-8 md:p-0 relative z-10">
             <Link
               to="/"
-              className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 border-b-2 border-transparent hover:border-[#DA2128D9]"
+              className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-10 border-b-2 border-transparent hover:border-[#DA2128D9]"
               onClick={() => setOpen(false)}
             >
               HOME
@@ -54,7 +54,7 @@ const Navbar = () => {
 
             {/* about us with dropdown  */}
             <span className="group">
-              <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 text-start border-b-2 border-transparent hover:border-[#DA2128D9]">
+              <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-10 text-start border-b-2 border-transparent hover:border-[#DA2128D9]">
                 ABOUT US
                 <div
                   className="absolute -ml-32 md:-ml-6 p-5 w-44 rounded-lg text-white hidden group-hover:block"
@@ -98,7 +98,7 @@ const Navbar = () => {
 
             {/* services with dropdown  */}
             <span className="group">
-              <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-14 border-b-2 border-transparent hover:border-[#DA2128D9]">
+              <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-10 border-b-2 border-transparent hover:border-[#DA2128D9]">
                 SERVICES
                 <div className="absolute -ml-48 md:-ml-6 p-5 w-60 rounded-lg text-white text-md text-start hidden group-hover:block">
                   {filteredServices?.map((service, index) => (
@@ -124,6 +124,16 @@ const Navbar = () => {
               </button>
             </span>
 
+            {/* Blogs  */}
+            <Link
+              to="/blog"
+              className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-10 border-b-2 border-transparent hover:border-[#DA2128D9]"
+              onClick={() => setOpen(false)}
+            >
+              BLOG
+            </Link>
+
+            {/* Contact  */}
             <Link
               to="/contact"
               className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 border-b-2 border-transparent hover:border-[#DA2128D9]"
