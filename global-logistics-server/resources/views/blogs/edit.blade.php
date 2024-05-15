@@ -51,23 +51,26 @@
                         
                     </div>
 
+                
                     <div class="row">
                         <div class="col-md-12">
                             <label class="form-label">Sections <span class="text-danger">*</span></label>
                             <div id="content-description-container">
                                 @foreach ($blog->sections as $section)
-                                <div class="input-group mb-2">
+                                <div class="input-group mb-2 section-group">
                                     <input type="text" class="form-control mb-2" name="description_title[]" value="{{ $section->description_title }}" placeholder="Section Title">
                                     <input type="file" class="form-control mb-2" name="description_image[]" value="{{ $section->description_image }}">
                                     <img width="105px" height="55px" id="showImage" src="{{ asset($section->description_image) }}" alt="image">
                                     <input type="hidden" name="existing_description_image[]" value="{{ $section->description_image }}">
-
                                     <textarea class="form-control mb-2" name="content_description[]" cols="30" rows="4" placeholder="Section content">{{ $section->content_description }}</textarea>
+                                    <button type="button" class="btn btn-link remove-section">
+                                        <i class="fas fa-trash" style="color: red;"></i>
+                                    </button>
                                 </div>
                                 @endforeach
                             </div>
                             <!-- Plus button to add new set of inputs -->
-                            <button type="button" id="addDescription" class="btn btn-primary btn-sm">+Add Section</button>
+                            <button type="button" id="addDescription" class="btn btn-primary btn-sm">+ Add Section</button>
                         </div>
                     </div>
                 </div>
@@ -83,12 +86,13 @@
     </div>
 </body>
 
+
 <script>
     document.getElementById('addDescription').addEventListener('click', function() {
         var container = document.getElementById('content-description-container');
 
         var inputGroup = document.createElement('div');
-        inputGroup.setAttribute('class', 'input-group mb-2');
+        inputGroup.setAttribute('class', 'input-group mb-2 section-group');
 
         var newTextInput = document.createElement('input');
         newTextInput.setAttribute('type', 'text');
@@ -111,12 +115,34 @@
         newTextarea.setAttribute('placeholder', 'Description');
         newTextarea.required = true;
 
+        var removeButton = document.createElement('button');
+        removeButton.setAttribute('type', 'button');
+        removeButton.setAttribute('class', 'btn btn-link remove-section');
+        var removeIcon = document.createElement('i');
+        removeIcon.setAttribute('class', 'fas fa-trash');
+        removeIcon.setAttribute('style', 'color: red;');
+        removeButton.appendChild(removeIcon);
+
         inputGroup.appendChild(newTextInput);
         inputGroup.appendChild(newFileInput);
         inputGroup.appendChild(newTextarea);
+        inputGroup.appendChild(removeButton);
 
         container.appendChild(inputGroup);
     });
+
+    document.addEventListener('click', function(e) {
+        if (e.target && e.target.closest('.remove-section')) {
+            var sectionGroups = document.querySelectorAll('.section-group');
+            if (sectionGroups.length > 1) {
+                var sectionGroup = e.target.closest('.section-group');
+                sectionGroup.remove();
+            } else {
+                alert('At least one section must remain.');
+            }
+        }
+    });
 </script>
+
 
 @endsection

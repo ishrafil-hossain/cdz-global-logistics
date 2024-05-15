@@ -57,52 +57,43 @@
                                         @endif
                                     </div>
                                     <div class="border p-3 rounded">
-                                        <div class="row">
+                                        <div class="row py-3" style="background-color: #f0f0f0">
                                             <div class="col-md-6">
                                                 <label class="form-label">Blog Title <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" class="form-control" name="title" placeholder=""
                                                     required>
                                             </div>
-
-
                                             <div class="col-md-6">
                                                 <label class="form-label">Image <span class="text-danger">*</span></label>
                                                 <input type="file" name="image" class="form-control" required>
                                             </div>
-
-
-
                                         </div>
 
-                                        <div class="row">
 
-                                            <div class="col-md-12">
-                                                <label class="form-label">Single Section <span
-                                                        class="text-danger">*</span></label>
-                                                <div id="content-description-container">
-                                                    <!-- Initial set of inputs -->
-                                                    <div class="input-group mb-2">
-
-                                                        <input type="text" class="form-control mb-2"
-                                                            name="description_title[]" placeholder="Section Title" required>
-                                                        <input type="file" class="form-control mb-2"
-                                                            name="description_image[]" required>
-                                                        <textarea class="form-control mb-2" name="content_description[]" cols="30" rows="4"
-                                                            placeholder="Section content" required></textarea>
+                                        <div>
+                                            <div id="content-description-container">
+                                                <div class="row mt-5 shadow p-3 mb-5  rounded section-group" style="background-color: #f0f0f0">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Section Title <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control mb-2 me-2" name="description_title[]" placeholder="Section Title" required>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Section Image <span class="text-danger">*</span></label>
+                                                        <input type="file" class="form-control mb-2" name="description_image[]" required>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label class="form-label">Section Description <span class="text-danger">*</span></label>
+                                                        <textarea class="form-control mb-2" name="content_description[]" cols="30" rows="4" placeholder="Section content" required></textarea>
+                                                        <button type="button" class="btn btn-link remove-section">
+                                                            <i class="fas fa-trash" style="color: red;"></i>
+                                                        </button>
                                                     </div>
                                                 </div>
-                                                <!-- Plus button to add new set of inputs -->
-                                                <button type="button" id="addDescription"
-                                                    class="btn btn-primary btn-sm">+Add Section</button>
                                             </div>
-
+                                            <button type="button" id="addDescription" class="btn btn-primary btn-sm">+ Add Section</button>
                                         </div>
-
-
-
                                         <br>
-
                                     </div>
                                 </div>
                                 <div class="modal-footer">
@@ -153,11 +144,10 @@
                                             <p>{{ $section->content_description }}</p>
                                         @endforeach
                                     </td>
-                                 
+
 
                                     <td class="d-flex">
-                                        <a class="btn btn-primary me-1"
-                                            href="{{ route('blogs.edit', $blog->id) }}"
+                                        <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}"
                                             style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
                                             <i class="fa fa-edit" aria-hidden="true"></i>
                                         </a>
@@ -166,59 +156,103 @@
                                             style="display: inline-block; width: 40px; text-align: center;">
                                             @method('DELETE')
                                             @csrf
-                                            <input type="hidden" name="blog_delete_id"
-                                                value="{{ $blog->id }}">
+                                            <input type="hidden" name="blog_delete_id" value="{{ $blog->id }}">
                                             <button class="btn btn-danger btn-sm" style="width: 40px;"><i
                                                     class="fas fa-trash"></i></button>
                                         </form>
                                     </td>
                                 </tr>
-                              
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
-
-
             </div>
 
 
-            <script>
-                document.getElementById('addDescription').addEventListener('click', function() {
+        </div>
+
+
+        <script>
+            document.getElementById('addDescription').addEventListener('click', function() {
+                var container = document.getElementById('content-description-container');
+        
+                var sectionGroup = document.createElement('div');
+                sectionGroup.setAttribute('class', 'row mt-5 shadow p-3 mb-5 rounded section-group');
+                sectionGroup.setAttribute('style', 'background-color: #f0f0f0;');
+
+        
+                var col1 = document.createElement('div');
+                col1.setAttribute('class', 'col-md-6');
+                var label1 = document.createElement('label');
+                label1.setAttribute('class', 'form-label');
+                label1.innerHTML = 'Section Title <span class="text-danger">*</span>';
+                var newTextInput = document.createElement('input');
+                newTextInput.setAttribute('type', 'text');
+                newTextInput.setAttribute('class', 'form-control mb-2 me-2');
+                newTextInput.setAttribute('name', 'description_title[]');
+                newTextInput.setAttribute('placeholder', 'Section Title');
+                newTextInput.required = true;
+                col1.appendChild(label1);
+                col1.appendChild(newTextInput);
+        
+                var col2 = document.createElement('div');
+                col2.setAttribute('class', 'col-md-6');
+                var label2 = document.createElement('label');
+                label2.setAttribute('class', 'form-label');
+                label2.innerHTML = 'Section Image <span class="text-danger">*</span>';
+                var newFileInput = document.createElement('input');
+                newFileInput.setAttribute('type', 'file');
+                newFileInput.setAttribute('class', 'form-control mb-2');
+                newFileInput.setAttribute('name', 'description_image[]');
+                newFileInput.required = true;
+                col2.appendChild(label2);
+                col2.appendChild(newFileInput);
+        
+                var col3 = document.createElement('div');
+                col3.setAttribute('class', 'col-12');
+                var label3 = document.createElement('label');
+                label3.setAttribute('class', 'form-label');
+                label3.innerHTML = 'Section Description <span class="text-danger">*</span>';
+                var newTextarea = document.createElement('textarea');
+                newTextarea.setAttribute('class', 'form-control mb-2');
+                newTextarea.setAttribute('name', 'content_description[]');
+                newTextarea.setAttribute('cols', '30');
+                newTextarea.setAttribute('rows', '4');
+                newTextarea.setAttribute('placeholder', 'Section content');
+                newTextarea.required = true;
+        
+                var removeButton = document.createElement('button');
+                removeButton.setAttribute('type', 'button');
+                removeButton.setAttribute('class', 'btn btn-link remove-section');
+                var removeIcon = document.createElement('i');
+                removeIcon.setAttribute('class', 'fas fa-trash');
+                removeIcon.setAttribute('style', 'color: red;');
+                removeButton.appendChild(removeIcon);
+        
+                col3.appendChild(label3);
+                col3.appendChild(newTextarea);
+                col3.appendChild(removeButton);
+        
+                sectionGroup.appendChild(col1);
+                sectionGroup.appendChild(col2);
+                sectionGroup.appendChild(col3);
+                container.appendChild(sectionGroup);
+            });
+        
+            document.addEventListener('click', function(e) {
+                if (e.target && (e.target.classList.contains('remove-section') || e.target.closest('.remove-section'))) {
+                    var sectionGroup = e.target.closest('.section-group');
                     var container = document.getElementById('content-description-container');
-
-                    var inputGroup = document.createElement('div');
-                    inputGroup.setAttribute('class', 'input-group mb-2');
-
-                    var newTextInput = document.createElement('input');
-                    newTextInput.setAttribute('type', 'text');
-                    newTextInput.setAttribute('class', 'form-control mb-2');
-                    newTextInput.setAttribute('name', 'description_title[]');
-                    newTextInput.setAttribute('placeholder', 'Title');
-                    newTextInput.required = true;
-
-                    var newFileInput = document.createElement('input');
-                    newFileInput.setAttribute('type', 'file');
-                    newFileInput.setAttribute('class', 'form-control mb-2');
-                    newFileInput.setAttribute('name', 'description_image[]');
-                    newFileInput.required = true;
-
-                    var newTextarea = document.createElement('textarea');
-                    newTextarea.setAttribute('class', 'form-control mb-2');
-                    newTextarea.setAttribute('name', 'content_description[]');
-                    newTextarea.setAttribute('cols', '30');
-                    newTextarea.setAttribute('rows', '4');
-                    newTextarea.setAttribute('placeholder', 'Description');
-                    newTextarea.required = true;
-
-                    inputGroup.appendChild(newTextInput);
-                    inputGroup.appendChild(newFileInput);
-                    inputGroup.appendChild(newTextarea);
-
-                    container.appendChild(inputGroup);
-                });
-            </script>
+                    if (container.querySelectorAll('.section-group').length > 1) {
+                        sectionGroup.remove();
+                    } else {
+                        alert("At least one section must remain.");
+                    }
+                }
+            });
+        </script>
+        
 
 
-        @endsection
+
+    @endsection
