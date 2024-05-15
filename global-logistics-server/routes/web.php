@@ -175,11 +175,7 @@ Route::middleware([
     Route::delete('blogs/delete', [BlogController::class, 'destroy'])->name('blogs.delete');
     Route::get('/blogs/{id}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
 
-    // // Update a blog
-    // Route::post('/blogs/{id}', [BlogController::class, 'update'])->name('blogs.update');
-
-    // // Delete a blog
-    // Route::delete('/blogs/{id}', [BlogController::class, 'destroy'])->name('blogs.destroy');
+   
 
     //profile seeting
     Route::get('profile/index', [UserProfileController::class, 'show'])->name('profile.index');

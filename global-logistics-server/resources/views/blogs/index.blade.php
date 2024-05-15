@@ -30,13 +30,12 @@
             <div class="card-header d-flex justify-content-between">
                 <span></span>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Customer">Add
-                    Blog</button>
+                    New</button>
                 <!-- Modal -->
                 <div class="modal fade" id="Customer" tabindex="-1" aria-labelledby="CustomerLabel" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-xl">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h5 class="modal-title" id="CustomerLabel">Blog</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     aria-label="Close"></button>
                             </div>
@@ -113,11 +112,11 @@
                         <thead>
                             <tr class="text-capitalize">
                                 <th>SL</th>
-                                <th>Title</th>
+                                <th>Blog Title</th>
                                 <th>Image</th>
-                                <th>Description Title</th>
-                                <th>Description Image</th>
-                                <th>Content Description</th>
+                                <th>Section Title</th>
+                                <th>Section Image</th>
+                                <th>Section Description</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -133,6 +132,7 @@
                                             <p>{{ $section->description_title }}</p>
                                         @endforeach
                                     </td>
+                                   
                                     <td>
                                         @foreach ($blog->sections as $section)
                                             <img src="{{ asset($section->description_image) }}" alt="Section Image"

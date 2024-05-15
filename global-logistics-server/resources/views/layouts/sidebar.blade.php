@@ -84,14 +84,14 @@
 
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#blog"
                     aria-expanded="false" aria-controls="collapseLayouts">
-                    <div class="sb-nav-link-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fa-solid fa-blog"></i></div>
                     Blogs
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
                 <div class="collapse" id="blog" aria-labelledby="headingOne"
                     data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        <a class="nav-link" href="{{ route('blog.index') }}">Add Blog</a>
+                        <a class="nav-link" href="{{ route('blog.index') }}">Create Blog</a>
 
                     </nav>
                 </div>
