@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ServiceController;
@@ -164,6 +165,17 @@ Route::middleware([
     Route::get('chattogram/edit/{id}', [ContactController::class, 'chattogramedit'])->name('chattogram.edit');
     Route::post('chattogram/update', [ContactController::class, 'chattogramupdate'])->name('chattogram.update');
     Route::delete('chattogram/delete', [ContactController::class, 'chattogramdestroy'])->name('chattogram.delete');
+
+    //Blog
+
+    Route::get('blog/index', [BlogController::class, 'blogIndex'])->name('blog.index');
+    Route::post('/blogs/store', [BlogController::class, 'store'])->name('blogs.store');
+    Route::get('blogs/edit/{id}', [BlogController::class, 'edit'])->name('blogs.edit');
+    Route::post('blogs/update', [BlogController::class, 'update'])->name('blogs.update');
+    Route::delete('blogs/delete', [BlogController::class, 'destroy'])->name('blogs.delete');
+    // Route::get('/blogs/{id}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
+
+   
 
     //profile seeting
     Route::get('profile/index', [UserProfileController::class, 'show'])->name('profile.index');

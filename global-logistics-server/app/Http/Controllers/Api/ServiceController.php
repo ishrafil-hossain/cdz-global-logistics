@@ -21,6 +21,7 @@ use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactUs;
+use App\Models\Blog;
 use App\Models\ExcellenceCdz;
 use App\Models\Faqs;
 
@@ -273,6 +274,17 @@ class ServiceController extends Controller
         return response()->json([
             'success' => true,
             'excellenceData' => $excellenceData,
+        ]);
+    }
+
+    public function blogIndex()
+    {
+
+        $blog = Blog::with('sections')->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $blog,
         ]);
     }
 
