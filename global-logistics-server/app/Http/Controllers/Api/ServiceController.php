@@ -280,8 +280,8 @@ class ServiceController extends Controller
     public function blogIndex()
     {
 
-        $blog = Blog::with('sections')->get();
-
+        $blog = Blog::with('sections')->latest()->get();
+        
         return response()->json([
             'success' => true,
             'data' => $blog,
