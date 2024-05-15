@@ -1,22 +1,24 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
 import { Helmet } from "react-helmet-async";
 import Blog from "../Blog/Blog";
+import { ServiceContext } from "../../../Provider/ServiceProvider";
+import axios from "axios";
 
-const blogs = [
-  {
-    id: 1,
-    title: "How to Increase Viewers",
-    imageUrl: "https://i.ibb.co/YZpr2Ky/our-goal.png",
-    date: "26/4/2024",
-  },
-  {
-    id: 2,
-    title: "How to Increase Viewers",
-    imageUrl: "https://i.ibb.co/YZpr2Ky/our-goal.png",
-    date: "26/4/2024",
-  },
-];
+// const blogss = [
+//   {
+//     id: 1,
+//     title: "How to Increase Viewers",
+//     imageUrl: "https://i.ibb.co/YZpr2Ky/our-goal.png",
+//     date: "26/4/2024",
+//   },
+//   {
+//     id: 2,
+//     title: "How to Increase Viewers",
+//     imageUrl: "https://i.ibb.co/YZpr2Ky/our-goal.png",
+//     date: "26/4/2024",
+//   },
+// ];
 
 const name = {
   title: "Blogs",
@@ -24,6 +26,34 @@ const name = {
 };
 
 const Blogs = () => {
+  // const { blogs } = useContext(ServiceContext);
+  
+  const [blogs, setBlogs] = useState([])
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get('http://127.0.0.1:8000/api/blogs');
+        setBlogs(response?.data?.data);
+      } catch (error) {
+        setError(error);
+      }finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+  console.log(blogs, 'blogs data')
+
+  if (loading) {
+    return <div className="text-center">Loading...</div>
+  }
+  
+
+
   return (
     <div>
       <Helmet>
