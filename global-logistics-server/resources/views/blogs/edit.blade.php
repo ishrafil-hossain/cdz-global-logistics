@@ -18,10 +18,9 @@
         <form action="{{ route('blogs.update', $blog->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
          <!-- This directive is used to simulate a PUT request -->
-            <input type="hidden" name="blog_update_id" hidden value="{{ $blog->id }}">
-            
+            <input type="hidden" name="blog_update_id"  value="{{ $blog->id }}">
 
-            
+        
             <div class="modal-body">
                 <div class="message">
                     @if ($errors->any())
@@ -39,18 +38,15 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="form-label">Blog Title <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="title" placeholder="" required value="{{ $blog->title }}">
+                            <input type="text" class="form-control" name="title" placeholder=""  value="{{ $blog->title }}">
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Image <span class="text-danger">*</span></label>
-                            <input type="file" name="image" class="form-control">
-                        
-                            @if ($blog->image && file_exists(public_path('images/blogs/' . $blog->image)))
-                                <img width="105px" height="55px" id="showImage" src="{{ asset('images/blogs/' . $blog->image) }}" alt="Blog Image">
-                            @else
-                                <p>No image available</p>
-                            @endif
+
+                            <label class="form-label">Image<span class="text-danger">*</span></label>
+                            <input type="file" name="image" class="form-control" value="{{ $blog->image }}">
+                            <img width="105px" height="55px" id="showImage" src="{{ asset($blog->image) }}" alt="image">
+
                         </div>
                         
                     </div>
@@ -63,7 +59,9 @@
                                 <div class="input-group mb-2">
                                     <input type="text" class="form-control mb-2" name="description_title[]" value="{{ $section->description_title }}" placeholder="Section Title">
                                     <input type="file" class="form-control mb-2" name="description_image[]" value="{{ $section->description_image }}">
-                                    <img width="105px" height="55px" id="showImage" src="{{asset('images/blogs')}}/{{ $section->description_image }}" alt="image">
+                                    <img width="105px" height="55px" id="showImage" src="{{ asset($section->description_image) }}" alt="image">
+                                    <input type="hidden" name="existing_description_image[]" value="{{ $section->description_image }}">
+
                                     <textarea class="form-control mb-2" name="content_description[]" cols="30" rows="4" placeholder="Section content">{{ $section->content_description }}</textarea>
                                 </div>
                                 @endforeach
@@ -76,7 +74,7 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" onclick="window.location='{{ route('chattogram.index') }}'" data-bs-dismiss="modal">
+                <button type="button" class="btn btn-secondary" onclick="window.location='{{ route('blog.index') }}'" data-bs-dismiss="modal">
                     <i class="fa-solid fa-arrow-left"></i> Back
                 </button>
                 <button type="submit" class="btn btn-primary">Update</button>

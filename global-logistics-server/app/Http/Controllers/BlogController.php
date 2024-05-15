@@ -67,64 +67,64 @@ class BlogController extends Controller
         return view('blogs.edit', compact('blog'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-
-       
         $request->validate([
-            'title' => 'required|string',
+            'title' => 'string',
             'image' => 'image',
             'description_title.*' => 'string',
             'description_image.*' => 'image',
-            'content_description.*' => 'string'
+            'content_description.*' => 'string',
         ]);
-    
+
         // $blog = Blog::findOrFail($id);
 
         $blog = Blog::find($request->blog_update_id);
 
-    
-        // Handling the main blog image update
+
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $imageName = time() . '_' . $image->getClientOriginalName(); // Ensuring unique file name
+            $imageName = time() . '_' . $image->getClientOriginalName();
             $image->move(public_path('images/blogs'), $imageName);
-            $imagePath = 'images/blogs/' . $imageName; // Path to store in DB
+            $imagePath = 'images/blogs/' . $imageName;
             $blog->image = $imagePath;
         }
-    
+
         $blog->title = $request->title;
         $blog->save();
-    
-        // Handling updates for multiple sections
-        // First, clear out all old sections (consider updating rather than deleting if needed)
+
+
         $blog->sections()->delete();
-    
+
         $titles = $request->description_title;
         $descriptions = $request->content_description;
         $images = $request->description_image;
-    
+
         for ($i = 0; $i < count($titles); $i++) {
             $section = new BlogSection();
             $section->blog_id = $blog->id;
-            $section->title = $titles[$i];
-            $section->description = $descriptions[$i];
-    
-            // Handle image file for each section
+            $section->description_title = $titles[$i];
+            $section->content_description = $descriptions[$i];
+
+
             if (isset($images[$i]) && $request->hasFile("description_image.$i")) {
                 $sectionImage = $request->file("description_image.$i");
                 $sectionImageName = time() . '_' . $i . '_' . $sectionImage->getClientOriginalName();
                 $sectionImage->move(public_path('images/blogs'), $sectionImageName);
                 $sectionImagePath = 'images/blogs/' . $sectionImageName;
-                $section->image = $sectionImagePath;
+                $section->description_image = $sectionImagePath;
             }
-    
+            else {
+                // Retain existing image if no new image is uploaded
+                $section->description_image = $request->input('existing_description_image')[$i];
+            }
+
             $section->save();
         }
-    
-        return redirect()->route('blogs.index')->with('success', 'Blog updated successfully!');
+
+        return back()->with('success', 'Blog updated successfully!');
     }
-    
+
 
 
     public function destroy(Request $request)

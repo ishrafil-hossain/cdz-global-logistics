@@ -85,11 +85,11 @@
                                                     <div class="input-group mb-2">
 
                                                         <input type="text" class="form-control mb-2"
-                                                            name="description_title[]" placeholder="Section Title">
+                                                            name="description_title[]" placeholder="Section Title" required>
                                                         <input type="file" class="form-control mb-2"
-                                                            name="description_image[]">
+                                                            name="description_image[]" required>
                                                         <textarea class="form-control mb-2" name="content_description[]" cols="30" rows="4"
-                                                            placeholder="Section content"></textarea>
+                                                            placeholder="Section content" required></textarea>
                                                     </div>
                                                 </div>
                                                 <!-- Plus button to add new set of inputs -->
