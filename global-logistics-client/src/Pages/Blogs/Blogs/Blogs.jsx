@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import Blog from "../Blog/Blog";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 import axios from "axios";
+import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
 
 // const blogss = [
 //   {
@@ -49,7 +50,8 @@ const Blogs = () => {
   console.log(blogs, 'blogs data')
 
   if (loading) {
-    return <div className="text-center">Loading...</div>
+    // return <div className="text-center">Loading...</div>
+    return <div className="w-full h-40 md:h-72 flex justify-center items-center"><ThreeDotSpinner/></div>
   }
   
 

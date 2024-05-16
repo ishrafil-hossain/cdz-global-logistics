@@ -25,7 +25,13 @@ const Services = () => {
         />
       </Helmet>
 
-      <Suspense fallback={<div className="text-center">loading...</div>}>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center">
+            <ThreeDotSpinner />
+          </div>
+        }
+      >
         <CommonBanner
           name={services ? services : ""}
           path="service_banner"
@@ -38,7 +44,13 @@ const Services = () => {
                 title === 'IOR & EOR' ? <IorEorService></IorEorService> :
                     <ServiceDetails services ={services ? services : ''}></ServiceDetails>
             } */}
-      <Suspense fallback={<div className="text-center">loading...</div>}>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center">
+            <ThreeDotSpinner />
+          </div>
+        }
+      >
         <ServiceDetails services={services ? services : ""}></ServiceDetails>
       </Suspense>
     </div>

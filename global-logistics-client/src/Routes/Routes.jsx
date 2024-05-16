@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import Blogs from "../Pages/Blogs/Blogs/Blogs";
 import BlogDetails from "../Pages/Blogs/BlogDetails/BlogDetails";
+import ThreeDotSpinner from "../Pages/Shared/ThreeDotSpinner/ThreeDotSpinner";
 const Main = lazy(() => import("../Layout/Main"));
 const Home = lazy(() => import("../Pages/Home/Home/Home"));
 const AboutUs = lazy(() => import("../Pages/AboutUs/AboutUs/AboutUs"));
@@ -30,7 +31,13 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Suspense fallback={<div className="text-center">loading...</div>}>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center">
+            <ThreeDotSpinner />
+          </div>
+        }
+      >
         <Main />
       </Suspense>
     ),
@@ -38,7 +45,13 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <Home />
           </Suspense>
         ),
@@ -48,7 +61,13 @@ export const router = createBrowserRouter([
       {
         path: "/about-us",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <AboutUs />
           </Suspense>
         ),
@@ -56,7 +75,13 @@ export const router = createBrowserRouter([
       {
         path: "/excellence",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <Excellence />
           </Suspense>
         ),
@@ -64,7 +89,13 @@ export const router = createBrowserRouter([
       {
         path: "/request-quote",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <RequestQuote />
           </Suspense>
         ),
@@ -72,7 +103,13 @@ export const router = createBrowserRouter([
       {
         path: "/faq",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <FAQ />
           </Suspense>
         ),
@@ -80,7 +117,13 @@ export const router = createBrowserRouter([
       {
         path: "/resources",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <Resources />
           </Suspense>
         ),
@@ -89,7 +132,11 @@ export const router = createBrowserRouter([
             path: "/resources",
             element: (
               <Suspense
-                fallback={<div className="text-center">loading...</div>}
+                fallback={
+                  <div className="flex justify-center items-center">
+                    <ThreeDotSpinner />
+                  </div>
+                }
               >
                 <CompanyProfile />
               </Suspense>
@@ -99,7 +146,11 @@ export const router = createBrowserRouter([
             path: "/resources/brochure",
             element: (
               <Suspense
-                fallback={<div className="text-center">loading...</div>}
+                fallback={
+                  <div className="flex justify-center items-center">
+                    <ThreeDotSpinner />
+                  </div>
+                }
               >
                 <CompanyBrochure />
               </Suspense>
@@ -112,7 +163,13 @@ export const router = createBrowserRouter([
       {
         path: "/service/:title",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <Services />
           </Suspense>
         ),
@@ -124,7 +181,13 @@ export const router = createBrowserRouter([
       {
         path: "/ior-eor-service",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <IorEorServices />
           </Suspense>
         ),
@@ -134,7 +197,13 @@ export const router = createBrowserRouter([
       {
         path: "/blog",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <Blogs />
           </Suspense>
         ),
@@ -143,7 +212,13 @@ export const router = createBrowserRouter([
       {
         path: "/blog/:id",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <BlogDetails />
           </Suspense>
         ),
@@ -153,7 +228,13 @@ export const router = createBrowserRouter([
       {
         path: "/contact",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <Contact />
           </Suspense>
         ),
@@ -161,7 +242,13 @@ export const router = createBrowserRouter([
       {
         path: "*",
         element: (
-          <Suspense fallback={<div className="text-center">loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
             <NotFound />
           </Suspense>
         ),
