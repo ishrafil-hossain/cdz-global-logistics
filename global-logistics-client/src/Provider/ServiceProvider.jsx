@@ -22,7 +22,6 @@ const ServiceProvider = ({ children }) => {
   const [chattagramOffice, SetChattagramOffice] = useState({});
   const [statistic, setStatistic] = useState({});
   const [loading, setLoading] = useState(true);
-  const [blogs, setBlogs] = useState([])
 
   // Load Home Banner data
   useEffect(() => {
@@ -275,19 +274,6 @@ const ServiceProvider = ({ children }) => {
   }, []);
 
 
-   // Load Blog data
-  //  useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const response = await axios.get("http://127.0.0.1:8000/api/blogs");
-  //       setBlogs(response.data);
-  //     } catch (error) {
-  //       console.error('Error fetching data:', error.message);
-  //     }
-  //   };
-  //   fetchData();
-  // }, []);
-
   const Info = {
     homeBanner,
     services,
@@ -308,7 +294,6 @@ const ServiceProvider = ({ children }) => {
     corporateOffice,
     chattagramOffice,
     statistic,
-    blogs,
     setLoading,
     loading,
   };
