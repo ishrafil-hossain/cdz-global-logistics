@@ -21,9 +21,9 @@ class BlogController extends Controller
         $request->validate([
             'title' => 'required|string',
             'image' => 'required|image',
-            'description_title.*' => 'string',
-            'description_image.*' => 'image',
-            'content_description.*' => 'string'
+            'description_title.*' => 'nullable',
+            'description_image.*' => 'nullable',
+            'content_description.*' => 'required|string'
         ]);
 
         // Handling the main blog image

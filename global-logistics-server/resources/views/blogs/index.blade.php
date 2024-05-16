@@ -75,11 +75,11 @@
                                                 <div class="row mt-5 shadow p-3 mb-5  rounded section-group" style="background-color: #f0f0f0">
                                                     <div class="col-md-6">
                                                         <label class="form-label">Section Title <span class="text-danger">*</span></label>
-                                                        <input type="text" class="form-control mb-2 me-2" name="description_title[]" placeholder="Section Title" required>
+                                                        <input type="text" class="form-control mb-2 me-2" name="description_title[]" placeholder="Section Title">
                                                     </div>
                                                     <div class="col-md-6">
                                                         <label class="form-label">Section Image <span class="text-danger">*</span></label>
-                                                        <input type="file" class="form-control mb-2" name="description_image[]" required>
+                                                        <input type="file" class="form-control mb-2" name="description_image[]">
                                                     </div>
                                                     <div class="col-12">
                                                         <label class="form-label">Section Description <span class="text-danger">*</span></label>
