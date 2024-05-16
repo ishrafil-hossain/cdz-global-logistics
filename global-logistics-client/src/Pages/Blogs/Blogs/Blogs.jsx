@@ -11,31 +11,34 @@ const name = {
 };
 
 const Blogs = () => {
-  const [blogs, setBlogs] = useState([])
+  const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await api.get('/blogs');
+        const response = await api.get("/blogs");
         setBlogs(response?.data?.data);
       } catch (error) {
         setError(error);
-      }finally {
+      } finally {
         setLoading(false);
       }
     };
 
     fetchData();
-  }, [blogs]);
- 
+  }, []);
+  // console.log(blogs, "blogs");
 
   if (loading) {
     // return <div className="text-center">Loading...</div>
-    return <div className="w-full h-40 md:h-72 flex justify-center items-center"><ThreeDotSpinner/></div>
+    return (
+      <div className="w-full h-40 md:h-72 flex justify-center items-center">
+        <ThreeDotSpinner />
+      </div>
+    );
   }
-  
 
   return (
     <div>
@@ -48,10 +51,12 @@ const Blogs = () => {
         name={name ? name : ""}
         path="service_banner"
       ></CommonBanner>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mx-5 md:mx-20 my-5 md:my-10">
-        {blogs.map((blog, index) => (
-          <Blog key={index} blog={blog}></Blog>
-        ))}
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mx-5 md:mx-20 my-5 md:my-10">
+          {blogs.map((blog, index) => (
+            <Blog key={index} blog={blog}></Blog>
+          ))}
+        </div>
       </div>
     </div>
   );

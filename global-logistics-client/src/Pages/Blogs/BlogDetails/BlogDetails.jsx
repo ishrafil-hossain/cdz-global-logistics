@@ -6,9 +6,9 @@ import { api } from "../../../axiosConfig/axiosConfig";
 
 const BlogDetails = () => {
   const { blogId } = useParams();
-  const [blog, setBlog] = useState({})
+  const [blog, setBlog] = useState({});
   const [loading, setLoading] = useState(true);
-  
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -16,7 +16,7 @@ const BlogDetails = () => {
         setBlog(response?.data?.data);
       } catch (error) {
         // console.log(error)
-      }finally {
+      } finally {
         setLoading(false);
       }
     };
@@ -25,11 +25,15 @@ const BlogDetails = () => {
   }, []);
 
   if (loading) {
-    return <div className="w-full h-40 md:h-72 flex justify-center items-center"><ThreeDotSpinner/></div>
+    return (
+      <div className="w-full h-40 md:h-72 flex justify-center items-center">
+        <ThreeDotSpinner />
+      </div>
+    );
   }
 
-// console.log(blog, 'blog data')
-  
+  // console.log(blog, 'blog data')
+
   return (
     <div>
       <Helmet>
@@ -37,10 +41,10 @@ const BlogDetails = () => {
         <meta name="description" content="Blogs description" />
         <link rel="canonical" href="https://cdzlogistics.com/blogs" />
       </Helmet>
-      <div className="relative max-w-full">
+      <div className="relative">
         {/* <div className="w-full h-40 md:h-72 bg-black/30 absolute"></div> */}
         <img
-          className="w-full h-40 md:h-screen"
+          className="w-full h-40 md:h-72"
           src={`http://127.0.0.1:8000/${blog?.image}`}
           height="auto"
           width="auto"
@@ -48,9 +52,28 @@ const BlogDetails = () => {
           alt={`${blog?.title} image`}
         />
       </div>
-      <div className="mx-5 md:mx-20 my-5 md:my-10">
-        <h1 className="text-center font-bold text-3xl">{blog?.title}</h1>
-        
+      <div className="container mx-auto">
+        <div className="mx-5 md:mx-20 my-5 md:my-10">
+          <h1 className="text-center font-bold text-lg md:text-3xl">
+            {blog?.title}
+          </h1>
+          <p className="text-sm md:text-base mt-5">{blog?.description}</p>
+          {blog.sections.map((section, index) => (
+            <div className="my-5" key={index}>
+              <h2 className="text-md md:text-xl font-semibold">
+                {section?.description_title}
+              </h2>
+              {section?.description_image && (
+                <img
+                  className="w-full h-96 my-3"
+                  src={`http://127.0.0.1:8000/${section?.description_image}`}
+                  alt=""
+                />
+              )}
+              <p className="text-sm md:text-base mt-5">{section?.content_description}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
