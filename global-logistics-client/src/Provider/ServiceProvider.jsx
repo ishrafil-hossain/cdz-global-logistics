@@ -273,6 +273,7 @@ const ServiceProvider = ({ children }) => {
     fetchData();
   }, []);
 
+
   const Info = {
     homeBanner,
     services,
