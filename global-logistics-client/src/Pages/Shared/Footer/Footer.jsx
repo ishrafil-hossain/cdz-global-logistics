@@ -22,9 +22,9 @@ const Footer = () => {
                 {/* logo section  */}
                 <div className="mb-7 md:mb-0">
                     <Link to="/" onClick={scrollToTop}>
-                        <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} alt="cdd_global_logistics_logo" />
+                        <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} title="footer logo" alt="cdd_global_logistics_footer_logo"/>
                     </Link>
-                    <h2 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h2>
+                    <h5 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h5>
                     <p className="mt-3">Ensure Consistency & Compliance Trade Activities.</p>
                     <div className="flex items-center mt-5 md:mt-10">
                         <CommonButton name={'Get Quote'} path="/request-quote"></CommonButton>
@@ -48,7 +48,7 @@ const Footer = () => {
 
                 {/* corporate office section  */}
                 <div className="md:mt-[104px] mb-7 md:mb-0 ">
-                    <h4 className="text-xl font-semibold mb-1">Corporate Office</h4>
+                    <h6 className="text-xl font-semibold mb-1">Corporate Office</h6>
                     <hr className="w-[35%] mb-2 md:mb-4" />
                     {corporateOffice &&
                         <div className="text-sm">
@@ -71,7 +71,7 @@ const Footer = () => {
                             <a href={`mailto:${corporateOffice?.email}`}>Email: {corporateOffice?.email}</a>
                         }
                     </div>
-                    <h4 className="text-xl font-semibold mb-1">Chattogram Office</h4>
+                    <h6 className="text-xl font-semibold mb-1">Chattogram Office</h6>
                     <hr className="w-[35%] mb-2 md:mb-4" />
                     {chattagramOffice &&
                         <div className="text-sm">
@@ -82,7 +82,7 @@ const Footer = () => {
                             <a href={`tell:${chattagramOffice?.movile_two}`} className="my-2"> {chattagramOffice?.movile_two}</a>
                             <a href={`mailto:${chattagramOffice?.email}`}>Email: {chattagramOffice?.email}</a>
                             <div className="mt-3 md:mt-10">
-                                <img src={PartnersLogo} alt="" />
+                                <img src={PartnersLogo} title="cdz partners logo" alt="cdz_partner_logo"/>
                             </div>
                         </div>
                     }

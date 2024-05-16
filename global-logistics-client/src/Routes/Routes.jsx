@@ -1,85 +1,258 @@
+import { Suspense, lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
-import Main from "../Layout/Main";
-import Home from "../Pages/Home/Home/Home";
-import AboutUs from "../Pages/AboutUs/AboutUs/AboutUs";
-import Contact from "../Pages/Contact/Contact/Contact";
-import NotFound from "../Pages/NotFound/NotFound";
-import RequestQuote from "../Pages/RequestQuote/RequestQuote/RequestQuote";
-import FAQ from "../Pages/FAQ/FAQ/FAQ";
-import Services from "../Pages/Services/Services/Services";
-import Resources from "../Pages/Resources/Resources/Resources";
-import CompanyProfile from "../Pages/Resources/CompanyProfile/CompanyProfile";
-import CompanyBrochure from "../Pages/Resources/CompanyBrochure/CompanyBrochure.JSX";
-import Excellence from "../Pages/Excellence/Excellence/Excellence";
-import IorEorService from "../Pages/Services/IorEorService/IorEorService";
-import IorEorServices from "../Pages/Services/IorEorServices/IorEorServices";
-
+import Blogs from "../Pages/Blogs/Blogs/Blogs";
+import BlogDetails from "../Pages/Blogs/BlogDetails/BlogDetails";
+import ThreeDotSpinner from "../Pages/Shared/ThreeDotSpinner/ThreeDotSpinner";
+const Main = lazy(() => import("../Layout/Main"));
+const Home = lazy(() => import("../Pages/Home/Home/Home"));
+const AboutUs = lazy(() => import("../Pages/AboutUs/AboutUs/AboutUs"));
+const Contact = lazy(() => import("../Pages/Contact/Contact/Contact"));
+const RequestQuote = lazy(() =>
+  import("../Pages/RequestQuote/RequestQuote/RequestQuote")
+);
+const FAQ = lazy(() => import("../Pages/FAQ/FAQ/FAQ"));
+const Services = lazy(() => import("../Pages/Services/Services/Services"));
+const Resources = lazy(() => import("../Pages/Resources/Resources/Resources"));
+const CompanyProfile = lazy(() =>
+  import("../Pages/Resources/CompanyProfile/CompanyProfile")
+);
+const CompanyBrochure = lazy(() =>
+  import("../Pages/Resources/CompanyBrochure/CompanyBrochure")
+);
+const Excellence = lazy(() =>
+  import("../Pages/Excellence/Excellence/Excellence")
+);
+const IorEorServices = lazy(() =>
+  import("../Pages/Services/IorEorServices/IorEorServices")
+);
+const NotFound = lazy(() => import("../Pages/NotFound/NotFound"));
 
 export const router = createBrowserRouter([
   {
-    path: '/',
-    element: <Main></Main>,
+    path: "/",
+    element: (
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center">
+            <ThreeDotSpinner />
+          </div>
+        }
+      >
+        <Main />
+      </Suspense>
+    ),
     children: [
       {
-        path: '/',
-        element: <Home></Home>
+        path: "/",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <Home />
+          </Suspense>
+        ),
       },
 
-      // about route 
+      // about route
       {
-        path: '/about-us',
-        element: <AboutUs></AboutUs>
+        path: "/about-us",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <AboutUs />
+          </Suspense>
+        ),
       },
       {
-        path: '/excellence',
-        element: <Excellence></Excellence>
+        path: "/excellence",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <Excellence />
+          </Suspense>
+        ),
       },
       {
-        path: '/request-quote',
-        element: <RequestQuote></RequestQuote>
+        path: "/request-quote",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <RequestQuote />
+          </Suspense>
+        ),
       },
       {
-        path: '/faq',
-        element: <FAQ></FAQ>
+        path: "/faq",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <FAQ />
+          </Suspense>
+        ),
       },
       {
-        path: '/resources',
-        element: <Resources></Resources>,
+        path: "/resources",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <Resources />
+          </Suspense>
+        ),
         children: [
           {
-            path: '/resources',
-            element: <CompanyProfile></CompanyProfile>
+            path: "/resources",
+            element: (
+              <Suspense
+                fallback={
+                  <div className="flex justify-center items-center">
+                    <ThreeDotSpinner />
+                  </div>
+                }
+              >
+                <CompanyProfile />
+              </Suspense>
+            ),
           },
           {
-            path: '/resources/brochure',
-            element: <CompanyBrochure></CompanyBrochure>
-          }
-        ]
+            path: "/resources/brochure",
+            element: (
+              <Suspense
+                fallback={
+                  <div className="flex justify-center items-center">
+                    <ThreeDotSpinner />
+                  </div>
+                }
+              >
+                <CompanyBrochure />
+              </Suspense>
+            ),
+          },
+        ],
       },
 
-
-      // dynamic service route 
+      // dynamic service route
       {
-        path: '/service/:title',
-        element: <Services></Services>,
-        loader: ({ params }) => fetch(`https://backend.cdzlogistics.com/api/service/${params.title}`)
+        path: "/service/:title",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <Services />
+          </Suspense>
+        ),
+        loader: ({ params }) =>
+          fetch(`http://127.0.0.1:8000/api/service/${params.title}`),
       },
 
       // added new code show ior and eor
       {
-        path: '/ior-eor-service',
-        element: <IorEorServices/>
+        path: "/ior-eor-service",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <IorEorServices />
+          </Suspense>
+        ),
+      },
+
+      // Blogs
+      {
+        path: "/blog",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <Blogs />
+          </Suspense>
+        ),
       },
 
       {
-        path: '/contact',
-        element: <Contact></Contact>
+        path: "/blog/:blogId",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <BlogDetails />
+          </Suspense>
+        ),
+      },
+
+      // Contact
+      {
+        path: "/contact",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <Contact />
+          </Suspense>
+        ),
       },
       {
-        path: '*',
-        element: <NotFound></NotFound>
-      }
-    ]
+        path: "*",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center">
+                <ThreeDotSpinner />
+              </div>
+            }
+          >
+            <NotFound />
+          </Suspense>
+        ),
+      },
+    ],
   },
-
-])
+]);

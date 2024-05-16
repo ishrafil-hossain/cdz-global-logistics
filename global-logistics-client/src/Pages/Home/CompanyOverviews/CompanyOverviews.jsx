@@ -9,7 +9,7 @@ const CompanyOverviews = () => {
     }
 
     return (
-        <div style={{ backgroundImage: `url(${bgOverview})` }} className=" bg-no-repeat rounded-2xl bg-cover">
+        <div style={{ backgroundImage: `url(${bgOverview})` }} className=" bg-no-repeat rounded-2xl bg-center">
             <div className='bg-black/60'>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-5 px-5 md:px-7 lg:px-20 mt-10 md:mt-20 py-5 md:py-16 items-center text-white container mx-auto'>
 
@@ -21,7 +21,7 @@ const CompanyOverviews = () => {
 
                     {/* text section  */}
                     <div>
-                        <h2 className='text-lg lg:text-3xl font-bold mt-10 md:mt-3'>We provide full range of global logistics solutions</h2>
+                        <h3 className='text-lg lg:text-3xl font-bold mt-10 md:mt-3'>We provide full range of global logistics solutions</h3>
                         <p className='my-3 lg:my-7 lg:text-base'>CDZ Global Logistics Ltd. is one of the leading forwarders and logistics service providers in Bangladesh. At CDZ, we have a group of highly trained and skilled resources with trade expertise, good management practice and operational excellence in the logistics & freight forwarding industry.</p>
 
                         <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group"><Link to="/request-quote" onClick={scrollToTop}>Get Started</Link></button>

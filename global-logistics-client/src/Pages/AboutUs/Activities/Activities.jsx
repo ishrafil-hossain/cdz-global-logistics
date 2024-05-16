@@ -13,7 +13,7 @@ const Activities = () => {
                 <div className="flex justify-center">
                     <span className='px-5 py-1 md:mt-0 mb-2 md:mb-8 bg-[#E8E8E880] border-l-4  border-[#FF2929] text-xs md:text-sm font-bold'>What We Do</span>
                 </div>
-                <h1 className="text-lg md:text-3xl font-semibold md:mb-4"><span className="text-[#FF2929]">CDZ</span> Activities</h1>
+                <h2 className="text-lg md:text-3xl font-semibold md:mb-4"><span className="text-[#FF2929]">CDZ</span> Activities</h2>
             </div>
 
             {/* Activities body  */}

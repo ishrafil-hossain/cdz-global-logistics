@@ -1,25 +1,35 @@
 const CommonBanner = ({ name, path }) => {
-    const { title, banner } = name || '';
-    const imageUrl = path && banner
-        ? `https://backend.cdzlogistics.com/images/${path}/${banner}`
-        : 'Please wait';
+  const { title, banner } = name || "";
+  const imageUrl =
+    path && banner
+      ? `http://127.0.0.1:8000/images/${path}/${banner}`
+      : "Please wait";
 
-    if (!imageUrl) {
-        return 'Please wait';
-    }
+  if (!imageUrl) {
+    return "Please wait";
+  }
 
-    return (
+  return (
+    <div className="relative">
+      <div className="w-full h-40 md:h-72 bg-black/50 absolute"></div>
 
-        <div className='relative'>
-            <div className="w-full h-40 md:h-72 bg-black/50 absolute"></div>
+      <img
+        className="w-full h-40 md:h-72"
+        src={imageUrl}
+        height="auto"
+        width="auto"
+        title={`${title} image`}
+        alt={`${title} image`}
+        loading="lazy"
+      />
 
-            <img className="w-full h-40 md:h-72" src={imageUrl} alt="" />
-
-            <div className="container mx-auto px-5 md:px-20">
-                <h2 className='absolute transform -translate-y-1/2 top-1/2 text-lg md:text-4xl 2xl:text-5xl text-white md:mb-5 font-semibold'>{title}</h2>
-            </div>
-        </div>
-    );
+      <div className="container mx-auto px-5 md:px-20">
+        <h1 className="absolute transform -translate-y-1/2 top-1/2 text-lg md:text-4xl 2xl:text-5xl text-white md:mb-5 font-semibold">
+          {title}
+        </h1>
+      </div>
+    </div>
+  );
 };
 
 export default CommonBanner;

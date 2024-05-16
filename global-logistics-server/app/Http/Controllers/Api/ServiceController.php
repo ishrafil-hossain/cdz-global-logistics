@@ -21,6 +21,7 @@ use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactUs;
+use App\Models\Blog;
 use App\Models\ExcellenceCdz;
 use App\Models\Faqs;
 
@@ -63,7 +64,6 @@ class ServiceController extends Controller
         $service = Service::with('parentServicemodel')->where('title', $title)->firstOrFail();
         return response()->json([
             'success' => true,
-
             'servicetitle' => $service,
         ]);
     }
@@ -276,5 +276,25 @@ class ServiceController extends Controller
         ]);
     }
 
+    public function blogIndex()
+    {
+
+        $blog = Blog::with('sections')->latest()->get();
+        
+        return response()->json([
+            'success' => true,
+            'data' => $blog,
+        ]);
+    }
+
+    public function getBlog($blog)
+    {
+        $blog = Blog::with('sections')->findOrFail($blog);
+        return response()->json([
+            'success' => true,
+            'data' => $blog,
+        ]);
+       
+    }
 
 }
