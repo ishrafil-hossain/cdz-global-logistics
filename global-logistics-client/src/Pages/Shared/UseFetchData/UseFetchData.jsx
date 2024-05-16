@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-// import { api } from '../../../axiosConfig/axiosConfig';
+import { api } from '../../../axiosConfig/axiosConfig';
 
 const UseFetchData = (apiEndpoint) => {
   const [data, setData] = useState(null);
