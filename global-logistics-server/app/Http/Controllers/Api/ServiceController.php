@@ -64,7 +64,6 @@ class ServiceController extends Controller
         $service = Service::with('parentServicemodel')->where('title', $title)->firstOrFail();
         return response()->json([
             'success' => true,
-
             'servicetitle' => $service,
         ]);
     }
@@ -288,5 +287,14 @@ class ServiceController extends Controller
         ]);
     }
 
+    public function getBlog($blog)
+    {
+        $blog = Blog::with('sections')->findOrFail($blog);
+        return response()->json([
+            'success' => true,
+            'data' => $blog,
+        ]);
+       
+    }
 
 }
