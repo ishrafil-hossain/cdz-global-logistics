@@ -210,7 +210,7 @@ export const router = createBrowserRouter([
       },
 
       {
-        path: "/blog/:id",
+        path: "/blog/:blogId",
         element: (
           <Suspense
             fallback={

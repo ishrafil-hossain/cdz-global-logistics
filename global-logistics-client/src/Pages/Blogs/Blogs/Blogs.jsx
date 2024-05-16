@@ -6,29 +6,12 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 import axios from "axios";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
 
-// const blogss = [
-//   {
-//     id: 1,
-//     title: "How to Increase Viewers",
-//     imageUrl: "https://i.ibb.co/YZpr2Ky/our-goal.png",
-//     date: "26/4/2024",
-//   },
-//   {
-//     id: 2,
-//     title: "How to Increase Viewers",
-//     imageUrl: "https://i.ibb.co/YZpr2Ky/our-goal.png",
-//     date: "26/4/2024",
-//   },
-// ];
-
 const name = {
   title: "Blogs",
   banner: "blog_banner.jpg",
 };
 
 const Blogs = () => {
-  // const { blogs } = useContext(ServiceContext);
-  
   const [blogs, setBlogs] = useState([])
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -46,15 +29,14 @@ const Blogs = () => {
     };
 
     fetchData();
-  }, []);
-  console.log(blogs, 'blogs data')
+  }, [blogs]);
+  // console.log(blogs, 'blogs data')
 
   if (loading) {
     // return <div className="text-center">Loading...</div>
     return <div className="w-full h-40 md:h-72 flex justify-center items-center"><ThreeDotSpinner/></div>
   }
   
-
 
   return (
     <div>
