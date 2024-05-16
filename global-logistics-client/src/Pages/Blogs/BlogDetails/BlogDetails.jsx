@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
-import axios from "axios";
+import { api } from "../../../axiosConfig/axiosConfig";
 
 const BlogDetails = () => {
   const { blogId } = useParams();
@@ -12,7 +12,7 @@ const BlogDetails = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`http://127.0.0.1:8000/api/blogs/${blogId}`);
+        const response = await api.get(`/blogs/${blogId}`);
         setBlog(response?.data?.data);
       } catch (error) {
         // console.log(error)
@@ -25,11 +25,10 @@ const BlogDetails = () => {
   }, []);
 
   if (loading) {
-    // return <div className="text-center">Loading...</div>
     return <div className="w-full h-40 md:h-72 flex justify-center items-center"><ThreeDotSpinner/></div>
   }
 
-console.log(blog, 'blog data')
+// console.log(blog, 'blog data')
   
   return (
     <div>

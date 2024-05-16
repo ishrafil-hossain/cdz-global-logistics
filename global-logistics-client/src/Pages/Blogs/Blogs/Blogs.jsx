@@ -1,10 +1,9 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
 import { Helmet } from "react-helmet-async";
 import Blog from "../Blog/Blog";
-import { ServiceContext } from "../../../Provider/ServiceProvider";
-import axios from "axios";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
+import { api } from "../../../axiosConfig/axiosConfig";
 
 const name = {
   title: "Blogs",
@@ -19,7 +18,7 @@ const Blogs = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('http://127.0.0.1:8000/api/blogs');
+        const response = await api.get('/blogs');
         setBlogs(response?.data?.data);
       } catch (error) {
         setError(error);
@@ -30,7 +29,7 @@ const Blogs = () => {
 
     fetchData();
   }, [blogs]);
-  // console.log(blogs, 'blogs data')
+ 
 
   if (loading) {
     // return <div className="text-center">Loading...</div>
