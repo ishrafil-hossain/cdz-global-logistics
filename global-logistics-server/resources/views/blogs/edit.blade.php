@@ -50,28 +50,16 @@
                         </div>
                         
                     </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="form-label">Description <span
+                                    class="text-danger">*</span></label>
+                            <textarea class="form-control mb-2" name="description" cols="30" rows="4" placeholder="Section content"
+                                required>{{ $blog->description }}</textarea>
 
-                
-                    {{-- <div class="row">
-                        <div class="col-md-12">
-                            <label class="form-label">Sections <span class="text-danger">*</span></label>
-                            <div id="content-description-container">
-                                @foreach ($blog->sections as $section)
-                                <div class="input-group mb-2 section-group">
-                                    <input type="text" class="form-control mb-2" name="description_title[]" value="{{ $section->description_title }}" placeholder="Section Title">
-                                    <input type="file" class="form-control mb-2" name="description_image[]" value="{{ $section->description_image }}">
-                                    <img width="105px" height="55px" id="showImage" src="{{ asset($section->description_image) }}" alt="image">
-                                    <input type="hidden" name="existing_description_image[]" value="{{ $section->description_image }}">
-                                    <textarea class="form-control mb-2" name="content_description[]" cols="30" rows="4" placeholder="Section content">{{ $section->content_description }}</textarea>
-                                    <button type="button" class="btn btn-link remove-section">
-                                        <i class="fas fa-trash" style="color: red;"></i>
-                                    </button>
-                                </div>
-                                @endforeach
-                            </div>
-                            <button type="button" id="addDescription" class="btn btn-primary btn-sm">+ Add Section</button>
                         </div>
-                    </div> --}}
+                        
+                    </div>
 
                     <div class="row">
                         <div class="col-md-12">
@@ -79,10 +67,10 @@
                             <div id="content-description-container" style="border: 1px solid #ccc; padding: 10px;">
                                 @foreach ($blog->sections as $section)
                                 <div class="input-group mb-2 section-group" style="display: flex; flex-direction: column; align-items: flex-start; border-bottom: 1px solid #ccc; padding: 10px;">
-                                    <label class="form-label">Section Title <span class="text-danger">*</span></label>
+                                    <label class="form-label">Section Title </label>
                                     <input type="text" class="form-control mb-2" name="description_title[]" value="{{ $section->description_title }}" placeholder="Section Title" style="width: 100%; margin-bottom: 10px;">
                     
-                                    <label class="form-label">Section Image <span class="text-danger">*</span></label>
+                                    <label class="form-label">Section Image</label>
                                     <input type="file" class="form-control mb-2" name="description_image[]" value="{{ $section->description_image }}" style="width: 100%; margin-bottom: 10px;">
                                     <img width="105px" height="55px" id="showImage" src="{{ asset($section->description_image) }}" alt="image" style="margin-bottom: 10px;">
                                     <input type="hidden" name="existing_description_image[]" value="{{ $section->description_image }}">
@@ -134,12 +122,12 @@
         newTextInput.setAttribute('name', 'description_title[]');
         newTextInput.setAttribute('placeholder', 'Section Title');
         newTextInput.setAttribute('style', 'width: 100%; margin-bottom: 10px;');
-        newTextInput.required = true;
+        // newTextInput.required = true;
         inputGroup.appendChild(newTextInput);
 
         var newImageLabel = document.createElement('label');
         newImageLabel.setAttribute('class', 'form-label');
-        newImageLabel.innerHTML = 'Section Image <span class="text-danger">*</span>';
+        newImageLabel.innerHTML = 'Section Image';
         inputGroup.appendChild(newImageLabel);
 
         var newFileInput = document.createElement('input');
@@ -147,7 +135,7 @@
         newFileInput.setAttribute('class', 'form-control mb-2');
         newFileInput.setAttribute('name', 'description_image[]');
         newFileInput.setAttribute('style', 'width: 100%; margin-bottom: 10px;');
-        newFileInput.required = true;
+        // newFileInput.required = true;
         inputGroup.appendChild(newFileInput);
 
         var newTextareaLabel = document.createElement('label');

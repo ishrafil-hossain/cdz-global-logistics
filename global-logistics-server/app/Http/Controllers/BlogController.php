@@ -14,13 +14,12 @@ class BlogController extends Controller
         return view('blogs.index', compact('blogs'));
     }
 
-
-
     public function store(Request $request)
     {
         $request->validate([
             'title' => 'required|string',
             'image' => 'required|image',
+            'description' => 'required|string',
             'description_title.*' => 'nullable',
             'description_image.*' => 'nullable',
             'content_description.*' => 'required|string'
@@ -34,6 +33,7 @@ class BlogController extends Controller
 
         $blog = new Blog();
         $blog->title = $request->title;
+        $blog->description = $request->description;
         $blog->image = $imagePath;
         $blog->save();
 
@@ -72,9 +72,10 @@ class BlogController extends Controller
         $request->validate([
             'title' => 'string',
             'image' => 'image',
-            'description_title.*' => 'string',
-            'description_image.*' => 'image',
-            'content_description.*' => 'string',
+            'description' => 'required|string',
+            'description_title.*' => 'nullable',
+            'description_image.*' => 'nullable',
+            'content_description.*' => 'nullable',
         ]);
 
         // $blog = Blog::findOrFail($id);
@@ -91,6 +92,7 @@ class BlogController extends Controller
         }
 
         $blog->title = $request->title;
+        $blog->description = $request->description;
         $blog->save();
 
 
@@ -114,9 +116,13 @@ class BlogController extends Controller
                 $sectionImagePath = 'images/blogs/' . $sectionImageName;
                 $section->description_image = $sectionImagePath;
             }
+           
             else {
-                // Retain existing image if no new image is uploaded
-                $section->description_image = $request->input('existing_description_image')[$i];
+                if ($request->input('existing_description_image')[$i] ?? false) {
+                    $section->description_image = $request->input('existing_description_image')[$i];
+                } else {
+                    $section->description_image = null;
+                }
             }
 
             $section->save();
