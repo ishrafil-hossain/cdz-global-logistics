@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('blog_id')->constrained('blogs')->onDelete('cascade');
             $table->string('description_title')->nullable();
             $table->string('description_image')->nullable(); 
-            $table->text('content_description')->nullable();
+            $table->text('content_description');
             $table->timestamps();
         });
     }
