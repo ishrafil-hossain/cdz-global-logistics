@@ -106,7 +106,7 @@
             </div>
 
 
-            <div class="card-body">
+            {{-- <div class="card-body">
                 <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
                     <table id="datatablesSimple" class="table table-bordered table-striped">
                         <thead>
@@ -166,7 +166,252 @@
                         </tbody>
                     </table>
                 </div>
+            </div> --}}
+
+            <div>
+                <div class="card-body">
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table id="datatablesSimple" class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="text-capitalize">
+                                    <th>SL</th>
+                                    <th>Blog Title</th>
+                                    <th>Image</th>
+                                    <th>Section Title</th>
+                                    <th>Section Image</th>
+                                    <th>Section Description</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($blogs as $index => $blog)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $blog->title }}</td>
+                                        <td><img src="{{ asset($blog->image) }}" alt="Blog Image" style="width: 100px; height: auto;"></td>
+                                        <td>
+                                            @foreach ($blog->sections as $section)
+                                                <p>{{ $section->description_title }}</p>
+                                            @endforeach
+                                        </td>
+                                        <td>
+                                            @foreach ($blog->sections as $section)
+                                                <img src="{{ asset($section->description_image) }}" alt="Section Image" style="width: 100px; height: auto; display:block">
+                                            @endforeach
+                                        </td>
+                                        <td>
+                                            @foreach ($blog->sections as $section)
+                                                <p class="content-description" data-toggle="tooltip" data-placement="top" title="{{ $section->content_description }}">
+                                                    {{ Str::limit($section->content_description, 100) }}
+                                                </p>
+                                            @endforeach
+                                        </td>
+                                        <td class="d-flex">
+                                            <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                                <i class="fa fa-edit" aria-hidden="true"></i>
+                                            </a>
+                                            <form action="{{ route('blogs.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                                @method('DELETE')
+                                                @csrf
+                                                <input type="hidden" name="blog_delete_id" value="{{ $blog->id }}">
+                                                <button class="btn btn-danger btn-sm" style="width: 40px;">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Add this CSS for truncation -->
+                <style>
+                    .content-description {
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2; /* Number of lines to show */
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                </style>
+                
+                <!-- Add this script for Bootstrap tooltips -->
+                <script>
+                    $(document).ready(function () {
+                        $('[data-toggle="tooltip"]').tooltip();
+                    });
+                </script>
             </div>
+            
+
+            {{-- <div class="card-body">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table id="datatablesSimple" class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="text-capitalize">
+                                <th>SL</th>
+                                <th>Blog Title</th>
+                                <th>Blog Image</th>
+                                <th>Section Title</th>
+                                <th>Section Image</th>
+                                <th>Section Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($blogs as $index => $blog)
+                                @foreach ($blog->sections as $sectionIndex => $section)
+                                    <tr>
+                                        @if ($sectionIndex === 0)
+                                            <td rowspan="{{ count($blog->sections) }}">{{ $index + 1 }}</td>
+                                            <td rowspan="{{ count($blog->sections) }}">{{ $blog->title }}</td>
+                                            <td rowspan="{{ count($blog->sections) }}"><img src="{{ asset($blog->image) }}" alt="Blog Image" style="width: 100px; height: auto;"></td>
+                                        @endif
+                                        <td>{{ $section->description_title }}</td>
+                                        <td><img src="{{ asset($section->description_image) }}" alt="Section Image" style="width: 100px; height: auto;"></td>
+                                        <td>{{ $section->content_description }}</td>
+                                        @if ($sectionIndex === 0)
+                                            <td rowspan="{{ count($blog->sections) }}" class="d-flex">
+                                                <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                                    <i class="fa fa-edit" aria-hidden="true"></i>
+                                                </a>
+                                                <form action="{{ route('blogs.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                                    @method('DELETE')
+                                                    @csrf
+                                                    <input type="hidden" name="blog_delete_id" value="{{ $blog->id }}">
+                                                    <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
+                                                </form>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endforeach
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div> --}}
+{{-- 
+            <div class="card-body">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table id="datatablesSimple" class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="text-capitalize">
+                                <th>SL</th>
+                                <th>Blog Title</th>
+                                <th>Blog Image</th>
+                                <th>Section Title</th>
+                                <th>Section Image</th>
+                                <th>Section Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($blogs as $index => $blog)
+                                @foreach ($blog->sections as $sectionIndex => $section)
+                                    <tr style="border-bottom: 1px solid #dee2e6;">
+                                        @if ($sectionIndex === 0)
+                                            <td rowspan="{{ count($blog->sections) }}">{{ $index + 1 }}</td>
+                                            <td rowspan="{{ count($blog->sections) }}">{{ $blog->title }}</td>
+                                            <td rowspan="{{ count($blog->sections) }}"><img src="{{ asset($blog->image) }}" alt="Blog Image" style="width: 100px; height: auto;"></td>
+                                        @endif
+                                        <td>{{ $section->description_title }}</td>
+                                        <td><img src="{{ asset($section->description_image) }}" alt="Section Image" style="width: 100px; height: auto;"></td>
+                                        <td>{{ $section->content_description }}</td>
+                                        @if ($sectionIndex === 0)
+                                            <td rowspan="{{ count($blog->sections) }}" class="d-flex">
+                                                <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                                    <i class="fa fa-edit" aria-hidden="true"></i>
+                                                </a>
+                                                <form action="{{ route('blogs.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                                    @method('DELETE')
+                                                    @csrf
+                                                    <input type="hidden" name="blog_delete_id" value="{{ $blog->id }}">
+                                                    <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
+                                                </form>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endforeach
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div> --}}
+            
+            {{-- <div class="card-body">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table id="datatablesSimple" class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="text-capitalize">
+                                <th>SL</th>
+                                <th>Blog Title</th>
+                                <th>Blog Image</th>
+                                <th>Section Title</th>
+                                <th>Section Image</th>
+                                <th>Section Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($blogs as $index => $blog)
+                                @foreach ($blog->sections as $sectionIndex => $section)
+                                    <tr style="border-bottom: 1px solid #dee2e6;">
+                                        @if ($sectionIndex === 0)
+                                            <td rowspan="{{ count($blog->sections) }}">{{ $index + 1 }}</td>
+                                            <td rowspan="{{ count($blog->sections) }}">{{ $blog->title }}</td>
+                                            <td rowspan="{{ count($blog->sections) }}"><img src="{{ asset($blog->image) }}" alt="Blog Image" style="width: 100px; height: auto;"></td>
+                                        @endif
+                                        <td>{{ $section->description_title }}</td>
+                                        <td><img src="{{ asset($section->description_image) }}" alt="Section Image" style="width: 100px; height: auto;"></td>
+                                        <td>
+                                            <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#detailsModal{{ $section->id }}">View description</button>
+            
+                                            <!-- Modal -->
+                                            <div class="modal fade" id="detailsModal{{ $section->id }}" tabindex="-1" aria-labelledby="detailsModalLabel{{ $section->id }}" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="detailsModalLabel{{ $section->id }}">description</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>{{ $section->content_description }}</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        @if ($sectionIndex === 0)
+                                            <td rowspan="{{ count($blog->sections) }}" class="d-flex">
+                                                <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}" style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
+                                                    <i class="fa fa-edit" aria-hidden="true"></i>
+                                                </a>
+                                                <form action="{{ route('blogs.delete') }}" method="POST" onsubmit="return confirm('Are you sure?')" style="display: inline-block; width: 40px; text-align: center;">
+                                                    @method('DELETE')
+                                                    @csrf
+                                                    <input type="hidden" name="blog_delete_id" value="{{ $blog->id }}">
+                                                    <button class="btn btn-danger btn-sm" style="width: 40px;"><i class="fas fa-trash"></i></button>
+                                                </form>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endforeach
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div> --}}
+            
+       
+            
+            
+            
+            
 
 
         </div>
