@@ -63,7 +63,7 @@ class BlogController extends Controller
 
     public function edit($id)
     {
-        $blog = Blog::with('sections')->findOrFail($id);
+        $blog = Blog::with('sections')->findOrFail(decrypt($id));
         return view('blogs.edit', compact('blog'));
     }
 
