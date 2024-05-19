@@ -24,6 +24,8 @@ use App\Mail\ContactUs;
 use App\Models\Blog;
 use App\Models\ExcellenceCdz;
 use App\Models\Faqs;
+use Illuminate\Support\Facades\Log;
+
 
 class ServiceController extends Controller
 {
@@ -296,5 +298,6 @@ class ServiceController extends Controller
         ]);
        
     }
+    
 
 }
