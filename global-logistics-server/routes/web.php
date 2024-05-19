@@ -173,7 +173,6 @@ Route::middleware([
     Route::get('blogs/edit/{id}', [BlogController::class, 'edit'])->name('blogs.edit');
     Route::post('blogs/update', [BlogController::class, 'update'])->name('blogs.update');
     Route::delete('blogs/delete', [BlogController::class, 'destroy'])->name('blogs.delete');
-    // Route::get('/blogs/{id}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
 
    
 
