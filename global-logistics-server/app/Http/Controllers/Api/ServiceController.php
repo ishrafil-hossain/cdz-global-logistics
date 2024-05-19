@@ -24,8 +24,6 @@ use App\Mail\ContactUs;
 use App\Models\Blog;
 use App\Models\ExcellenceCdz;
 use App\Models\Faqs;
-use Illuminate\Support\Facades\Log;
-
 
 class ServiceController extends Controller
 {
@@ -289,15 +287,15 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function getBlog($title)
+ 
+    public function getBlog($blog)
     {
-        $blog = Blog::with('sections')->where('title', $title)->firstOrFail();
+        $blog = Blog::with('sections')->findOrFail($blog);
         return response()->json([
             'success' => true,
             'data' => $blog,
         ]);
        
     }
-    
 
 }
