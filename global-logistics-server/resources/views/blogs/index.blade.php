@@ -167,7 +167,7 @@
                                             @endforeach
                                         </td>
                                         <td class="d-flex">
-                                            <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}"
+                                            <a class="btn btn-primary me-1" href="{{ route('blogs.edit',encrypt($blog->id)) }}"
                                                 style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
                                                 <i class="fa fa-edit" aria-hidden="true"></i>
                                             </a>
