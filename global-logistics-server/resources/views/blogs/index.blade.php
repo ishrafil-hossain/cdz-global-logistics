@@ -155,7 +155,7 @@
                                         <td>
                                             @foreach ($blog->sections as $section)
                                                 <img src="{{ asset($section->description_image) }}"
-                                                    style="width: 100px; height: auto; display:block">
+                                                    style="width: 100px; height: auto; display:block;padding-top: 2px;">
                                             @endforeach
                                         </td>
                                         <td>
