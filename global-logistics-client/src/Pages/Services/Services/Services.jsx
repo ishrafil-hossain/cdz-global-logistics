@@ -18,7 +18,7 @@ const Services = () => {
   return (
     <div>
       <Helmet>
-        <title>{services?.title}</title>
+        <title>{services?.title} | CDZ Logistics</title>
         <meta name="description" content={`${services?.short_description}`} />
         <link
           rel="canonical"

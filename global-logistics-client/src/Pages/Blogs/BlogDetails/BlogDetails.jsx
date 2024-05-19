@@ -37,7 +37,7 @@ const BlogDetails = () => {
   return (
     <div>
       <Helmet>
-        <title>Blogs-1 | CDZ Logistics</title>
+        <title>{blog?.title} | CDZ Logistics</title>
         <meta name="description" content="Blogs description" />
         <link rel="canonical" href="https://cdzlogistics.com/blogs" />
       </Helmet>

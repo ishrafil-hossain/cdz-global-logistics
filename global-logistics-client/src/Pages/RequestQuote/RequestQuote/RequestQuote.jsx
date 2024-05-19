@@ -10,7 +10,7 @@ const RequestQuote = () => {
   return (
     <div>
       <Helmet>
-        <title>Request Quote</title>
+        <title>Request Quote | CDZ Logistics</title>
         <meta name="description" content="Request Quote	 description" />
         <link rel="canonical" href="https://cdzlogistics.com/request-quote" />
       </Helmet>

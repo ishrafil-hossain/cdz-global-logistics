@@ -29,7 +29,7 @@ const IorEorServices = () => {
   return (
     <div>
       <Helmet>
-        <title>IOR & EOR</title>
+        <title>IOR & EOR | CDZ Logistics</title>
         <meta name="description" content="IOR & EOR description" />
         <link rel="canonical" href="https://cdzlogistics.com/ior-eor-service" />
       </Helmet>
