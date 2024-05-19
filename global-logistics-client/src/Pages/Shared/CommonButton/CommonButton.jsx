@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { FaGreaterThan } from "react-icons/fa6";
 import { Link } from 'react-router-dom';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const CommonButton = ({ name, path }) => {
-    const scrollToTop = () => {
-        window.scrollTo(0, 0)
-    }
+    const { scrollToTop } = useContext(ServiceContext)
+
     return (
         <Link
             to={path}

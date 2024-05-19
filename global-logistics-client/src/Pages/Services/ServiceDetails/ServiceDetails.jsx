@@ -1,13 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import ServiceInfo from "../ServiceInfo/ServiceInfo";
+import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const ServiceDetails = ({ services }) => {
   const { main_title, sub_title, service_list_title, image } = services;
   const serviceInfo = services?.parent_servicemodel;
-  const scrollToTop = () => {
-    window.scrollTo(0, 0);
-  };
+  const { scrollToTop } = useContext(ServiceContext)
 
   return (
     <div className="mt-5 md:mt-10 container mx-auto">

@@ -8,12 +8,8 @@ import { useContext } from "react";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Footer = () => {
-    const { corporateOffice, chattagramOffice, contact } = useContext(ServiceContext)
+    const { corporateOffice, chattagramOffice, contact, scrollToTop } = useContext(ServiceContext)
     const { facebook, linkedin, whatsapp_number, whatsapp_message } = contact ? contact : ''
-
-    const scrollToTop = () => {
-        window.scrollTo(0, 0)
-    }
 
     return (
         <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
