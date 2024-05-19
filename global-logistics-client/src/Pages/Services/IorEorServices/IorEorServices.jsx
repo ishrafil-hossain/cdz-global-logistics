@@ -13,17 +13,18 @@ const IorEorServices = () => {
   const { services } = useContext(ServiceContext);
 
   let iorService;
+  let name;
   if (services.length > 0) {
     iorService = services.filter((service) => service.title === "IOR & EOR");
+    name = {
+      title: iorService[0]?.title,
+      banner: iorService[0]?.banner,
+    };
   }
   // console.log(iorService[0], "from ior-eor page");
   // const name = { title, banner } = iorService[0];
   // console.log(title, banner, "from ior-eor page");
   // console.log("title:", iorService[0].title, "Banner:", iorService[0].banner);
-  const name = {
-    title: iorService[0]?.title,
-    banner: iorService[0]?.banner,
-  };
 
   return (
     <div>
