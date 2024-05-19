@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import ServiceInfo from '../ServiceInfo/ServiceInfo';
 import IORObjective from '../../../assets/images/ior-objective-photo.png'
 import { Link } from 'react-router-dom';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const objectives = [
     {
@@ -35,9 +36,7 @@ const objectives = [
 ]
 
 const IorEorService = () => {
-    const scrollToTop = () => {
-        window.scrollTo(0, 0)
-    }
+    const { scrollToTop } = useContext(ServiceContext)
 
     return (
         <div className='container mx-auto'>

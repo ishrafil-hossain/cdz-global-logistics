@@ -6,6 +6,7 @@ const CommonBanner = lazy(() =>
 import { useLoaderData } from "react-router-dom";
 import ServiceDetails from "../ServiceDetails/ServiceDetails";
 import { Helmet } from "react-helmet-async";
+import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
 // import IorEorService from '../IorEorService/IorEorService';
 
 const Services = () => {
@@ -17,7 +18,7 @@ const Services = () => {
   return (
     <div>
       <Helmet>
-        <title>{services?.title}</title>
+        <title>{services?.title} | CDZ Logistics</title>
         <meta name="description" content={`${services?.short_description}`} />
         <link
           rel="canonical"

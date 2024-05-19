@@ -1,12 +1,12 @@
 import { NavLink } from "react-router-dom";
+import { ServiceContext } from "../../../Provider/ServiceProvider";
+import { useContext } from "react";
 
 const OurService = (props) => {
   const { icon, image, title, short_description, hover_description } =
     props?.service;
 
-  const scrollToTop = () => {
-    window.scrollTo(0, 0);
-  };
+    const { scrollToTop } = useContext(ServiceContext)
 
   return (
     <div className="mx-4 md:mx-0">

@@ -273,6 +273,10 @@ const ServiceProvider = ({ children }) => {
     fetchData();
   }, []);
 
+  // scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo(0, 0);
+  };
 
   const Info = {
     homeBanner,
@@ -296,6 +300,7 @@ const ServiceProvider = ({ children }) => {
     statistic,
     setLoading,
     loading,
+    scrollToTop
   };
 
   return (

@@ -22,7 +22,7 @@ const Excellence = () => {
   return (
     <div>
       <Helmet>
-        <title>Excellence at CDZ</title>
+        <title>Excellence at CDZ | CDZ Logistics</title>
         <meta name="description" content="Excellence at CDZ description" />
         <link rel="canonical" href="https://cdzlogistics.com/excellence" />
       </Helmet>

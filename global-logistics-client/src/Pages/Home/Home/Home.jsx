@@ -8,7 +8,7 @@ const Home = () => {
   return (
     <div>
       <Helmet>
-        <title>CDZ Logistics</title>
+        <title>Home | CDZ Logistics</title>
         <meta name="description" content="CONTACT description" />
         <link rel="canonical" href="https://cdzlogistics.com/contact" />
       </Helmet>

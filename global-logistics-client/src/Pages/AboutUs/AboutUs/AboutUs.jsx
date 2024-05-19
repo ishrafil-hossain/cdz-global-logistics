@@ -13,7 +13,7 @@ const AboutUs = () => {
   return (
     <div>
       <Helmet>
-        <title>About US</title>
+        <title>About US | CDZ Logistics</title>
         <meta name="description" content="About-us description" />
         <link rel="canonical" href="https://cdzlogistics.com/about-us" />
       </Helmet>

@@ -22,7 +22,7 @@ const Resources = () => {
   return (
     <div>
       <Helmet>
-        <title>Resources</title>
+        <title>Resources | CDZ Logistics</title>
         <meta name="description" content="Resources description" />
         <link rel="canonical" href="https://cdzlogistics.com/resources" />
       </Helmet>

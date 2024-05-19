@@ -11,7 +11,7 @@ const FAQ = () => {
   return (
     <div>
       <Helmet>
-        <title>F.A.Q</title>
+        <title>F.A.Q | CDZ Logistics</title>
         <meta name="description" content="F.A.Q description" />
         <link rel="canonical" href="https://cdzlogistics.com/faq" />
       </Helmet>
