@@ -287,9 +287,9 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function getBlog($blog)
+    public function getBlog($title)
     {
-        $blog = Blog::with('sections')->findOrFail($blog);
+        $blog = Blog::with('sections')->where('title', $title)->firstOrFail();
         return response()->json([
             'success' => true,
             'data' => $blog,

@@ -62,7 +62,7 @@ Route::get('/excellenceCdz', [ServiceController::class, 'excellenceIndex']);
 Route::get('/faqs', [ServiceController::class, 'faqsIndex']);
 
 Route::get('/blogs', [ServiceController::class, 'blogIndex']);
-Route::get('blogs/{blog}', [ServiceController::class, 'getBlog']);
+Route::get('blogs/{title}', [ServiceController::class, 'getBlog']);
 
 
 
