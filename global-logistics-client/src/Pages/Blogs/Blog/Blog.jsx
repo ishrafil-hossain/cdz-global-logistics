@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
+import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const Blog = ({ blog }) => {
   const { id, title, image, created_at } = blog;
+  const { scrollToTop } = useContext(ServiceContext)
   
   const formatDate = (dateString) => {
     const options = { month: "long", day: "numeric", year: "numeric" };
@@ -11,7 +13,7 @@ const Blog = ({ blog }) => {
 
   
   return (
-    <Link to={`/blog/${id}`}>
+    <Link to={`/blog/${id}`} onClick={scrollToTop}>
       <div className="max-w-sm rounded overflow-hidden shadow-lg">
         <img
           className="w-full h-48"
