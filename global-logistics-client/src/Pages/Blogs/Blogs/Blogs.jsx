@@ -23,7 +23,6 @@ const Blogs = () => {
   }
 
   if (error) {
-    console.log(error)
     return <div className="text-center my-5 text-red-700">Something went wrong</div>;
   }
 

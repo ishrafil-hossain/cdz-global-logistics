@@ -8,6 +8,7 @@ const BlogDetails = () => {
   const { blogId } = useParams();
   const [blog, setBlog] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -15,7 +16,7 @@ const BlogDetails = () => {
         const response = await api.get(`/blogs/${blogId}`);
         setBlog(response?.data?.data);
       } catch (error) {
-        // console.log(error)
+        setError(error)
       } finally {
         setLoading(false);
       }
@@ -32,7 +33,9 @@ const BlogDetails = () => {
     );
   }
 
-  // console.log(blog, 'blog data')
+  if (error) {
+    return <div className="text-center my-5 text-red-700">{error?.message}</div>;
+  }
 
   return (
     <div>
@@ -58,7 +61,7 @@ const BlogDetails = () => {
             {blog?.title}
           </h1>
           <p className="text-sm md:text-base mt-5">{blog?.description}</p>
-          {blog.sections.map((section, index) => (
+          {blog?.sections?.map((section, index) => (
             <div className="my-5" key={index}>
               <h2 className="text-md md:text-xl font-semibold">
                 {section?.description_title}
