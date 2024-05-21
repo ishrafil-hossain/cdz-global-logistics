@@ -11,6 +11,11 @@ const Blog = ({ blog }) => {
     return new Date(dateString).toLocaleDateString("en-US", options);
   };
 
+  // const formatDate = (dateString) => {
+  //   const options = { month: "long", day: "numeric", year: "numeric" };
+  //   return new Date(dateString).toLocaleDateString("en-US", 'dd-MMM-YYYY');
+  // };
+
   
   return (
     <Link to={`/blog/${id}`} onClick={scrollToTop}>

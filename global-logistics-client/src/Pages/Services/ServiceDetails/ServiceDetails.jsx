@@ -12,9 +12,9 @@ const ServiceDetails = ({ services }) => {
     <div className="mt-5 md:mt-10 container mx-auto">
       {/* service title  */}
       <div className="mb-5 md:mb-20 px-5 md:px-24">
-        <h2 className="text-base md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">
+        <h1 className="text-base md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">
           {main_title}
-        </h2>
+        </h1>
         <hr className="w-[50%] mx-auto mt-4 border border-[#DA2128]" />
       </div>
 
