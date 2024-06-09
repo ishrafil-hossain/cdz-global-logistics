@@ -49,7 +49,7 @@ const BlogDetails = () => {
       <div className="relative">
         {/* <div className="w-full h-40 md:h-72 bg-black/30 absolute"></div> */}
         <img
-          className="w-full h-40 md:h-72"
+          className="w-full h-40 md:h-72 object-cover"
           src={`https://backend.cdzlogistics.com/${blog?.image}`}
           height="auto"
           width="auto"
