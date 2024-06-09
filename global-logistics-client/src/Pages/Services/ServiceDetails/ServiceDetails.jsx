@@ -6,7 +6,7 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 const ServiceDetails = ({ services }) => {
   const { main_title, sub_title, service_list_title, image } = services;
   const serviceInfo = services?.parent_servicemodel;
-  const { scrollToTop } = useContext(ServiceContext)
+  const { scrollToTop } = useContext(ServiceContext);
 
   return (
     <div className="mt-5 md:mt-10 container mx-auto">
@@ -50,7 +50,7 @@ const ServiceDetails = ({ services }) => {
         <div
           className="h-[400px] lg:h-[500px]"
           style={{
-            backgroundImage: `url('http://127.0.0.1:8000/images/service_image/${image}')`,
+            backgroundImage: `url('https://backend.cdzlogistics.com/images/service_image/${image}')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",

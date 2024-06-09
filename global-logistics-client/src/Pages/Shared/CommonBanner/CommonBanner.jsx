@@ -2,7 +2,7 @@ const CommonBanner = ({ name, path }) => {
   const { title, banner } = name || "";
   const imageUrl =
     path && banner
-      ? `http://127.0.0.1:8000/images/${path}/${banner}`
+      ? `https://backend.cdzlogistics.com/images/${path}/${banner}`
       : "Please wait";
 
   if (!imageUrl) {
@@ -14,7 +14,7 @@ const CommonBanner = ({ name, path }) => {
       <div className="w-full h-40 md:h-72 bg-black/50 absolute"></div>
 
       <img
-        className="w-full h-40 md:h-72"
+        className="w-full h-40 md:h-72 object-cover"
         src={imageUrl}
         height="auto"
         width="auto"

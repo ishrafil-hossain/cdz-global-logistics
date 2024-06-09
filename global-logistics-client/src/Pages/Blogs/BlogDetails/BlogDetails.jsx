@@ -16,7 +16,7 @@ const BlogDetails = () => {
         const response = await api.get(`/blogs/${blogId}`);
         setBlog(response?.data?.data);
       } catch (error) {
-        setError(error)
+        setError(error);
       } finally {
         setLoading(false);
       }
@@ -34,7 +34,9 @@ const BlogDetails = () => {
   }
 
   if (error) {
-    return <div className="text-center my-5 text-red-700">{error?.message}</div>;
+    return (
+      <div className="text-center my-5 text-red-700">{error?.message}</div>
+    );
   }
 
   return (
@@ -48,7 +50,7 @@ const BlogDetails = () => {
         {/* <div className="w-full h-40 md:h-72 bg-black/30 absolute"></div> */}
         <img
           className="w-full h-40 md:h-72"
-          src={`http://127.0.0.1:8000/${blog?.image}`}
+          src={`https://backend.cdzlogistics.com/${blog?.image}`}
           height="auto"
           width="auto"
           title={`${blog?.title} image`}
@@ -69,11 +71,13 @@ const BlogDetails = () => {
               {section?.description_image && (
                 <img
                   className="w-full h-96 my-3"
-                  src={`http://127.0.0.1:8000/${section?.description_image}`}
+                  src={`https://backend.cdzlogistics.com/${section?.description_image}`}
                   alt=""
                 />
               )}
-              <p className="text-sm md:text-base mt-5">{section?.content_description}</p>
+              <p className="text-sm md:text-base mt-5">
+                {section?.content_description}
+              </p>
             </div>
           ))}
         </div>

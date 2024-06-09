@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
 import { Helmet } from "react-helmet-async";
 import Blog from "../Blog/Blog";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
-import { api } from "../../../axiosConfig/axiosConfig";
 import UseFetchData from "../../Shared/UseFetchData/UseFetchData";
 
 const name = {
