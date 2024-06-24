@@ -12,14 +12,14 @@ import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
 const Services = () => {
   const data = useLoaderData();
   const services = data?.servicetitle;
-  // console.log(services, "services");
+  console.log(services, "services");
 
   // const { title } = useParams();
   return (
     <div>
       <Helmet>
-        <title>{services?.title} | CDZ Logistics</title>
-        <meta name="description" content={`${services?.short_description}`} />
+        <title>{services?.pageTitle}</title>
+        <meta name="description" content={`${services?.metaDescription}`} />
         <link
           rel="canonical"
           href={`https://cdzlogistics.com/service/${services?.title}`}

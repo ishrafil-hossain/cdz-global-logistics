@@ -8,10 +8,14 @@ const Home = () => {
   return (
     <div>
       <Helmet>
-        <title>Home | CDZ Logistics</title>
-        <meta name="description" content="CONTACT description" />
+        <title>Leading Logistics Company in Bangladesh | CDZ Logistics</title>
+        <meta
+          name="description"
+          content="Your trusted global logistics company in Bangladesh. From freight forwarding to supply chain management, we deliver efficiency and reliability."
+        />
         <link rel="canonical" href="https://cdzlogistics.com/contact" />
       </Helmet>
+      
       <Banner></Banner>
       <OurServices></OurServices>
       <CompanyOverviews></CompanyOverviews>

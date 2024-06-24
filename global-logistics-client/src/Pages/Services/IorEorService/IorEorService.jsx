@@ -55,7 +55,7 @@ const IorEorService = () => {
                 </div>
                 <div>
                     <div className='mb-5'>
-                        <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>Role of an Importer of Record</h2>
+                        <h3 className='text-lg md:text-3xl font-bold text-center md:px-40'>Role of an Importer of Record</h3>
                         <hr className='w-[45%] mx-auto mt-4 border border-[#DA2128]' />
                     </div>
 
@@ -73,7 +73,7 @@ const IorEorService = () => {
                     <div className='absolute -left-[350px] hidden md:block'>
                         <img className='w-[400px]' src={IORObjective} alt="IOR/EOR Objective Image" />
                     </div>
-                    <h2 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h2>
+                    <h4 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h4>
                     <hr className='w-[58%] border mt-1 mb-5 border-[#DA2128]' />
                     <p className='mb-5 md:w-3/4'>CDZ Global Logistics Ltd. assists companies that do not have a corporate presence in Bangladesh, via the use of CDZ entity.</p>
                     <div>
