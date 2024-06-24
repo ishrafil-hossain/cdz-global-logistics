@@ -12,9 +12,9 @@ const ServiceDetails = ({ services }) => {
     <div className="mt-5 md:mt-10 container mx-auto">
       {/* service title  */}
       <div className="mb-5 md:mb-20 px-5 md:px-24">
-        <h1 className="text-base md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">
+        <h2 className="text-base md:text-xl lg:text-2xl font-bold text-center lg:whitespace-nowrap">
           {main_title}
-        </h1>
+        </h2>
         <hr className="w-[50%] mx-auto mt-4 border border-[#DA2128]" />
       </div>
 
@@ -27,9 +27,9 @@ const ServiceDetails = ({ services }) => {
           </div>
 
           <div>
-            <h2 className="text-base font-semibold mb-2 md:mb-5">
+            <h3 className="text-base font-semibold mb-2 md:mb-5">
               {service_list_title}
-            </h2>
+            </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {serviceInfo?.map((info, index) => (

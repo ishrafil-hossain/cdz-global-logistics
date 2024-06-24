@@ -39,7 +39,7 @@ const Services = () => {
         ></CommonBanner>
       </Suspense>
 
-      {/* added new code  */}
+      {/* added new code-> go to Routes file  */}
       {/* showing ior and eor in new component that's why comment out this code  */}
       {/* {
                 title === 'IOR & EOR' ? <IorEorService></IorEorService> :

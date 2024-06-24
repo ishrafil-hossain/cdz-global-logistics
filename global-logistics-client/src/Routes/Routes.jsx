@@ -179,7 +179,7 @@ export const router = createBrowserRouter([
 
       // added new code show ior and eor
       {
-        path: "/ior-eor-service",
+        path: "/service/ior-&-eor",
         element: (
           <Suspense
             fallback={
