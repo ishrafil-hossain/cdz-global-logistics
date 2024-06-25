@@ -2,19 +2,17 @@ import { Suspense, lazy } from "react";
 const CommonBanner = lazy(() =>
   import("../../Shared/CommonBanner/CommonBanner")
 );
-// import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
 import { useLoaderData } from "react-router-dom";
 import ServiceDetails from "../ServiceDetails/ServiceDetails";
 import { Helmet } from "react-helmet-async";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
-// import IorEorService from '../IorEorService/IorEorService';
 
 const Services = () => {
   const data = useLoaderData();
   const services = data?.servicetitle;
-  console.log(services, "services");
-
+  // console.log(services, "services");
   // const { title } = useParams();
+
   return (
     <div>
       <Helmet>
