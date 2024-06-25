@@ -24,7 +24,7 @@ Route::get('service', [ServiceController::class, 'show']);
 Route::get('search', [ServiceController::class, 'search']);
 
 
-Route::get('service/{title}', [ServiceController::class, 'showServiceName']);
+Route::get('service/{metaAuthor}', [ServiceController::class, 'showServiceName']);
 
 Route::get('home', [ServiceController::class, 'homeIndex']);
 
