@@ -9,7 +9,7 @@ const CommonCard = ({ value, reverse, path }) => {
         {/* img section*/}
         <img
           className="w-full"
-          src={`https://backend.cdzlogistics.com/images/aboutus/${path}/${image}`}
+          src={`http://127.0.0.1:8000/images/aboutus/${path}/${image}`}
           height="auto"
           width="auto"
           title={`${title} image`}

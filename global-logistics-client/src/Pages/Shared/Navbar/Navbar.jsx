@@ -105,18 +105,18 @@ const Navbar = () => {
                     <Link
                       key={index}
                       className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                      to={`/service/${service?.title.toLowerCase()}`}
+                      to={`/service/${service?.metaAuthor}`}
                       onClick={() => setOpen(false)}
                     >
                       {/* {service?.title} */}
-                      {service?.title.replace(/-/g, " ")}
+                      {service?.title}
                     </Link>
                   ))}
 
                   {/* added new code show ior and eor  */}
                   <Link
                     className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                    to="service/ior-&-eor"
+                    to="service/ior-eor-solutions"
                     onClick={() => setOpen(false)}
                   >
                     IOR & EOR

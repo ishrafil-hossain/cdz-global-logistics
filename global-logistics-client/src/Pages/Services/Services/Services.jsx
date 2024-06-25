@@ -2,7 +2,7 @@ import { Suspense, lazy } from "react";
 const CommonBanner = lazy(() =>
   import("../../Shared/CommonBanner/CommonBanner")
 );
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData, useParams } from "react-router-dom";
 import ServiceDetails from "../ServiceDetails/ServiceDetails";
 import { Helmet } from "react-helmet-async";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
@@ -11,7 +11,8 @@ const Services = () => {
   const data = useLoaderData();
   const services = data?.servicetitle;
   // console.log(services, "services");
-  // const { title } = useParams();
+  // const { params } = useParams();
+  // console.log(params, 'author')
 
   return (
     <div>

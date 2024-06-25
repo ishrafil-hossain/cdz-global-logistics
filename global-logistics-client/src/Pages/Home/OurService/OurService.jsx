@@ -3,7 +3,7 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 import { useContext } from "react";
 
 const OurService = (props) => {
-  const { icon, image, title, short_description, hover_description } =
+  const { icon, image, title, short_description, hover_description, metaAuthor } =
     props?.service;
 
   const { scrollToTop } = useContext(ServiceContext);
@@ -12,7 +12,7 @@ const OurService = (props) => {
     <div className="mx-4 md:mx-0">
       <div
         style={{
-          backgroundImage: `url(https://backend.cdzlogistics.com/images/service_image/${image})`,
+          backgroundImage: `url(http://127.0.0.1:8000/images/service_image/${image})`,
         }}
         className=" bg-no-repeat rounded-2xl bg-cover"
       >
@@ -22,7 +22,7 @@ const OurService = (props) => {
             <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
               <img
                 className="w-6 h-6"
-                src={`https://backend.cdzlogistics.com/images/icon/${icon}`}
+                src={`http://127.0.0.1:8000/images/icon/${icon}`}
                 title={`${title} icon`}
                 alt={`${title} icon`}
               />
@@ -48,7 +48,7 @@ const OurService = (props) => {
             <div className="mt-4 md:mt-6">
               <button className="bg-[#D80032] text-white hover:text-[#D80032] text-sm px-2 md:px-6 py-2 transition ease-in-out delay-75 duration-300 hover:bg-white  flex items-center group">
                 {" "}
-                <NavLink to={`service/${title}`} onClick={scrollToTop}>
+                <NavLink to={`service/${metaAuthor}`} onClick={scrollToTop}>
                   Read More{" "}
                 </NavLink>
               </button>

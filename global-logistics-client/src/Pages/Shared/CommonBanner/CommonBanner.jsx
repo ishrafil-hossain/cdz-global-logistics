@@ -1,9 +1,7 @@
 const CommonBanner = ({ name, path }) => {
   const { title, banner } = name || "";
   const imageUrl =
-    path && banner
-      ? `https://backend.cdzlogistics.com/images/${path}/${banner}`
-      : "";
+    path && banner ? `http://127.0.0.1:8000/images/${path}/${banner}` : "";
 
   if (!imageUrl) {
     return (
@@ -28,7 +26,7 @@ const CommonBanner = ({ name, path }) => {
 
       <div className="container mx-auto px-5 md:px-20">
         <h1 className="absolute transform -translate-y-1/2 top-1/2 text-lg md:text-4xl 2xl:text-5xl text-white md:mb-5 font-semibold">
-          {title.replace(/-/g, " ")}
+          {title}
         </h1>
       </div>
     </div>
