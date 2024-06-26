@@ -2,7 +2,7 @@ import { Suspense, lazy } from "react";
 const CommonBanner = lazy(() =>
   import("../../Shared/CommonBanner/CommonBanner")
 );
-import { useLoaderData, useParams } from "react-router-dom";
+import { useLoaderData } from "react-router-dom";
 import ServiceDetails from "../ServiceDetails/ServiceDetails";
 import { Helmet } from "react-helmet-async";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
@@ -11,17 +11,15 @@ const Services = () => {
   const data = useLoaderData();
   const services = data?.servicetitle;
   // console.log(services, "services");
-  // const { params } = useParams();
-  // console.log(params, 'author')
 
   return (
     <div>
       <Helmet>
-        <title>{services?.pageTitle}</title>
-        <meta name="description" content={`${services?.metaDescription}`} />
+        <title>{services?.pageTitle || "CDZ service"}</title>
+        <meta name="description" content={`${services?.metaDescription || "service meta description"}`} />
         <link
           rel="canonical"
-          href={`https://cdzlogistics.com/service/${services?.title}`}
+          href={`https://cdzlogistics.com/service/${services?.title || "air-freight"}`}
         />
       </Helmet>
 
@@ -38,12 +36,6 @@ const Services = () => {
         ></CommonBanner>
       </Suspense>
 
-      {/* added new code-> go to Routes file  */}
-      {/* showing ior and eor in new component that's why comment out this code  */}
-      {/* {
-                title === 'IOR & EOR' ? <IorEorService></IorEorService> :
-                    <ServiceDetails services ={services ? services : ''}></ServiceDetails>
-            } */}
       <Suspense
         fallback={
           <div className="flex justify-center items-center">

@@ -34,8 +34,8 @@ const IorEorServices = () => {
   return (
     <div>
       <Helmet>
-        <title>{metaTitle}</title>
-        <meta name="description" content={`${metaDescription}`} />
+        <title>{metaTitle || "IOR/EOR Solutions Made Easy with CDZ Logistics"}</title>
+        <meta name="description" content={`${metaDescription || "CDZ Logistics: Expert Importer and Exporter of Record services for smooth global trade. Trust us for IOR/EOR solutions and records management. "}`} />
         <link rel="canonical" href="https://cdzlogistics.com/ior-eor-service" />
       </Helmet>
 
