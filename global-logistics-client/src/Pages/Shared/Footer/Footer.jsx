@@ -18,7 +18,7 @@ const Footer = () => {
                 {/* logo section  */}
                 <div className="mb-7 md:mb-0">
                     <Link to="/" onClick={scrollToTop}>
-                        <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} title="footer logo" alt="cdd_global_logistics_footer_logo"/>
+                        <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} title="footer logo" alt="cdz_global_logistics_footer_logo"/>
                     </Link>
                     <h5 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h5>
                     <p className="mt-3">Ensure Consistency & Compliance Trade Activities.</p>
