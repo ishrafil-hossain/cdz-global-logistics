@@ -50,7 +50,7 @@ const BlogDetails = () => {
         {/* <div className="w-full h-40 md:h-72 bg-black/30 absolute"></div> */}
         <img
           className="w-full h-40 md:h-72 object-cover"
-          src={`http://127.0.0.1:8000/${blog?.image}`}
+          src={`https://backend.cdzlogistics.com/${blog?.image}`}
           height="auto"
           width="auto"
           title={`${blog?.title} image`}
@@ -71,7 +71,7 @@ const BlogDetails = () => {
               {section?.description_image && (
                 <img
                   className="w-full h-96 my-3"
-                  src={`http://127.0.0.1:8000/${section?.description_image}`}
+                  src={`https://backend.cdzlogistics.com/${section?.description_image}`}
                   alt=""
                 />
               )}

@@ -21,7 +21,7 @@ const Blog = ({ blog }) => {
       <div className="max-w-sm rounded overflow-hidden shadow-lg">
         <img
           className="w-full h-48"
-          src={`http://127.0.0.1:8000/${image}`}
+          src={`https://backend.cdzlogistics.com/${image}`}
           alt={title}
         />
         <div className="px-6 py-4">

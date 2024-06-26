@@ -174,7 +174,9 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
         loader: ({ params }) =>
-          fetch(`http://127.0.0.1:8000/api/service/${params?.metaAuthor}`),
+          fetch(
+            `https://backend.cdzlogistics.com/api/service/${params?.metaAuthor}`
+          ),
       },
 
       // added new code show ior and eor

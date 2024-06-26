@@ -3,8 +3,14 @@ import { ServiceContext } from "../../../Provider/ServiceProvider";
 import { useContext } from "react";
 
 const OurService = (props) => {
-  const { icon, image, title, short_description, hover_description, metaAuthor } =
-    props?.service;
+  const {
+    icon,
+    image,
+    title,
+    short_description,
+    hover_description,
+    metaAuthor,
+  } = props?.service;
 
   const { scrollToTop } = useContext(ServiceContext);
 
@@ -12,7 +18,7 @@ const OurService = (props) => {
     <div className="mx-4 md:mx-0">
       <div
         style={{
-          backgroundImage: `url(http://127.0.0.1:8000/images/service_image/${image})`,
+          backgroundImage: `url(https://backend.cdzlogistics.com/images/service_image/${image})`,
         }}
         className=" bg-no-repeat rounded-2xl bg-cover"
       >
@@ -22,7 +28,7 @@ const OurService = (props) => {
             <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
               <img
                 className="w-6 h-6"
-                src={`http://127.0.0.1:8000/images/icon/${icon}`}
+                src={`https://backend.cdzlogistics.com/images/icon/${icon}`}
                 title={`${title} icon`}
                 alt={`${title} icon`}
               />

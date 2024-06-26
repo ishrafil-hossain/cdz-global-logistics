@@ -30,7 +30,7 @@ const AuthorityMessage = () => {
                 {/* Chairman Image  */}
                 <img
                   className="w-10 lg:w-28 h-10 lg:h-28 rounded-full"
-                  src={`http://127.0.0.1:8000/images/chair/${chairman?.image}`}
+                  src={`https://backend.cdzlogistics.com/images/chair/${chairman?.image}`}
                   title="Chairman"
                   alt="Chairman's Image"
                 />
@@ -66,7 +66,7 @@ const AuthorityMessage = () => {
                 {/* Managing Image  */}
                 <img
                   className="w-10 lg:w-28 h-10 lg:h-28 rounded-full"
-                  src={`http://127.0.0.1:8000/images/md/${director?.image}`}
+                  src={`https://backend.cdzlogistics.com/images/md/${director?.image}`}
                   title="Managing Director"
                   alt="Managing Director's Image"
                 />
