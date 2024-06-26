@@ -1,6 +1,5 @@
 User-agent: *
-Disallow: /private/
-Disallow: /admin/
+Disallow: /blog/
 Allow: /
 
 Sitemap: https://cdzlogistics.com/sitemap.xml
