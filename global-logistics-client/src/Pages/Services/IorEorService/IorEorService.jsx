@@ -71,7 +71,7 @@ const IorEorService = () => {
             <div className='grid md:grid-cols-5 text-white'>
                 <div className='relative col-start-3 bg-black col-span-3 py-7 pl-5 md:pl-20'>
                     <div className='absolute -left-[350px] hidden md:block'>
-                        <img className='w-[400px]' src={IORObjective} alt="IOR/EOR Objective Image" />
+                        <img className='w-[400px]' src={IORObjective} alt="IOR/EOR Solutions Made Easy with CDZ Logistics" />
                     </div>
                     <h4 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h4>
                     <hr className='w-[58%] border mt-1 mb-5 border-[#DA2128]' />

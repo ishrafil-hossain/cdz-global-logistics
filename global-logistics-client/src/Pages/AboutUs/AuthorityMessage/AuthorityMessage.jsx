@@ -32,7 +32,8 @@ const AuthorityMessage = () => {
                   className="w-10 lg:w-28 h-10 lg:h-28 rounded-full"
                   src={`https://backend.cdzlogistics.com/images/chair/${chairman?.image}`}
                   title="Chairman"
-                  alt="Chairman's Image"
+                  alt="Chairman-Showkat Chowdhury-CDZ Global Logistics Ltd.
+"
                 />
 
                 {/* Chairman Name and Designation */}
@@ -68,7 +69,7 @@ const AuthorityMessage = () => {
                   className="w-10 lg:w-28 h-10 lg:h-28 rounded-full"
                   src={`https://backend.cdzlogistics.com/images/md/${director?.image}`}
                   title="Managing Director"
-                  alt="Managing Director's Image"
+                  alt="Managing Director-Saiful Islam-CDZ Global Logistics Ltd."
                 />
 
                 {/* Managing Name and Designation */}

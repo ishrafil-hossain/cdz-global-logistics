@@ -4,9 +4,36 @@ import ServiceInfo from "../ServiceInfo/ServiceInfo";
 import { ServiceContext } from "../../../Provider/ServiceProvider";
 
 const ServiceDetails = ({ services }) => {
-  const { main_title, sub_title, service_list_title, image } = services;
+  const { main_title, sub_title, service_list_title, image, title } = services;
   const serviceInfo = services?.parent_servicemodel;
   const { scrollToTop } = useContext(ServiceContext);
+  
+  let imgAltText = "";
+  function setAltText(action) {
+    switch (action) {
+      case "Air Freight":
+        imgAltText = "air freight solutions for smooth shipping worldwide";
+        break;
+      case "Ocean Freight":
+        imgAltText = "Premier Ocean Freight Forwarder Solutions";
+        break;
+      case "Warehousing & Distribution":
+        imgAltText = "Smart Solutions for Warehouse Management System";
+        break;
+      case "Road Freight":
+        imgAltText = "Premium Road Freight Services";
+        break;
+      case "Customs Brokerage":
+        imgAltText = "Customs Clearance Solution";
+        break;
+      case "Project Logistics":
+        imgAltText = "Mastering Logistics Project Management Solutions";
+        break;
+      default:
+        console.log("Service image");
+    }
+  }
+  setAltText(title);
 
   return (
     <div className="mt-5 md:mt-10 container mx-auto">
@@ -47,7 +74,7 @@ const ServiceDetails = ({ services }) => {
         </div>
 
         {/* image section  */}
-        <div
+        {/* <div
           className="h-[400px] lg:h-[500px]"
           style={{
             backgroundImage: `url('https://backend.cdzlogistics.com/images/service_image/${image}')`,
@@ -55,7 +82,14 @@ const ServiceDetails = ({ services }) => {
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}
-        ></div>
+        ></div> */}
+        <div className="h-[200px] sm:h-[400px] lg:h-[500px]">
+          <img
+            src={`https://backend.cdzlogistics.com/images/service_image/${image}`}
+            alt={`${imgAltText}`}
+            className="w-full h-full object-cover object-top"
+          />
+        </div>
       </div>
     </div>
   );

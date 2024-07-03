@@ -13,7 +13,7 @@ const CommonCard = ({ value, reverse, path }) => {
           height="auto"
           width="auto"
           title={`${title} image`}
-          alt={`${title} image`}
+          alt={`${title}`}
           loading="lazy"
         />
 
