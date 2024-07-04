@@ -161,7 +161,7 @@ export const router = createBrowserRouter([
 
       // dynamic service route
       {
-        path: "/service/:title",
+        path: "/service/:metaAuthor",
         element: (
           <Suspense
             fallback={
@@ -174,12 +174,14 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
         loader: ({ params }) =>
-          fetch(`http://127.0.0.1:8000/api/service/${params.title}`),
+          fetch(
+            `https://backend.cdzlogistics.com/api/service/${params?.metaAuthor}`
+          ),
       },
 
       // added new code show ior and eor
       {
-        path: "/ior-eor-service",
+        path: "/service/ior-eor-solutions",
         element: (
           <Suspense
             fallback={

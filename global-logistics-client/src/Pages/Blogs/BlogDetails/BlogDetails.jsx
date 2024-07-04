@@ -8,6 +8,7 @@ const BlogDetails = () => {
   const { blogId } = useParams();
   const [blog, setBlog] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -15,7 +16,7 @@ const BlogDetails = () => {
         const response = await api.get(`/blogs/${blogId}`);
         setBlog(response?.data?.data);
       } catch (error) {
-        // console.log(error)
+        setError(error);
       } finally {
         setLoading(false);
       }
@@ -32,7 +33,11 @@ const BlogDetails = () => {
     );
   }
 
-  // console.log(blog, 'blog data')
+  if (error) {
+    return (
+      <div className="text-center my-5 text-red-700">{error?.message}</div>
+    );
+  }
 
   return (
     <div>
@@ -44,8 +49,8 @@ const BlogDetails = () => {
       <div className="relative">
         {/* <div className="w-full h-40 md:h-72 bg-black/30 absolute"></div> */}
         <img
-          className="w-full h-40 md:h-72"
-          src={`http://127.0.0.1:8000/${blog?.image}`}
+          className="w-full h-40 md:h-72 object-cover"
+          src={`https://backend.cdzlogistics.com/${blog?.image}`}
           height="auto"
           width="auto"
           title={`${blog?.title} image`}
@@ -58,7 +63,7 @@ const BlogDetails = () => {
             {blog?.title}
           </h1>
           <p className="text-sm md:text-base mt-5">{blog?.description}</p>
-          {blog.sections.map((section, index) => (
+          {blog?.sections?.map((section, index) => (
             <div className="my-5" key={index}>
               <h2 className="text-md md:text-xl font-semibold">
                 {section?.description_title}
@@ -66,11 +71,13 @@ const BlogDetails = () => {
               {section?.description_image && (
                 <img
                   className="w-full h-96 my-3"
-                  src={`http://127.0.0.1:8000/${section?.description_image}`}
+                  src={`https://backend.cdzlogistics.com/${section?.description_image}`}
                   alt=""
                 />
               )}
-              <p className="text-sm md:text-base mt-5">{section?.content_description}</p>
+              <p className="text-sm md:text-base mt-5">
+                {section?.content_description}
+              </p>
             </div>
           ))}
         </div>

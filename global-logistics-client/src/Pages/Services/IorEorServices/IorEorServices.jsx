@@ -14,12 +14,17 @@ const IorEorServices = () => {
 
   let iorService;
   let name;
+  let metaTitle;
+  let metaDescription;
   if (services.length > 0) {
     iorService = services.filter((service) => service.title === "IOR & EOR");
     name = {
       title: iorService[0]?.title,
       banner: iorService[0]?.banner,
     };
+    metaTitle = iorService[0]?.pageTitle;
+    metaDescription = iorService[0]?.metaDescription;
+
   }
   // console.log(iorService[0], "from ior-eor page");
   // const name = { title, banner } = iorService[0];
@@ -29,8 +34,8 @@ const IorEorServices = () => {
   return (
     <div>
       <Helmet>
-        <title>IOR & EOR | CDZ Logistics</title>
-        <meta name="description" content="IOR & EOR description" />
+        <title>{metaTitle || "IOR/EOR Solutions Made Easy with CDZ Logistics"}</title>
+        <meta name="description" content={`${metaDescription || "CDZ Logistics: Expert Importer and Exporter of Record services for smooth global trade. Trust us for IOR/EOR solutions and records management. "}`} />
         <link rel="canonical" href="https://cdzlogistics.com/ior-eor-service" />
       </Helmet>
 

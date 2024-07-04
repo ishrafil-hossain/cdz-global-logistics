@@ -23,7 +23,7 @@ const Navbar = () => {
           {/* logo  */}
           <div className="text-white ms-2 md:ms-0 w-20 h-8 md:w-36 md:h-16 flex items-center">
             <Link to="/">
-              <img src={logo} title="cdd_global_logistics_logo" alt="cdd_global_logistics_logo" />
+              <img src={logo} title="cdd_global_logistics_logo" alt="cdz_global_logistics_logo" />
             </Link>
           </div>
 
@@ -105,9 +105,10 @@ const Navbar = () => {
                     <Link
                       key={index}
                       className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                      to={`/service/${service?.title}`}
+                      to={`/service/${service?.metaAuthor}`}
                       onClick={() => setOpen(false)}
                     >
+                      {/* {service?.title} */}
                       {service?.title}
                     </Link>
                   ))}
@@ -115,7 +116,7 @@ const Navbar = () => {
                   {/* added new code show ior and eor  */}
                   <Link
                     className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                    to="ior-eor-service"
+                    to="service/ior-eor-solutions"
                     onClick={() => setOpen(false)}
                   >
                     IOR & EOR

@@ -2,27 +2,29 @@ import { Suspense, lazy } from "react";
 const CommonBanner = lazy(() =>
   import("../../Shared/CommonBanner/CommonBanner")
 );
-// import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
 import { useLoaderData } from "react-router-dom";
 import ServiceDetails from "../ServiceDetails/ServiceDetails";
 import { Helmet } from "react-helmet-async";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
-// import IorEorService from '../IorEorService/IorEorService';
 
 const Services = () => {
   const data = useLoaderData();
   const services = data?.servicetitle;
   // console.log(services, "services");
 
-  // const { title } = useParams();
   return (
     <div>
       <Helmet>
-        <title>{services?.title} | CDZ Logistics</title>
-        <meta name="description" content={`${services?.short_description}`} />
+        <title>{services?.pageTitle || "CDZ service"}</title>
+        <meta
+          name="description"
+          content={`${services?.metaDescription || "service meta description"}`}
+        />
         <link
           rel="canonical"
-          href={`https://cdzlogistics.com/service/${services?.title}`}
+          href={`https://cdzlogistics.com/service/${
+            services?.title || "air-freight"
+          }`}
         />
       </Helmet>
 
@@ -37,15 +39,10 @@ const Services = () => {
           name={services ? services : ""}
           path="service_banner"
         ></CommonBanner>
+        <ServiceDetails services={services ? services : ""}></ServiceDetails>
       </Suspense>
 
-      {/* added new code  */}
-      {/* showing ior and eor in new component that's why comment out this code  */}
-      {/* {
-                title === 'IOR & EOR' ? <IorEorService></IorEorService> :
-                    <ServiceDetails services ={services ? services : ''}></ServiceDetails>
-            } */}
-      <Suspense
+      {/* <Suspense
         fallback={
           <div className="flex justify-center items-center">
             <ThreeDotSpinner />
@@ -53,7 +50,7 @@ const Services = () => {
         }
       >
         <ServiceDetails services={services ? services : ""}></ServiceDetails>
-      </Suspense>
+      </Suspense> */}
     </div>
   );
 };

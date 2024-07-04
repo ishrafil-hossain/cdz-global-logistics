@@ -2,24 +2,27 @@ const CommonBanner = ({ name, path }) => {
   const { title, banner } = name || "";
   const imageUrl =
     path && banner
-      ? `http://127.0.0.1:8000/images/${path}/${banner}`
-      : "Please wait";
+      ? `https://backend.cdzlogistics.com/images/${path}/${banner}`
+      : "";
 
   if (!imageUrl) {
-    return "Please wait";
+    return (
+      <div className="flex justify-center items-center text-red-700 h-40 md:h-72">
+        Something went wrong
+      </div>
+    );
   }
 
   return (
     <div className="relative">
       <div className="w-full h-40 md:h-72 bg-black/50 absolute"></div>
-
       <img
-        className="w-full h-40 md:h-72"
+        className="w-full h-40 md:h-72 object-cover"
         src={imageUrl}
         height="auto"
         width="auto"
         title={`${title} image`}
-        alt={`${title} image`}
+        alt={`${title}`}
         loading="lazy"
       />
 

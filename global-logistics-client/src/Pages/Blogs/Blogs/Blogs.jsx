@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import CommonBanner from "../../Shared/CommonBanner/CommonBanner";
 import { Helmet } from "react-helmet-async";
 import Blog from "../Blog/Blog";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
-import { api } from "../../../axiosConfig/axiosConfig";
 import UseFetchData from "../../Shared/UseFetchData/UseFetchData";
 
 const name = {
@@ -23,7 +22,6 @@ const Blogs = () => {
   }
 
   if (error) {
-    console.log(error)
     return <div className="text-center my-5 text-red-700">Something went wrong</div>;
   }
 
