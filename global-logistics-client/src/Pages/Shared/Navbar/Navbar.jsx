@@ -88,7 +88,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                    to="/resources/"
+                    to="/resources"
                   >
                     Resources
                   </Link>
@@ -101,6 +101,17 @@ const Navbar = () => {
               <button className="block md:inline-block mt-2 lg:mt-0 font-bold md:mr-5 lg:mr-10 border-b-2 border-transparent hover:border-[#DA2128D9]">
                 SERVICES
                 <div className="absolute -ml-48 md:-ml-6 p-5 w-60 rounded-lg text-white text-md text-start hidden group-hover:block">
+
+                   {/*  ior and eor service  */}
+                   <Link
+                    className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
+                    to="service/ior-eor-solutions"
+                    onClick={() => setOpen(false)}
+                  >
+                    IOR & EOR
+                  </Link>
+
+                  {/* All services without ior-eor  */}
                   {filteredServices?.map((service, index) => (
                     <Link
                       key={index}
@@ -112,15 +123,6 @@ const Navbar = () => {
                       {service?.title}
                     </Link>
                   ))}
-
-                  {/* added new code show ior and eor  */}
-                  <Link
-                    className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                    to="service/ior-eor-solutions"
-                    onClick={() => setOpen(false)}
-                  >
-                    IOR & EOR
-                  </Link>
                 </div>
               </button>
             </span>
