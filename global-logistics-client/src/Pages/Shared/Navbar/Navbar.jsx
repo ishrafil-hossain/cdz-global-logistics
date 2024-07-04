@@ -88,7 +88,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     className="mt-2 p-1 block bg-[#DA2128D9] hover:bg-white hover:text-[#DA2128D9]"
-                    to="/resources/"
+                    to="/resources"
                   >
                     Resources
                   </Link>
