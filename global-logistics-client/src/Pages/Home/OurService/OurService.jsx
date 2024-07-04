@@ -21,8 +21,9 @@ const OurService = (props) => {
           backgroundImage: `url(https://backend.cdzlogistics.com/images/service_image/${image})`,
         }}
         className=" bg-no-repeat rounded-2xl bg-cover"
+        loading="lazy"
       >
-        <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[335px] px-5 rounded-2xl relative group">
+        <div className=" bg-black/60 bg-gradient-to-b hover:bg-black/70 text-white h-[200px] md:h-[335px] px-5 rounded-2xl relative group">
           {/* top left icon with background design  */}
           <div className="w-[46px] h-[70px] bg-white flex items-center justify-center rounded-bl-3xl absolute top-0 group-hover:opacity-0 transition ease-in-out duration-500">
             <div className="bg-[#DA2128] w-9 h-9 flex items-center justify-center rounded-full">
@@ -31,12 +32,13 @@ const OurService = (props) => {
                 src={`https://backend.cdzlogistics.com/images/icon/${icon}`}
                 title={`${title} icon`}
                 alt={`${title} icon`}
+                loading="lazy"
               />
             </div>
           </div>
 
           {/* before hover text  */}
-          <div className="group-hover:opacity-0 transition ease-in-out duration-500 absolute top-44  2xl:top-36 left-3 right-2">
+          <div className="group-hover:opacity-0 transition ease-in-out duration-500 absolute top-20 md:top-44 2xl:top-36 left-3 right-2">
             <h2 className="text-lg md:text-xl 2xl:text-3xl font-bold mb-3">
               {title}
             </h2>
@@ -46,7 +48,7 @@ const OurService = (props) => {
           </div>
 
           {/* after hover text  */}
-          <div className="opacity-0 group-hover:opacity-100 transition ease-in-out duration-500 absolute bottom-10 left-3 right-2">
+          <div className="opacity-0 group-hover:opacity-100 transition ease-in-out duration-500 absolute bottom-5 md:bottom-10 left-3 right-2">
             <p className="text-sm 2xl:text-base">
               {hover_description?.slice(0, 195)}...
             </p>

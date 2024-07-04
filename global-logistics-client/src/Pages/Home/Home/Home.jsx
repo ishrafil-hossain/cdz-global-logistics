@@ -1,9 +1,14 @@
-import Banner from "../Banner/Banner";
-import OurServices from "../OurServices/OurServices";
-import WorkFlow from "../WorkFlow/WorkFlow";
-import CompanyOverviews from "../CompanyOverviews/CompanyOverviews";
-import Statistics from "../Statistics/Statistics";
+import { Suspense, lazy } from "react";
+const Banner = lazy(() => import("../Banner/Banner"));
+const OurServices = lazy(() => import("../OurServices/OurServices"));
+const WorkFlow = lazy(() => import("../WorkFlow/WorkFlow"));
+const CompanyOverviews = lazy(() =>
+  import("../CompanyOverviews/CompanyOverviews")
+);
+const Statistics = lazy(() => import("../Statistics/Statistics"));
 import { Helmet } from "react-helmet-async";
+import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
+
 const Home = () => {
   return (
     <div>
@@ -15,12 +20,34 @@ const Home = () => {
         />
         <link rel="canonical" href="https://cdzlogistics.com/contact" />
       </Helmet>
-      
-      <Banner></Banner>
-      <OurServices></OurServices>
-      <CompanyOverviews></CompanyOverviews>
-      <WorkFlow></WorkFlow>
-      <Statistics></Statistics>
+
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center">
+            <ThreeDotSpinner />
+          </div>
+        }
+      >
+        <Banner />
+        <Suspense
+          fallback={
+            <div className="flex justify-center items-center">
+              <ThreeDotSpinner />
+            </div>
+          }
+        >
+          <OurServices />
+          <CompanyOverviews />
+          <WorkFlow />
+          <Statistics />
+        </Suspense>
+      </Suspense>
+
+      {/* <Banner />
+      <OurServices />
+      <CompanyOverviews />
+      <WorkFlow />
+      <Statistics /> */}
     </div>
   );
 };

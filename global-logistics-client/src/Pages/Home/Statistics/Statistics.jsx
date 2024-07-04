@@ -11,7 +11,7 @@ const Statistics = () => {
     
 
     return (
-        <div className='' style={{ backgroundImage: `url(${bgMsg})` }}>
+        <div className='' style={{ backgroundImage: `url(${bgMsg})` }} loading="lazy">
             <div className='bg-[#DA2128D9]/80 text-white'>
                 <div className='px-12 py-10 container mx-auto'>
                     <div className='lg:px-32 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 text-center gap-10'>

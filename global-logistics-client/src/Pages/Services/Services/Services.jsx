@@ -16,10 +16,15 @@ const Services = () => {
     <div>
       <Helmet>
         <title>{services?.pageTitle || "CDZ service"}</title>
-        <meta name="description" content={`${services?.metaDescription || "service meta description"}`} />
+        <meta
+          name="description"
+          content={`${services?.metaDescription || "service meta description"}`}
+        />
         <link
           rel="canonical"
-          href={`https://cdzlogistics.com/service/${services?.title || "air-freight"}`}
+          href={`https://cdzlogistics.com/service/${
+            services?.title || "air-freight"
+          }`}
         />
       </Helmet>
 
@@ -34,9 +39,10 @@ const Services = () => {
           name={services ? services : ""}
           path="service_banner"
         ></CommonBanner>
+        <ServiceDetails services={services ? services : ""}></ServiceDetails>
       </Suspense>
 
-      <Suspense
+      {/* <Suspense
         fallback={
           <div className="flex justify-center items-center">
             <ThreeDotSpinner />
@@ -44,7 +50,7 @@ const Services = () => {
         }
       >
         <ServiceDetails services={services ? services : ""}></ServiceDetails>
-      </Suspense>
+      </Suspense> */}
     </div>
   );
 };

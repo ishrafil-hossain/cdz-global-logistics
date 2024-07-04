@@ -13,12 +13,12 @@ const Footer = () => {
 
     return (
         <div className="px-5 md:px-20 py-5 md:pt-20 bg-[#232323] text-white">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20 container mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-20 container mx-auto" loading="lazy">
 
                 {/* logo section  */}
                 <div className="mb-7 md:mb-0">
                     <Link to="/" onClick={scrollToTop}>
-                        <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} title="footer logo" alt="cdz_global_logistics_footer_logo"/>
+                        <img className="mb-2 md:mb-10 w-[129px] h-[54px]" src={logo} title="footer logo" alt="cdz_global_logistics_footer_logo" loading="lazy"/>
                     </Link>
                     <h5 className="text-2xl md:text-4xl font-bold">Your Gateway Around The World</h5>
                     <p className="mt-3">Ensure Consistency & Compliance Trade Activities.</p>
@@ -78,7 +78,7 @@ const Footer = () => {
                             <a href={`tell:${chattagramOffice?.movile_two}`} className="my-2"> {chattagramOffice?.movile_two}</a>
                             <a href={`mailto:${chattagramOffice?.email}`}>Email: {chattagramOffice?.email}</a>
                             <div className="mt-3 md:mt-10">
-                                <img src={PartnersLogo} title="cdz partners logo" alt="cdz_partner_logo"/>
+                                <img src={PartnersLogo} title="cdz partners logo" alt="cdz_partner_logo" loading="lazy"/>
                             </div>
                         </div>
                     }
