@@ -2,15 +2,11 @@ import { Suspense, lazy } from "react";
 const CommonBanner = lazy(() =>
   import("../../Shared/CommonBanner/CommonBanner")
 );
-import { useLoaderData } from "react-router-dom";
 import ServiceDetails from "../ServiceDetails/ServiceDetails";
 import { Helmet } from "react-helmet-async";
 import ThreeDotSpinner from "../../Shared/ThreeDotSpinner/ThreeDotSpinner";
 
-const Services = () => {
-  const data = useLoaderData();
-  const services = data?.servicetitle;
-  // console.log(services, "services");
+const Services = ({ services }) => {
 
   return (
     <div>
@@ -39,18 +35,8 @@ const Services = () => {
           name={services ? services : ""}
           path="service_banner"
         ></CommonBanner>
-        <ServiceDetails services={services ? services : ""}></ServiceDetails>
       </Suspense>
-
-      {/* <Suspense
-        fallback={
-          <div className="flex justify-center items-center">
-            <ThreeDotSpinner />
-          </div>
-        }
-      >
-        <ServiceDetails services={services ? services : ""}></ServiceDetails>
-      </Suspense> */}
+      {services && <ServiceDetails services={services}></ServiceDetails>}
     </div>
   );
 };

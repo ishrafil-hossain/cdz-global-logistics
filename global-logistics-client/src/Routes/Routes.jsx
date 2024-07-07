@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, useLoaderData } from "react-router-dom";
 import Blogs from "../Pages/Blogs/Blogs/Blogs";
 import BlogDetails from "../Pages/Blogs/BlogDetails/BlogDetails";
 import ThreeDotSpinner from "../Pages/Shared/ThreeDotSpinner/ThreeDotSpinner";
@@ -26,6 +26,33 @@ const IorEorServices = lazy(() =>
   import("../Pages/Services/IorEorServices/IorEorServices")
 );
 const NotFound = lazy(() => import("../Pages/NotFound/NotFound"));
+
+const ServiceLoader = async ({ params }) => {
+  const response = await fetch(`https://backend.cdzlogistics.com/api/service/${params?.metaAuthor}`);
+  if (!response.ok) {
+    return { notFound: true };
+  }
+  const data = await response.json();
+  return { data };
+};
+
+const ServicesWithLoader = () => {
+  const { data, notFound } = useLoaderData();
+
+  if (notFound) {
+    return (
+      <Suspense fallback={<div className="flex justify-center items-center"><ThreeDotSpinner /></div>}>
+        <NotFound />
+      </Suspense>
+    );
+  }
+  return (
+    <Suspense fallback={<div className="flex justify-center items-center"><ThreeDotSpinner /></div>}>
+      <Services services={data.servicetitle} />
+    </Suspense>
+  );
+};
+
 
 export const router = createBrowserRouter([
   {
@@ -160,23 +187,28 @@ export const router = createBrowserRouter([
       },
 
       // dynamic service route
+      // {
+      //   path: "/service/:metaAuthor",
+      //   element: (
+      //     <Suspense
+      //       fallback={
+      //         <div className="flex justify-center items-center">
+      //           <ThreeDotSpinner />
+      //         </div>
+      //       }
+      //     >
+      //       <Services />
+      //     </Suspense>
+      //   ),
+      //   loader: ({ params }) =>
+      //     fetch(
+      //       `https://backend.cdzlogistics.com/api/service/${params?.metaAuthor}`
+      //     ),
+      // },
       {
-        path: "/service/:metaAuthor",
-        element: (
-          <Suspense
-            fallback={
-              <div className="flex justify-center items-center">
-                <ThreeDotSpinner />
-              </div>
-            }
-          >
-            <Services />
-          </Suspense>
-        ),
-        loader: ({ params }) =>
-          fetch(
-            `https://backend.cdzlogistics.com/api/service/${params?.metaAuthor}`
-          ),
+        path: "service/:metaAuthor",
+        element: <ServicesWithLoader />,
+        loader: ServiceLoader,
       },
 
       // added new code show ior and eor
