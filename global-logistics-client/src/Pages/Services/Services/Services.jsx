@@ -19,7 +19,7 @@ const Services = ({ services }) => {
         <link
           rel="canonical"
           href={`https://cdzlogistics.com/service/${
-            services?.title || "air-freight"
+            services?.metaAuthor || "air-freight"
           }`}
         />
       </Helmet>
