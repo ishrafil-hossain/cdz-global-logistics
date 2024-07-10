@@ -1,3 +1,4 @@
+
 const CommonBanner = ({ name, path }) => {
   const { title, banner } = name || "";
   const imageUrl =
@@ -7,8 +8,8 @@ const CommonBanner = ({ name, path }) => {
 
   if (!imageUrl) {
     return (
-      <div className="flex justify-center items-center text-red-700 h-40 md:h-72">
-        Something went wrong
+      <div className="flex justify-center items-center h-40 md:h-72">
+        <p>Banner image not found</p>
       </div>
     );
   }

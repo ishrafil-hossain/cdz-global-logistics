@@ -18,7 +18,7 @@ const Home = () => {
           name="description"
           content="Your trusted global logistics company in Bangladesh. From freight forwarding to supply chain management, we deliver efficiency and reliability."
         />
-        <link rel="canonical" href="https://cdzlogistics.com/contact" />
+        <link rel="canonical" href="https://cdzlogistics.com" />
       </Helmet>
 
       <Suspense
