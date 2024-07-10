@@ -138,7 +138,7 @@
                             </div>
 
                             <div class="col-6">
-                                <label class="form-label">Meta Author</label>
+                                <label class="form-label">Service End-Point</label>
                                 <input type="text" name="metaAuthor" class="form-control"
                                     value="{{ $EditServiceValues->metaAuthor }}">
                             </div>

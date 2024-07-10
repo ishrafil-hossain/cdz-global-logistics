@@ -11,7 +11,7 @@ const Contact = () => {
   return (
     <div>
       <Helmet>
-        <title>Contact</title>
+        <title>Contact | CDZ Logistics</title>
         <meta name="description" content="Contact description" />
         <link rel="canonical" href="https://cdzlogistics.com/contact" />
       </Helmet>

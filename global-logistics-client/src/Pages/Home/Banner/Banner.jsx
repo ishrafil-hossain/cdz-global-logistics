@@ -44,7 +44,7 @@ const Banner = () => {
             <div>
               <img
                 className="w-full h-[250px] sm:h-[300px] md:h-[500px]"
-                src={`http://127.0.0.1:8000/images/${item?.banner}`}
+                src={`https://backend.cdzlogistics.com/images/${item?.banner}`}
                 title="banner image of home page"
                 alt="banner image of home page"
               />

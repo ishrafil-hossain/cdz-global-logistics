@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Disallow: /blog/
+Allow: /
+
+Sitemap: https://cdzlogistics.com/sitemap.xml

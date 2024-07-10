@@ -16,7 +16,7 @@ const CompanyProfile = () => {
       </p>
 
       <Link
-        to={`http://127.0.0.1:8000/pdf/profilepdf/${resources?.company_profile_pdf}`}
+        to={`https://backend.cdzlogistics.com/pdf/profilepdf/${resources?.company_profile_pdf}`}
         rel="noreferrer noopener"
         target="_blank"
         className="text-[#DA2128]"

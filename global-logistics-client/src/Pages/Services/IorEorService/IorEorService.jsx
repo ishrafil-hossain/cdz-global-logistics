@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import ServiceInfo from '../ServiceInfo/ServiceInfo';
 import IORObjective from '../../../assets/images/ior-objective-photo.png'
 import { Link } from 'react-router-dom';
+import { ServiceContext } from '../../../Provider/ServiceProvider';
 
 const objectives = [
     {
@@ -35,9 +36,7 @@ const objectives = [
 ]
 
 const IorEorService = () => {
-    const scrollToTop = () => {
-        window.scrollTo(0, 0)
-    }
+    const { scrollToTop } = useContext(ServiceContext)
 
     return (
         <div className='container mx-auto'>
@@ -56,7 +55,7 @@ const IorEorService = () => {
                 </div>
                 <div>
                     <div className='mb-5'>
-                        <h2 className='text-lg md:text-3xl font-bold text-center md:px-40'>Role of an Importer of Record</h2>
+                        <h3 className='text-lg md:text-3xl font-bold text-center md:px-40'>Role of an Importer of Record</h3>
                         <hr className='w-[45%] mx-auto mt-4 border border-[#DA2128]' />
                     </div>
 
@@ -72,9 +71,9 @@ const IorEorService = () => {
             <div className='grid md:grid-cols-5 text-white'>
                 <div className='relative col-start-3 bg-black col-span-3 py-7 pl-5 md:pl-20'>
                     <div className='absolute -left-[350px] hidden md:block'>
-                        <img className='w-[400px]' src={IORObjective} alt="IOR/EOR Objective Image" />
+                        <img className='w-[400px]' src={IORObjective} alt="IOR/EOR Solutions Made Easy with CDZ Logistics" />
                     </div>
-                    <h2 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h2>
+                    <h4 className='text-lg md:text-2xl font-semibold '>Key objectives of IOR/EOR Service</h4>
                     <hr className='w-[58%] border mt-1 mb-5 border-[#DA2128]' />
                     <p className='mb-5 md:w-3/4'>CDZ Global Logistics Ltd. assists companies that do not have a corporate presence in Bangladesh, via the use of CDZ entity.</p>
                     <div>

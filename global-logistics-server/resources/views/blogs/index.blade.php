@@ -155,7 +155,7 @@
                                         <td>
                                             @foreach ($blog->sections as $section)
                                                 <img src="{{ asset($section->description_image) }}"
-                                                    style="width: 100px; height: auto; display:block">
+                                                    style="width: 100px; height: auto; display:block;padding-top: 2px;">
                                             @endforeach
                                         </td>
                                         <td>
@@ -167,7 +167,7 @@
                                             @endforeach
                                         </td>
                                         <td class="d-flex">
-                                            <a class="btn btn-primary me-1" href="{{ route('blogs.edit', $blog->id) }}"
+                                            <a class="btn btn-primary me-1" href="{{ route('blogs.edit',encrypt($blog->id)) }}"
                                                 style="font-size: 13px; width: 40px; display: inline-block; text-align: center;">
                                                 <i class="fa fa-edit" aria-hidden="true"></i>
                                             </a>

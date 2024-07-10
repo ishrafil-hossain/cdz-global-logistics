@@ -58,10 +58,10 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function showServiceName($title)
+    public function showServiceName($metaAuthor)
     {
 
-        $service = Service::with('parentServicemodel')->where('title', $title)->firstOrFail();
+        $service = Service::with('parentServicemodel')->where('metaAuthor', $metaAuthor)->firstOrFail();
         return response()->json([
             'success' => true,
             'servicetitle' => $service,
@@ -287,6 +287,7 @@ class ServiceController extends Controller
         ]);
     }
 
+ 
     public function getBlog($blog)
     {
         $blog = Blog::with('sections')->findOrFail($blog);
